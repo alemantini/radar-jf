@@ -658,6 +658,39 @@ function tipoChuva(p) {
 }
 const TIPO_CHUVA = {limpa: ["Limpeza e desentupimento", "bueiro, boca de lobo, galeria, córrego"], conserto: ["Conserto", "tampa, grade, afundamento, rede quebrada"], obra: ["Obra de drenagem", "rede nova de água da chuva, manilhas, canalização"], alag: ["Alagamento e enchente", "pedidos que citam alagamento ou enchente"]};
 const MES_NOME = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+// Última chuva forte: bairros com córrego transbordado segundo a nota oficial da Defesa Civil (PJF).
+// Trocar a cada nova chuva forte (ou deixar null para esconder o quadro).
+const ULTIMA_CHUVA = {
+  quando: "28 e 29 de novembro de 2026",
+  bairros: ["Santa Luzia", "Ipiranga", "Santa Efigênia", "Democrata", "Vila dos Sonhos", "Industrial", "Linhares", "Jardim Esperança"],
+  nota: "https://pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=90078",
+  nota_t: "nota da Defesa Civil de 29/11/2026, 13h57",
+  resumo: "A Defesa Civil registrou 186 ocorrências até o início da tarde de domingo, sem vítimas, e manteve o alerta máximo para deslizamentos. Segundo a Prefeitura, o acumulado de novembro passou de 450 mm, contra uma média esperada de 236,2 mm para o mês.",
+  fontes: [["https://pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=90080", "balanço de 29/11, 14h56"], ["https://pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=90046", "média de novembro (Inmet), nota de 24/11"]],
+};
+
+function quadroUltimaChuva(todos) {
+  const C = ULTIMA_CHUVA;
+  if (!C) return "";
+  const linhas = C.bairros.map(b => {
+    const ps = todos.filter(p => p.b && norm(p.b) === norm(b));
+    const porA = {};
+    ps.forEach(p => p.au.forEach(a => porA[a] = (porA[a] || 0) + 1));
+    const quem = Object.entries(porA).sort((x, y) => y[1] - x[1]).slice(0, 2).map(([a, n]) => `${esc(nomeAutor(+a))} (${n})`).join(", ");
+    const ult = ps.map(p => p.d || "").sort().pop();
+    return {b, ps: ps.sort((x, y) => (y.d || "").localeCompare(x.d || "")), n: ps.length, n26: ps.filter(p => p.a === 2026).length, ult, quem};
+  }).sort((x, y) => y.n - x.n);
+  const mx = Math.max(...linhas.map(l => l.n), 1);
+  return `
+    <div class="info" style="margin:16px 0">
+      <h2 style="margin-top:0">Chuva de ${esc(C.quando)}: os córregos que transbordaram</h2>
+      <p>${esc(C.resumo)} Os córregos saíram da calha em ${C.bairros.length} bairros, segundo a <a href="${C.nota}" target="_blank" rel="noopener">${esc(C.nota_t)}</a>. Veja quantos pedidos sobre bueiro e drenagem os vereadores já tinham feito para cada um desde 2025.</p>
+      <div>${linhas.map(l => `<div class="barra-l"><span class="bl-t">${esc(l.b)}</span><span class="bl-b"><i style="width:${Math.round(100 * l.n / mx)}%"></i></span><span class="bl-v">${l.n}</span></div>
+        <p class="sub" style="margin:-2px 0 4px">${l.n ? `${l.n26} em 2026 · último em ${dataBR(l.ult)}${l.quem ? ` · quem mais pediu: ${l.quem}` : ""}` : "Nenhum pedido sobre bueiro ou drenagem desde 2025."}</p>
+        ${l.n ? `<details style="margin-bottom:10px"><summary>Ver ${l.n === 1 ? "o pedido" : `os ${l.n} pedidos`}</summary>${l.ps.map(p => itemHTML(p, true)).join("")}</details>` : ""}`).join("")}</div>
+      <p class="sub" style="margin-bottom:0">Pedido feito não quer dizer serviço feito, e pedido nenhum não quer dizer descaso: a Câmara não publica se a limpeza aconteceu. Contam os pedidos em que o bairro foi identificado (por computador, no texto oficial de cada pedido); pedidos de rua vizinha ou do bairro inteiro com outro nome podem ficar de fora. Para procurar pela sua rua, use a busca mais abaixo. Mais fontes: ${C.fontes.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(", ")}.</p>
+    </div>`;
+}
 
 async function pgBueiros(arg) {
   await Promise.all([carregarResumo(), carregarPropostas()]);
@@ -672,6 +705,7 @@ async function pgBueiros(arg) {
     <h1>Bueiros e chuvas</h1>
     <p class="sub">Quando chove forte em Juiz de Fora, a pergunta volta: quem pediu a limpeza dos bueiros, das bocas de lobo e dos córregos, e onde? Aqui estão todos os pedidos dos vereadores sobre drenagem e água da chuva, tirados do sistema oficial da Câmara.</p>
     <div class="aviso-forte"><b>Importante:</b> "Aprovado" quer dizer que o plenário da Câmara aprovou o envio do pedido à Prefeitura (ou à Cesama). <b>Não quer dizer que o serviço foi feito.</b> A Câmara não publica se o bueiro foi limpo. Pedido repetido também não prova abandono: pode ser outro trecho da rua, ou o problema pode ter voltado.</div>
+    ${quadroUltimaChuva(todos)}
     <div class="chips-filtro" id="bu-anos">${anos.map(a => `<a href="javascript:void 0" data-a="${a}">${a}</a>`).join("")}</div>
     <div id="bu-corpo"></div>
     <p class="sub fonte-linha">Como foi feito: entram os requerimentos de pedido de serviço cujo texto cita bueiro, boca de lobo, drenagem, água pluvial, manilha, galeria, alagamento, enchente, desassoreamento ou limpeza de córrego. Ficam fora os pedidos em que o bueiro só aparece como ponto de referência (por exemplo, um tapa-buraco "perto do bueiro"). A separação é feita por computador a partir do texto oficial e pode errar em algum caso: abra o documento para conferir. Quando um pedido tem mais de um autor, conta para cada um. Dados até ${dataBR(ultimaData)}. Fonte: <a href="${BUSCA_CAMARA}" target="_blank" rel="noopener">sistema oficial da Câmara Municipal (iS@l)</a>. O que a Prefeitura gastou com as chuvas está em <a href="#/prefeitura/chuvas">O dinheiro das chuvas</a>.</p>`;
