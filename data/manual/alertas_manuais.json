@@ -1,0 +1,21 @@
+{
+  "obs": "Sinais apurados à mão a partir da lista de Contratação Direta 2026 do Portal da Transparência (exportada em 28/11/2026), cruzada com os empenhos, o cadastro da Receita e as doações de 2024. Sem nome de pessoa física. Conferir antes de cada mudança.",
+  "sinais": [
+    {"tipo": "apuracao", "cnpj": "60480301000191", "nome": "Bella Vista Engenharia e Geotecnia Ltda",
+     "titulo": "Inexigibilidade para empresa com um ano de vida",
+     "detalhe": "Aberta em 22/04/2025 em Feira de Santana (BA), com capital de R$ 30.000,00 e um sócio. Em 30/04/2026 foi contratada sem licitação, por inexigibilidade (n.º 031 e 032/2026), para dois anteprojetos de estabilização de encosta e drenagem: Parque Burnier (R$ 168.754,31) e Eldorado (R$ 838.071,67). Inexigibilidade para serviço técnico exige notória especialização, comprovada por experiência anterior; vale pedir o processo para ver como isso foi demonstrado. Até 23/11/2026 nada tinha sido pago.",
+     "valor": 1006825.98, "secretaria": "Secretaria de Obras", "refs": ["2026NE00207", "2026NE00208"]},
+    {"tipo": "apuracao", "cnpj": "60109612000149", "nome": "Construtora Realiza Sonhos Juiz de Fora Ltda",
+     "titulo": "Contratação emergencial de microempresa recém-aberta",
+     "detalhe": "Aberta em 27/03/2025, microempresa com capital de R$ 1.000,00. Em abril de 2026 foi contratada sem licitação, por dispensa emergencial (n.º 037/2026, calamidade pública), para instalar divisórias de drywall em salas de aula das escolas municipais Santa Catarina Labourê e Murilo Mendes. Valor de R$ 333.146,00, todo pago. Emergência permite dispensar a licitação, mas não dispensa a pesquisa de preço nem a escolha justificada da empresa.",
+     "valor": 333146.0, "secretaria": "Secretaria de Educação", "refs": ["2026NE00778"]},
+    {"tipo": "apuracao", "cnpj": "42296964000179", "nome": "César Inn Hotel Ltda",
+     "titulo": "Sócio doador da campanha da prefeita tem dois contratos sem licitação",
+     "detalhe": "Um sócio-administrador deste hotel doou R$ 12.000,00 para a campanha de Margarida Salomão (PT) em 2024. Em 2026 o hotel foi contratado por dispensa emergencial (n.º 046/2026, calamidade pública) para acolher desabrigados: R$ 273.145,00 pagos. O mesmo sócio, em nome próprio e com outra pessoa, aluga à Secretaria Especial de Direitos Humanos, por inexigibilidade (n.º 037/2026), a loja da Central de Logística Humanitária: R$ 14.000,00 pagos até 23/11/2026. Doar é legal e a calamidade justificava contratar rápido; o ponto é saber como o hotel e o imóvel foram escolhidos e a que preço.",
+     "valor": 287145.0, "secretaria": "Secretaria de Assistência Social", "refs": ["2026NE00261", "2026NE00281", "2026NE00309"]},
+    {"tipo": "apuracao", "cnpj": "14802254000138", "nome": "Miranda Treinamentos e Servicos Ltda",
+     "titulo": "Empresa de candidato a vereador contratada sem licitação",
+     "detalhe": "O único sócio desta empresa foi candidato a vereador em Juiz de Fora em 2024 (Avante, não eleito) e aparece como doador da própria campanha (R$ 11.448,00). Em maio de 2026 a empresa foi contratada sem licitação, por dispensa (n.º 055/2026), para fornecer brigadista ao Mercado Municipal: R$ 143.840,00 empenhados, cerca de R$ 91 mil pagos até 23/11/2026. Candidato derrotado pode ter empresa e contratar; o ponto é a escolha sem disputa.",
+     "valor": 143840.0, "secretaria": "Secretaria de Licitações e Compras", "refs": ["2026NE00007"]}
+  ]
+}

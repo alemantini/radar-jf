@@ -471,6 +471,13 @@ def main():
             a["nome"] = nomes.get(a["cnpj"]) or a.get("nome") or ""
             alertas.append(a)
 
+    # 12. sinais apurados à mão (contratações diretas conferidas uma a uma)
+    fm = RAIZ / "data" / "manual" / "alertas_manuais.json"
+    if fm.exists():
+        for a in json.loads(fm.read_text(encoding="utf-8")).get("sinais", []):
+            a["nome"] = nomes.get(a["cnpj"]) or a.get("nome") or ""
+            alertas.append(a)
+
     # fracionamento só faz sentido para empresas (associações e órgãos recebem repasses parcelados)
     def empresa(c):
         return bool(re.search(r"empres[áa]ri|limitada|an[ôo]nima|eireli|individual", (cad.get(c) or {}).get("natureza") or "", re.I))
@@ -494,6 +501,7 @@ def main():
         "desconto": "Licitação sem desconto",
         "socio_comum": "Sócio em comum com outro fornecedor",
         "endereco": "Mesmo endereço de outro fornecedor",
+        "apuracao": "Contratação direta: apuração do Radar",
     }
     alertas.sort(key=lambda a: -a["valor"])
     # data em que cada alerta apareceu pela primeira vez (para o resumo do dia e o canal no WhatsApp)
@@ -514,7 +522,8 @@ def main():
                       "Receita Federal (cadastro de CNPJ, via minhareceita.org)",
                       "Tribunal Superior Eleitoral (doações de 2024)",
                       "Controladoria-Geral da União (CEIS e CNEP)",
-                      "Portal Nacional de Contratações Públicas (PNCP)"],
+                      "Portal Nacional de Contratações Públicas (PNCP)",
+                      "Portal da Transparência da Prefeitura de Juiz de Fora (contratações diretas)"],
            "alertas": alertas}
     SAIDA.write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("Alertas:", res["contagem"])
