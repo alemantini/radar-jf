@@ -475,7 +475,7 @@ def main():
     fm = RAIZ / "data" / "manual" / "alertas_manuais.json"
     if fm.exists():
         for a in json.loads(fm.read_text(encoding="utf-8")).get("sinais", []):
-            a["nome"] = nomes.get(a["cnpj"]) or a.get("nome") or ""
+            a["nome"] = a.get("nome") or nomes.get(a["cnpj"]) or ""  # nome conferido na Receita
             alertas.append(a)
 
     # fracionamento só faz sentido para empresas (associações e órgãos recebem repasses parcelados)
