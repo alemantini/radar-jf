@@ -1,5 +1,5 @@
 {
-  "obs": "Sinais apurados à mão a partir da lista de Contratação Direta 2026 do Portal da Transparência (exportada em 28/11/2026), cruzada com os empenhos, o cadastro da Receita e as doações de 2024. Sem nome de pessoa física. Conferir antes de cada mudança.",
+  "obs": "Sinais apurados à mão a partir da lista de Contratação Direta 2026 do Portal da Transparência (exportada em 28/11/2026), cruzada com os empenhos, o cadastro da Receita e as doações de 2024. Sem nome de pessoa física. Conferir antes de cada mudança. Os sinais do tipo pac foram apurados em 30/11/2026 nos empenhos de 2026 (dados até 19/11/2026).",
   "sinais": [
     {"tipo": "apuracao", "cnpj": "60480301000191", "nome": "Bella Vista Engenharia e Geotecnia Ltda",
      "titulo": "Inexigibilidade para empresa com um ano de vida",
@@ -16,6 +16,18 @@
     {"tipo": "apuracao", "cnpj": "14802254000138", "nome": "Miranda Treinamentos e Servicos Ltda",
      "titulo": "Empresa de candidato a vereador contratada sem licitação",
      "detalhe": "O único sócio desta empresa foi candidato a vereador em Juiz de Fora em 2024 (Avante, não eleito) e aparece como doador da própria campanha (R$ 11.448,00). Em maio de 2026 a empresa foi contratada sem licitação, por dispensa (n.º 055/2026), para fornecer brigadista ao Mercado Municipal: R$ 143.840,00 empenhados, cerca de R$ 91 mil pagos até 23/11/2026. Candidato derrotado pode ter empresa e contratar; o ponto é a escolha sem disputa.",
-     "valor": 143840.0, "secretaria": "Secretaria de Licitações e Compras", "refs": ["2026NE00007"]}
+     "valor": 143840.0, "secretaria": "Secretaria de Licitações e Compras", "refs": ["2026NE00007"]},
+    {"tipo": "pac", "cnpj": "66748955000130", "nome": "Almeida Sapata Engenharia e Construções Ltda",
+     "titulo": "Obra emergencial do PAC sem nenhum pagamento em oito meses",
+     "detalhe": "Contratada sem licitação, por emergência, para a 1ª fase da macrodrenagem do Córrego São Pedro, no Mariano Procópio, com dinheiro do PAC (termo de compromisso federal 1098.077-54/2024). Contrato assinado em 19/03/2026, prazo de 12 meses e R$ 21.026.479,09 reservados. A imprensa noticiou o início das obras em março, mas até 19/11/2026 nenhum pagamento à empresa aparece nos gastos da Prefeitura, em nenhuma fonte de recurso. Pode ser obra parada, medição não aprovada pela Caixa ou dinheiro federal que não chegou; vale perguntar qual é o caso. Veja a página PAC em Juiz de Fora.",
+     "valor": 21026479.09, "secretaria": "Secretaria de Obras", "refs": ["2026NE00137"]},
+    {"tipo": "pac", "cnpj": "03193191000143", "nome": "ETC Empreendimentos e Tecnologia em Construções Ltda",
+     "titulo": "Obra do PAC com 1% pago e reserva cortada em R$ 11 milhões",
+     "detalhe": "Contratada por concorrência (n.º 020/2025) para projeto e obra da macrodrenagem e do esgoto do Bairro Industrial (Córrego Humaitá), com dinheiro do PAC (termo de compromisso federal 1098.077-54/2024). O empenho de fevereiro de 2026 foi de R$ 88.164.950,52 e teve R$ 11 milhões anulados durante o ano (ficou em R$ 77.164.950,52). Até 19/11/2026 foram pagos R$ 906.906,84, cerca de 1%. Em obra grande o pagamento começa devagar e a reserva pode ser ajustada ao cronograma, mas o corte e o ritmo merecem explicação. Veja a página PAC em Juiz de Fora.",
+     "valor": 77164950.52, "secretaria": "Secretaria de Obras", "refs": ["2026NE00117"]},
+    {"tipo": "pac", "cnpj": "66123540000170", "nome": "Consórcio Córrego São Pedro",
+     "titulo": "R$ 36,7 milhões reservados sem licitação e depois cancelados",
+     "detalhe": "Em abril de 2026 a Prefeitura reservou R$ 36.702.690,58 para este consórcio, em contratação emergencial sem licitação, para o projeto e a 2ª fase da macrodrenagem do Córrego São Pedro (Democrata, Vale do Ipê e Borboleta). No mesmo ano o empenho foi anulado por inteiro, e nada foi pago. O arquivo oficial não diz o motivo do cancelamento nem se a obra será contratada de outro jeito. Veja a página PAC em Juiz de Fora.",
+     "valor": 36702690.58, "secretaria": "Secretaria de Obras", "refs": ["2026NE00161"]}
   ]
 }

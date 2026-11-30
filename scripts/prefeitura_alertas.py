@@ -502,6 +502,7 @@ def main():
         "socio_comum": "Sócio em comum com outro fornecedor",
         "endereco": "Mesmo endereço de outro fornecedor",
         "apuracao": "Contratação direta: apuração do Radar",
+        "pac": "Obra do PAC: pagamento travado",
     }
     alertas.sort(key=lambda a: -a["valor"])
     # data em que cada alerta apareceu pela primeira vez (para o resumo do dia e o canal no WhatsApp)
