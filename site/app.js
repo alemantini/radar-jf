@@ -793,7 +793,7 @@ async function pgBueiros(arg) {
 // ---------- rotas ----------
 const SELO_NOVO = `<span class="selo-novo" aria-label="novo em 2026"><b>novo</b><small>2026</small></span>`;
 // itens recém-lançados ganham o selo "novo 2026" no menu (tirar daqui depois de algumas semanas)
-const NOVOS = new Set(["#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
+const NOVOS = new Set(["#/prefeitura/pac", "#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
 const SUBNAV = {
   camara: [
     ["novo", [["#/prefeita", "Com a prefeita ou contra?", "balanca"], ["#/votacoes", "Como votaram", "balanca"], ["#/diarias", "Diárias de viagem", "pin"], ["#/imoveis", "Imóveis alugados", "predios"], ["#/custo", "Custo por morador", "dinheiro"]]],
@@ -802,7 +802,7 @@ const SUBNAV = {
     ["consulte", [["#/teste", "Teste: qual vereador combina com você?", "balanca"], ["#/camara", "Vereadores", "pessoas"], ["#/busca", "Meu bairro", "pin"], ["#/agenda", "Agenda", "agenda"], ["#/atas", "Atas", "lupa"]]],
   ],
   prefeitura: [
-    ["novo", [["#/prefeitura/educacao", "Educação em números", "livro"], ["#/prefeitura/captacao", "Quem capta emendas", "alerta"], ["#/prefeitura/eventos", "Emendas que pagaram eventos", "dinheiro"], ["#/prefeitura/previdencia", "Previdência: multas e atrasos", "alerta"], ["#/prefeitura/obras", "Obras: previsto x feito", "predios"], ["#/prefeitura/alugueis", "Imóveis alugados", "predios"], ["#/prefeitura/hospitais", "Hospitais", "coracao"]]],
+    ["novo", [["#/prefeitura/pac", "PAC: obras federais em JF", "predios"], ["#/prefeitura/educacao", "Educação em números", "livro"], ["#/prefeitura/captacao", "Quem capta emendas", "alerta"], ["#/prefeitura/eventos", "Emendas que pagaram eventos", "dinheiro"], ["#/prefeitura/previdencia", "Previdência: multas e atrasos", "alerta"], ["#/prefeitura/obras", "Obras: previsto x feito", "predios"], ["#/prefeitura/alugueis", "Imóveis alugados", "predios"], ["#/prefeitura/hospitais", "Hospitais", "coracao"]]],
     ["alerta", [["#/prefeitura/alertas", "Sinais de alerta", "alerta"], ["#/prefeitura/combustivel", "Combustível", "carro"], ["#/prefeitura/chuvas", "Dinheiro das chuvas", "alerta"], ["#/prefeitura/emprestimos", "Empréstimos", "dinheiro"], ["#/prefeitura/aditivos", "Aditivos de contratos", "jornal"], ["#/prefeitura/supersalarios", "Supersalários", "dinheiro"], ["#/prefeitura/creditos", "Orçamento que muda", "repete"]]],
     ["olha", [["#/prefeitura/curiosas", "Coisas curiosas", "lupa"], ["#/prefeitura/lupa", "Na lupa", "lupa"], ["#/prefeitura/comissionados", "Cargos de confiança", "pessoas"], ["#/prefeitura/impostometro", "Impostômetro", "dinheiro"], ["#/prefeitura/placar", "Placar fiscal", "balanca"], ["#/prefeitura/emendas", "Emendas dos vereadores", "pessoas"], ["#/prefeitura/fornecedores", "Quem recebe", "maleta"]]],
     ["consulte", [["#/prefeitura", "Gastos por secretaria", "predios"], ["#/prefeitura/busca", "Buscar gasto", "lupa"], ["#/prefeitura/iptu", "Calculadora do IPTU", "dinheiro"]]],
@@ -858,6 +858,7 @@ function pgEscolha() {
     <div id="instalar-app"></div>
     <p class="sec-t">Novidades no Radar</p>
     <div class="novos">
+      <a href="#/prefeitura/pac" class="pref"><span class="nv-ic">${ic("predios")}</span><b>PAC em Juiz de Fora</b><small>As obras do dinheiro federal: quanto foi reservado, quanto foi pago e quem faz.</small>${SELO_NOVO}</a>
       <a href="#/teste"><span class="nv-ic">${ic("balanca")}</span><b>Teste: qual vereador combina com você?</b><small>Responda sobre votações da Câmara e sobre o seu bairro.</small>${SELO_NOVO}</a>
       <a href="#/quente"><span class="nv-ic">${ic("alerta")}</span><b>Assunto quente do mês</b><small>O que mais vereadores levaram às reuniões, mês a mês.</small>${SELO_NOVO}</a>
       <a href="#/defende"><span class="nv-ic">${ic("fala")}</span><b>Quem defende o quê</b><small>Os assuntos que cada vereador mais leva para a tribuna.</small>${SELO_NOVO}</a>

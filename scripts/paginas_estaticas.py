@@ -412,6 +412,7 @@ TEMAS = [
         ("#/prefeitura/emendas", "Emendas dos vereadores", "Dinheiro indicado por cada vereador no orçamento e quanto já foi pago."),
         ("#/prefeitura/combustivel", "Combustível da Prefeitura", "Quanto a Prefeitura paga em combustível, por ano e por órgão."),
         ("#/prefeitura/chuvas", "Dinheiro das chuvas", "Para onde foi o dinheiro ligado às chuvas."),
+        ("#/prefeitura/pac", "PAC em Juiz de Fora", "Obras do PAC na cidade: quanto foi reservado, quanto foi pago e quem foi contratado."),
         ("#/prefeitura/obras", "Obras: previsto x feito", "Orçamento previsto para obras comparado com o que foi executado."),
         ("#/prefeitura/hospitais", "Hospitais", "Quanto a Prefeitura paga aos hospitais."),
         ("#/prefeitura/previdencia", "Previdência", "Multas, juros e débitos parcelados com a previdência dos servidores (JFPREV)."),

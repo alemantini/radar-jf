@@ -569,6 +569,7 @@ async function rotaPrefeitura(p) {
   if (sub === "combustivel") return pgCombustivelPJF(a);
   if (sub === "previdencia") return pgPrevidencia();
   if (sub === "obras") return pgObrasPrevistas();
+  if (sub === "pac") return pgPac();
   return pgPrefInicio();
 }
 
@@ -1348,6 +1349,107 @@ function pgCuriosas() {
       <p><small class="sub">${x.link ? "Documento" : "Empenho"}: ${esc(x.emp)} · ${x.link ? "Contratada" : "Fornecedor"}: ${esc(x.forn)} · ${x.link ? `<a href="${esc(x.link[0])}" target="_blank" rel="noopener">${esc(x.link[1])}</a>` : `<a href="#/prefeitura/busca/${x.busca[0]}/${encodeURIComponent(x.busca[1])}">ver os lançamentos na busca de gastos ›</a>`}</small></p>
     </div>`).join("")}
     <div class="info">"Reservado" (empenhado) é o dinheiro separado para a despesa; "pago" é o que já saiu do caixa. Viu algo curioso nos gastos? Mande pelo botão do WhatsApp que a gente confere e pode entrar aqui.</div>`;
+}
+
+// ---------- PAC em Juiz de Fora (lista curada à mão em 30/11/2026) ----------
+// Entram só as obras em que um documento oficial liga o dinheiro ao PAC: o texto do empenho, o ato no Diário Oficial
+// ou o termo de compromisso federal citado no empenho. Valores de 2026 somados nos empenhos do arquivo oficial de despesas.
+// Para atualizar: some de novo os empenhos (campo emp) no arquivo de despesas antes de mudar qualquer valor.
+const PAC_JF = {
+  dados_ate: "2026-11-19",
+  grupos: [
+    ["drenagem", "Drenagem e esgoto (contra enchentes)"],
+    ["social", "Trabalho social com os moradores das obras"],
+    ["outras", "Outras obras e projetos"],
+  ],
+  obras: [
+    {g: "drenagem", t: "Macrodrenagem e esgoto do Bairro Industrial (Córrego Humaitá)", bairro: "Industrial, Zona Norte", forn: "ETC Empreendimentos e Tecnologia em Construções Ltda.", cnpj: "03193191000143",
+     e: 77164950.52, p: 906906.84, emp: "2026NE00117", busca: "ETC Empreendimentos", como: "Concorrência 020/2025",
+     pac: "Termo de compromisso federal 1098.077-54/2024 (citado no empenho); o trabalho social desta obra é pago \"com recursos do PAC\", segundo o Diário Oficial",
+     d: "Projeto e obra em contrato único (contratação integrada). O empenho começou em R$ 88,2 milhões e foi reduzido em R$ 11 milhões ao longo do ano. Em março a empresa fazia vistorias nos imóveis das ruas José Marangon e Augusto Marinas antes de começar."},
+    {g: "drenagem", t: "Córrego São Pedro, 1ª fase", bairro: "Mariano Procópio, Zona Nordeste", forn: "Almeida Sapata Engenharia e Construções Ltda.", cnpj: "66748955000130",
+     e: 21026479.09, p: 0, emp: "2026NE00137", busca: "Almeida Sapata", como: "Contratação emergencial, sem licitação",
+     pac: "Mesmo termo de compromisso federal 1098.077-54/2024 (citado no empenho); a Prefeitura anunciou a obra como do PAC, \"a custo zero para o município\"",
+     d: "Contrato assinado em 19/03/2026, com prazo de 12 meses: ampliar a canalização entre a linha férrea e a Av. Brasil, trocar travessias e fazer reservatório com bombeamento na Rua Feliciano Pena. As obras começaram em março, segundo a imprensa, mas até 19/11 nenhum pagamento aparece no arquivo oficial. A 2ª fase (Democrata, Vale do Ipê e Borboleta) chegou a ter R$ 36,7 milhões reservados para o Consórcio Córrego São Pedro em abril, também sem licitação, e o empenho foi anulado no mesmo ano."},
+    {g: "drenagem", t: "Macrodrenagem e esgoto de Santa Luzia (bacia do Ipiranga)", bairro: "Santa Luzia, Zona Sul", forn: "Consórcio Macrodrenagem Santa Luzia", cnpj: "66425436000130",
+     e: 13225511.41, p: 0, emp: "2026NE00193", busca: "Macrodrenagem Santa Luzia", como: "Concorrência 026/2025",
+     pac: "O empenho diz \"PAC Drenagem\"",
+     d: "Projeto anunciado em três etapas e mais de R$ 160 milhões, com reservatório no Teixeiras e alargamento de 2,2 km do córrego. Em 2026 foram reservados R$ 13,2 milhões e nada foi pago até 19/11."},
+    {g: "social", t: "Trabalho social da obra do Bairro Industrial", bairro: "Industrial", forn: "EMCASA (empresa municipal de habitação)", cnpj: "23871429000150",
+     e: 710387.20, p: 270269.55, emp: "2026NE00052", busca: "trabalho social industrial", como: "Dispensa 110/2025 (sem licitação, por ser empresa do próprio município)",
+     pac: "O empenho e o Diário Oficial dizem \"com recursos do PAC\"", ato: [136095, "04/11/2025"],
+     d: "Acompanhamento das famílias atingidas pela obra, exigido nos contratos do PAC."},
+    {g: "social", t: "Trabalho social da obra de Santa Luzia", bairro: "Santa Luzia", forn: "EMCASA (empresa municipal de habitação)", cnpj: "23871429000150",
+     e: 1031444.82, p: 0, emp: "2026NE00261", busca: "santaluzia", como: "Dispensa 060/2026",
+     pac: "O empenho diz \"recurso PAC\"; o Diário Oficial cita o PAC Cidades Sustentáveis e Resilientes", ato: [143120, "17/06/2026"], d: ""},
+    {g: "social", t: "Trabalho social da obra do Córrego São Pedro", bairro: "São Pedro", forn: "EMCASA (empresa municipal de habitação)", cnpj: "23871429000150",
+     e: 809423.68, p: 0, emp: "2026NE00263", busca: "trabalho social sao pedro", como: "Dispensa 062/2026",
+     pac: "O empenho diz \"recurso PAC\"; o Diário Oficial cita o PAC Cidades Sustentáveis e Resilientes", ato: [143174, "18/06/2026"], d: ""},
+    {g: "outras", t: "Casa da Mulher Brasileira", bairro: "", forn: "União Engenharia Ltda.", cnpj: "13401652000180",
+     e: 7097778.41, p: 1517272.90, emp: "2026NE00001", busca: "casa da mulher brasileira", org: "Secretaria Especial das Mulheres", como: "Concorrência 035/2025",
+     pac: "O empenho diz \"PAC\"", d: "Construção do centro de atendimento a mulheres em situação de violência. É a obra do PAC com mais dinheiro já pago em 2026."},
+    {g: "outras", t: "Escola em tempo integral de 5 salas", bairro: "Marilândia", forn: "LBD Engenharia Ltda.", cnpj: "20743945000100",
+     e: 3180057.25, p: 0, emp: "2026NE00002 e 2026NE00007", busca: "LBD Engenharia", como: "Concorrência 009/2025",
+     pac: "O empenho e o Diário Oficial dizem \"FNDE/Novo PAC\"", ato: [135788, "25/10/2025"], d: "Projeto e obra em contrato único. Nada pago até 19/11."},
+    {g: "outras", t: "Regularização fundiária do Jardim Gaúcho", bairro: "Jardim Gaúcho", forn: "EMCASA (empresa municipal de habitação)", cnpj: "23871429000150",
+     e: 702962.91, p: 426596.26, emp: "2026NE00051", busca: "reurb habitacao", como: "Dispensa 116/2024",
+     pac: "O empenho diz \"Novo PAC\" (proposta 56000001781/2023)", d: "Estudos para dar escritura aos moradores de uma área de interesse social (REURB-S)."},
+    {g: "outras", t: "Projeto de restauro do Museu Mariano Procópio", bairro: "Mariano Procópio", forn: "Land5 Arquitetura e Urbanismo Ltda.", cnpj: "40851323000103",
+     e: 298799.99, p: 0, emp: "2026NE00084 e 2026NE00085", busca: "Land5 Arquitetura", como: "Concorrência 012/2025",
+     pac: "O empenho e o Diário Oficial dizem \"Novo PAC 2023\"", ato: [139525, "21/02/2026"], d: "Só o projeto: fachadas, drenagem do entorno e acessibilidade do prédio e do parque."},
+  ],
+  // contenção de encostas: notícias de fev/2026 e empenhos depois disso (o empenho não cita o programa)
+  encostas: {
+    valor: 21.6e6, familias: 2168,
+    olavo: {e: 4351993.93, emp: "2026NE00364", data: "09/10/2026", forn: "Barra Nova Engenharia Ltda.", como: "Concorrência 011/2026", ante: 151091.25, ante_emp: "2026NE00206"},
+  },
+  diario: [
+    [125823, "01/01/2025", "Decreto 16.965 cria o Comitê de Gestão Institucional do PAC, para ajudar a prefeita nas decisões sobre o programa."],
+    [135897, "29/10/2025", "Convênio com a Cesama no PAC 3 (termo de compromisso 968373/2024), para as duas fazerem juntas as obras de saneamento."],
+    [140448, "21/03/2026", "Decreto 17.738 cria um grupo de trabalho para o acompanhamento social das obras de drenagem e contenção de encostas do Novo PAC."],
+  ],
+  noticias: [
+    ["https://tmc.com.br/brasil/r-216-mi-do-pac-para-encostas-em-juiz-de-fora-seguem-bloqueados-ha-11-meses/", "TMC, 25/02/2026", "R$ 21,6 mi do PAC para encostas seguem bloqueados há 11 meses"],
+    ["https://tribunademinas.com.br/noticias/cidade/26-02-2026/r-600-milhoes-em-obras-nao-chegaram-a-tempo-de-amenizar-tragedia-em-juiz-de-fora.html", "Tribuna de Minas, 26/02/2026", "R$ 600 milhões em obras não chegaram a tempo de amenizar tragédia"],
+    ["https://tribunademinas.com.br/noticias/cidade/20-03-2026/empresa-e-contratada-por-r-22-milhoes-para-dar-inicio-as-obras-de-macrodrenagem-do-corrego-sao-pedro.html", "Tribuna de Minas, 20/03/2026", "Empresa é contratada por R$ 22 milhões para as obras do Córrego São Pedro"],
+    ["https://www.itatiaia.com.br/juizdefora/pac-em-juiz-de-fora-andamento-de-obras-no-industrial-e-mariano-procopio/", "Itatiaia, 28/03/2026", "PAC em Juiz de Fora: andamento de obras no Industrial e Mariano Procópio"],
+    ["https://www.itatiaia.com.br/juizdefora/obras-de-macrodrenagem-na-zona-sul-de-juiz-de-fora-recebem-recursos-do-pac/", "Itatiaia, 14/10/2025", "Obras de macrodrenagem na Zona Sul recebem recursos do PAC"],
+  ],
+};
+const atoPJF = id => `https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id=${id}`;
+function pgPac() {
+  const P = PAC_JF, tot = P.obras.reduce((s, o) => s + o.e, 0), pago = P.obras.reduce((s, o) => s + o.p, 0);
+  const E = P.encostas;
+  const card = o => `<div class="alerta-card">
+      <div class="ac-topo"><span class="ac-tipo">${ic("predios")} ${esc(o.bairro || o.org || "")}</span><span class="ac-valor">${reais(o.e)}</span></div>
+      <b class="ac-nome">${esc(o.t)}</b>
+      <div class="tp-linha"><div class="tp-tit"><span>${o.p ? `${reais(o.p)} pagos (${pctTx(o.p, o.e)})` : "<b>nada pago</b> até " + dataBR(P.dados_ate)}</span></div>${barra2(o.p, o.e)}</div>
+      ${o.d ? `<p>${esc(o.d)}</p>` : ""}
+      <p><small class="sub">Empresa: <a href="#/prefeitura/empresa/2026/${o.cnpj}">${esc(o.forn)}</a> · ${esc(o.como)} · empenho ${esc(o.emp)} · <a href="#/prefeitura/busca/2026/${encodeURIComponent(o.busca || o.emp)}">conferir na busca</a>${o.ato ? ` · <a href="${atoPJF(o.ato[0])}" target="_blank" rel="noopener">ato de ${o.ato[1]} no Diário Oficial ›</a>` : ""}</small></p>
+      <p><small class="sub"><b>Por que é PAC:</b> ${esc(o.pac)}.</small></p>
+    </div>`;
+  app.innerHTML = `
+    <h1>PAC em Juiz de Fora</h1>
+    <p class="sub">O PAC (Novo Programa de Aceleração do Crescimento) é o programa de obras do governo federal. O dinheiro vem de Brasília, mas quem licita, contrata e fiscaliza a obra é a Prefeitura. Aqui estão as obras do PAC que aparecem nos gastos da Prefeitura em 2026: quanto foi reservado, quanto já foi pago e quem foi contratado.</p>
+    <div class="faixa-nums">
+      <div><b>${reais(tot)}</b><span>reservados (empenhados) em 2026 em ${P.obras.length} obras e serviços ligados ao PAC</span></div>
+      <div><b>${reais(pago)}</b><span>já pagos até ${dataBR(P.dados_ate)} (${pctTx(pago, tot)})</span></div>
+      <div><b>R$ 426,7 mi</b><span>destinados a Juiz de Fora pelo Ministério das Cidades em drenagem e encostas, segundo o próprio ministério (fev/2026)</span></div>
+    </div>
+    <div class="alerta-card">
+      <div class="ac-topo"><span class="ac-tipo">${ic("alerta")} Contenção de encostas</span><span class="ac-valor">${reaisCurto(E.valor)}</span></div>
+      <b class="ac-nome">O dinheiro das encostas ficou travado por falta de projeto</b>
+      <p>Em fevereiro de 2026, na semana da tragédia das chuvas, a imprensa mostrou que R$ 21,6 milhões do PAC para conter encostas no Graminha, na Vila Olavo Costa e na Cidade do Sol estavam bloqueados havia 11 meses. O termo foi assinado em julho de 2024, mas o dinheiro só sai depois que a Prefeitura entrega o projeto básico aprovado, e o prazo, que era abril de 2025, foi adiado várias vezes. As obras atenderiam ${fmt(E.familias)} famílias em área de risco.</p>
+      <p>Depois disso, os gastos oficiais mostram um anteprojeto para a encosta do Olavo Costa contratado sem licitação em abril (${reais(E.olavo.ante)}, empenho ${E.olavo.ante_emp}) e, em ${E.olavo.data}, a obra contratada: <b>${reais(E.olavo.e)}</b> para a ${esc(E.olavo.forn)} (${esc(E.olavo.como)}, empenho ${E.olavo.emp}), ainda sem pagamento. Os empenhos não citam o PAC, por isso esses valores não entram na soma acima. Não encontramos empenho de 2026 para as obras do Graminha e da Cidade do Sol.</p>
+      <p class="cu-perg"><b>Vale perguntar:</b> o projeto do Graminha e da Cidade do Sol já foi aprovado pelo Ministério das Cidades? O dinheiro foi liberado ou o prazo venceu?</p>
+    </div>
+    ${P.grupos.map(([g, nome]) => `<h2>${esc(nome)}</h2>${P.obras.filter(o => o.g === g).map(card).join("")}`).join("")}
+    <h2>No Diário Oficial</h2>
+    ${P.diario.map(([id, d, x]) => `<div class="ag-item fala"><div class="ag-tx"><small class="sub">${d}</small><p>${esc(x)}</p><div class="ag-bt"><a href="${atoPJF(id)}" target="_blank" rel="noopener">ver o ato ›</a></div></div></div>`).join("")}
+    <div class="info"><b>Como ler:</b> "reservado" (empenhado) é o dinheiro separado no orçamento para a obra; "pago" é o que já saiu do caixa. Em obra grande, a empresa recebe por etapa medida, então é normal o pago começar baixo. Mas obra que começou em março sem nenhum pagamento até novembro merece uma pergunta. Entram só obras em que o empenho, o Diário Oficial ou o termo de compromisso federal citado no empenho ligam o dinheiro ao PAC; pode haver outras obras do programa que o arquivo oficial não identifica. Os valores são de 2026; o que foi gasto em anos anteriores não aparece aqui.</div>
+    <h2>Para saber mais</h2>
+    ${P.noticias.map(([u, f, t]) => `<p><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a> <small class="sub">· ${esc(f)}</small></p>`).join("")}
+    <p class="sub fonte-linha">Fontes: <a href="${FONTE_PREF}" target="_blank" rel="noopener">arquivos de despesas do Portal da Transparência de Juiz de Fora</a> (dados até ${dataBR(P.dados_ate)}), <a href="https://www.pjf.mg.gov.br/e_atos/e_atos.php" target="_blank" rel="noopener">Diário Oficial do Município</a> e <a href="https://www.gov.br/casacivil/pt-br/novopac" target="_blank" rel="noopener">página do Novo PAC no governo federal</a>. Veja também <a href="#/prefeitura/chuvas">o dinheiro das chuvas</a> e <a href="#/prefeitura/obras">obras: previsto x feito</a>.</p>`;
 }
 
 // ---------- Imóveis alugados pela Prefeitura (lista curada; valores conferidos nos empenhos do Portal da Transparência) ----------
