@@ -1659,7 +1659,7 @@
 "n": 4,
 "fase": "Veto Total",
 "proposicao": "Projeto de Lei 249/2025",
-"ementa": "Estabelece a obrigatoriedade de fornecimento de água potável e acesso a instalações sanitárias aos trabalhadores terceirizados e temporários pelos condomínios comerciais e residenciais localizados no Município de Juiz de Fora, e dá outras providências.",
+"ementa": "Estabelece a obrigatoriedade de fornecimento de água potável e acesso às instalações sanitárias aos trabalhadores terceirizados e temporários pelos condomínios comerciais e residenciais localizados no Município de Juiz de Fora, e dá outras providências.",
 "autoria": "Vereadora Cida Oliveira",
 "quorum": "Maioria absoluta",
 "obs": "VISTA Vereadores Cida Oliveira, João Wagner Antoniol, Letícia Delgado, Kátia Franco, Yuri Fófano, André Mariano, Sargento Mello Casal, Cido Reis, Negro Bússola, Tiago Bonecão, Marlon Siqueira, Vitinho, Juraci Scheffer, Maurício Delgado, Fiote e André Luiz Vieira",
@@ -1788,40 +1788,18 @@
 {
 "n": 15,
 "fase": "1ª Discussão",
-"proposicao": "Projeto de Lei Complementar 19/2026",
-"ementa": "Altera a Lei 6910 de 31 de maio de 1986 e suas alterações posteriores.",
-"autoria": "Vereadora Roberta Lopes",
-"quorum": "Maioria absoluta",
-"obs": "VISTA Vereador Juraci Scheffer",
-"vista": true,
-"temas": []
-},
-{
-"n": 16,
-"fase": "1ª Discussão",
-"proposicao": "Projeto de Lei 237/2026",
-"ementa": "Institui o Programa Municipal de Incentivo ao Reaproveitamento e Doação de Tecnologias Assistivas para Idosos em Situação de Vulnerabilidade, denominado Assistência Solidária, e dá outras providências.",
-"autoria": "Vereador Julinho Rossignoli",
+"proposicao": "Projeto de Lei 84/2026",
+"ementa": "Dispõe sobre garantias aos trabalhadores vinculados a contratos de prestação de serviços terceirizados no âmbito do Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Sargento Mello Casal",
 "quorum": "Maioria simples",
-"obs": "LEITURA DOS PARECERES",
-"vista": false,
+"obs": "VISTA Vereadores Sargento Mello Casal, Laiz Perrut, Juraci Scheffer, Vitinho, Letícia Delgado e Luiz Otávio Fernandes Coelho - Pardal. USARAM DA PALAVRA Vereadores Sargento Mello Casal, Laiz Perrut e Juraci Scheffer",
+"vista": true,
 "temas": [
-"Pessoas idosas"
+"Trabalho"
 ]
 },
 {
-"n": 17,
-"fase": "1ª Discussão",
-"proposicao": "Projeto de Lei 239/2026",
-"ementa": "Institui no Município de Juiz de Fora o \"Dia Municipal de Conscientização sobre a Ataxia\", a ser celebrado anualmente em 25 de setembro, e dá outras providências.",
-"autoria": "Vereador Fiote",
-"quorum": "Maioria simples",
-"obs": "LEITURA DOS PARECERES",
-"vista": false,
-"temas": []
-},
-{
-"n": 18,
+"n": 16,
 "fase": "1ª Discussão",
 "proposicao": "Mensagem do Executivo (Projeto de Lei) 4737/2026",
 "ementa": "Altera a Lei nº 8.330, de 20 de outubro de 1993, a Lei nº 11.197, de 3 de agosto de 2006, e a Lei nº 1.716, de 26 de outubro de 1962, para disciplinar e harmonizar o regime jurídico da instalação e exploração de crematórios e da prestação de serviços de cremação de corpos e restos mortais humanos no Município de Juiz de Fora.",
@@ -1832,7 +1810,7 @@
 "temas": []
 },
 {
-"n": 19,
+"n": 17,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 247/2026",
 "ementa": "Torna obrigatória a divulgação de alerta de prevenção e enfrentamento ao racismo e à injúria racial em eventos abertos ao público realizados no Município de Juiz de Fora e dá outras providências.",
@@ -1843,7 +1821,7 @@
 "temas": []
 },
 {
-"n": 20,
+"n": 18,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 80/2025",
 "ementa": "Institui o Programa Municipal de Avaliação Escolar - PROVA-JF e a Bonificação de Desempenho Profissional para os docentes da rede pública municipal de Juiz de Fora, e dá outras providências.",
@@ -1856,17 +1834,61 @@
 ]
 },
 {
+"n": 19,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei Complementar 19/2026",
+"ementa": "Altera a Lei 6910 de 31 de maio de 1986 e suas alterações posteriores.",
+"autoria": "Vereadora Roberta Lopes",
+"quorum": "Maioria absoluta",
+"obs": "VISTA Vereador Juraci Scheffer",
+"vista": true,
+"temas": []
+},
+{
+"n": 20,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 237/2026",
+"ementa": "Institui o Programa Municipal de Incentivo ao Reaproveitamento e Doação de Tecnologias Assistivas para Idosos em Situação de Vulnerabilidade, denominado Assistência Solidária, e dá outras providências.",
+"autoria": "Vereador Julinho Rossignoli",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": [
+"Pessoas idosas"
+]
+},
+{
 "n": 21,
 "fase": "1ª Discussão",
-"proposicao": "Projeto de Lei 84/2026",
-"ementa": "Dispõe sobre garantias aos trabalhadores vinculados a contratos de prestação de serviços terceirizados no âmbito do Município de Juiz de Fora e dá outras providências.",
-"autoria": "Vereador Sargento Mello Casal",
+"proposicao": "Projeto de Lei 239/2026",
+"ementa": "Institui no Município de Juiz de Fora o \"Dia Municipal de Conscientização sobre a Ataxia\", a ser celebrado anualmente em 25 de setembro, e dá outras providências.",
+"autoria": "Vereador Fiote",
 "quorum": "Maioria simples",
-"obs": "VISTA Vereadores Sargento Mello Casal, Laiz Perrut, Juraci Scheffer, Vitinho, Letícia Delgado e Luiz Otávio Fernandes Coelho - Pardal. USARAM DA PALAVRA Vereadores Sargento Mello Casal, Laiz Perrut e Juraci Scheffer. 22 Apreciação Preliminar. Art",
-"vista": true,
-"temas": [
-"Trabalho"
-]
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": []
+},
+{
+"n": 22,
+"fase": "1ª Discussão",
+"proposicao": "Mensagem do Executivo (Projeto de Lei) 4740/2026",
+"ementa": "Altera o percentual definido no inciso II, do art. 4º da Lei nº 15.300, de 30 de dezembro de 2025, para os fins que especifica.",
+"autoria": "Executivo",
+"quorum": "Maioria absoluta com a presença de 2/3 dos Membros",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": []
+},
+{
+"n": 23,
+"fase": "1ª Discussão",
+"proposicao": "Mensagem do Executivo (Projeto de Lei) 4742/2026",
+"ementa": "Altera o art. 23 da Lei Municipal nº 15.173, de 5 de agosto de 2025, que dispõe sobre as diretrizes para a elaboração e execução da Lei Orçamentária Anual para o exercício financeiro de 2026 e dá outras providências.",
+"autoria": "Executivo",
+"quorum": "Maioria absoluta com a presença de 2/3 dos Membros",
+"obs": "LEITURA DOS PARECERES. 24 Apreciação Preliminar. Art",
+"vista": false,
+"temas": []
 },
 {
 "n": 94,
@@ -1875,19 +1897,8 @@
 "ementa": "Dispõe sobre a proibição de afixação de cartazes ou placas informativas a favor do aborto nos locais que menciona no âmbito do município.",
 "autoria": "Vereadora Roberta Lopes",
 "quorum": "Maioria simples",
-"obs": "VISTA Vereadora Laiz Perrut. 23 Apreciação Preliminar. Art",
+"obs": "VISTA Vereadora Laiz Perrut. 25 Apreciação Preliminar. Art",
 "vista": true,
-"temas": []
-},
-{
-"n": 94,
-"fase": "Regimento Interno",
-"proposicao": "Projeto de Lei 285/2025",
-"ementa": "Dispõe sobre a elaboração e publicação periódica de estatísticas sobre violações de direitos de crianças e adolescentes no Município de Juiz de Fora e dá outras providências.",
-"autoria": "Vereadora Roberta Lopes",
-"quorum": "Maioria simples",
-"obs": "LEITURA DOS PARECERES. 24 Apreciação Preliminar. Art",
-"vista": false,
 "temas": []
 },
 {
@@ -1897,7 +1908,7 @@
 "ementa": "Institui o Programa Municipal Casas Ancestrais e dá outras providências.",
 "autoria": "Vereadora Laiz Perrut",
 "quorum": "Maioria simples",
-"obs": "VISTA Vereadores Roberta Lopes, André Mariano, Vitinho, Sargento Mello Casal e Kátia Franco. USOU DA PALAVRA Vereadora Laiz Perrut. 25 Apreciação Preliminar. Art",
+"obs": "VISTA Vereadores Roberta Lopes, André Mariano, Vitinho, Sargento Mello Casal e Kátia Franco. USOU DA PALAVRA Vereadora Laiz Perrut. 26 Apreciação Preliminar. Art",
 "vista": true,
 "temas": []
 },
@@ -1908,10 +1919,29 @@
 "ementa": "Determina a realização de exames toxicológicos em agentes públicos municipais no âmbito da administração pública no município de Juiz de Fora e dá outras providências.",
 "autoria": "Vereadora Roberta Lopes",
 "quorum": "Maioria simples",
-"obs": "VISTA Vereadores Sargento Mello Casal, Juraci Scheffer, Cida Oliveira e Laiz Perrut",
+"obs": "VISTA Vereadores Sargento Mello Casal, Juraci Scheffer, Cida Oliveira e Laiz Perrut. 27 Apreciação Preliminar. Art",
 "vista": true,
+"temas": []
+},
+{
+"n": 94,
+"fase": "Regimento Interno",
+"proposicao": "Projeto de Lei 285/2025",
+"ementa": "Dispõe sobre a elaboração e publicação periódica de estatísticas sobre violações de direitos de crianças e adolescentes no Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereadora Roberta Lopes",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
 "temas": []
 }
 ]
+},
+{
+"data": "2026-12-01",
+"cod": "5193",
+"nome": "1ª Reunião Ordinária - 12º Período",
+"hora": "17:30",
+"url": "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5193",
+"itens": []
 }
 ]
