@@ -1,0 +1,909 @@
+{
+ "atualizado": "30/11/2026",
+ "despesas": {
+  "2025": {
+   "ate": "2025-12-31",
+   "total": 1199068.07,
+   "tipos": {
+    "diarias_pais": 197937.06,
+    "passagens": 698047.38,
+    "hospedagem": 244973.51,
+    "diarias_exterior": 58110.12
+   },
+   "secretarias": [
+    [
+     "Secretaria de Licitações e Contratos",
+     761784.03,
+     {
+      "passagens": 579058.78,
+      "hospedagem": 165863.79,
+      "diarias_pais": 16861.46
+     }
+    ],
+    [
+     "Secretaria de Saúde",
+     90940.76,
+     {
+      "passagens": 31217.14,
+      "hospedagem": 40225.86,
+      "diarias_pais": 19497.76
+     }
+    ],
+    [
+     "Procon (Fundo Municipal do Consumidor)",
+     78711.57,
+     {
+      "passagens": 35597.33,
+      "hospedagem": 18233.58,
+      "diarias_pais": 24880.66
+     }
+    ],
+    [
+     "Secretaria de Governo",
+     41545.33,
+     {
+      "diarias_pais": 22997.83,
+      "diarias_exterior": 18547.5
+     }
+    ],
+    [
+     "Secretaria de Transporte e Trânsito",
+     36876.88,
+     {
+      "diarias_exterior": 7523.32,
+      "diarias_pais": 8459.2,
+      "passagens": 18293.27,
+      "hospedagem": 2601.09
+     }
+    ],
+    [
+     "Funalfa",
+     32453.98,
+     {
+      "diarias_pais": 9150.28,
+      "hospedagem": 10830.23,
+      "passagens": 12473.47
+     }
+    ],
+    [
+     "JFPrev",
+     30157.8,
+     {
+      "hospedagem": 4321.93,
+      "passagens": 14249.87,
+      "diarias_pais": 11586.0
+     }
+    ],
+    [
+     "Secretaria da Fazenda",
+     22007.72,
+     {
+      "diarias_pais": 8923.42,
+      "diarias_exterior": 13084.3
+     }
+    ],
+    [
+     "Secretaria de Educação",
+     21145.74,
+     {
+      "diarias_pais": 13695.67,
+      "hospedagem": 2897.03,
+      "passagens": 4553.04
+     }
+    ],
+    [
+     "Secretaria de Desenvolvimento Urbano com Participação Popular (SEDUPP)",
+     13857.2,
+     {
+      "diarias_exterior": 10980.0,
+      "diarias_pais": 2877.2
+     }
+    ],
+    [
+     "Secretaria de Assistência Social",
+     11588.3,
+     {
+      "diarias_pais": 11588.3
+     }
+    ],
+    [
+     "Secretaria de Turismo",
+     11388.14,
+     {
+      "diarias_pais": 11388.14
+     }
+    ],
+    [
+     "Secretaria de Comunicação Pública",
+     8740.0,
+     {
+      "diarias_pais": 765.0,
+      "diarias_exterior": 7975.0
+     }
+    ],
+    [
+     "Secretaria de Obras",
+     5282.0,
+     {
+      "diarias_pais": 5282.0
+     }
+    ],
+    [
+     "Secretaria Especial das Mulheres",
+     5113.45,
+     {
+      "diarias_pais": 5113.45
+     }
+    ],
+    [
+     "Secretaria de Meio Ambiente e Mudancas Climaticas",
+     4946.37,
+     {
+      "diarias_pais": 4946.37
+     }
+    ],
+    [
+     "Secretaria Especial de Igualdade Racial",
+     4672.76,
+     {
+      "diarias_pais": 4672.76
+     }
+    ],
+    [
+     "Fundacao Museu Mariano Procopio",
+     4570.88,
+     {
+      "diarias_pais": 1966.4,
+      "passagens": 2604.48
+     }
+    ],
+    [
+     "Secretaria de Desenvolvimento Sustentável, Inclusivo, Inovação e Competitividade (SEDIC)",
+     4227.06,
+     {
+      "diarias_pais": 4227.06
+     }
+    ],
+    [
+     "Secretaria de Esporte e Lazer",
+     3349.5,
+     {
+      "diarias_pais": 3349.5
+     }
+    ],
+    [
+     "Secretaria de Recursos Humanos",
+     1830.0,
+     {
+      "diarias_pais": 1830.0
+     }
+    ],
+    [
+     "Procuradoria Geral do Municipio",
+     1606.2,
+     {
+      "diarias_pais": 1606.2
+     }
+    ],
+    [
+     "Secretaria Especial de Direitos Humanos",
+     986.4,
+     {
+      "diarias_pais": 986.4
+     }
+    ],
+    [
+     "Secretaria de Agricultura, Pecuaria e Abastecimento",
+     926.0,
+     {
+      "diarias_pais": 926.0
+     }
+    ],
+    [
+     "Demlurb",
+     360.0,
+     {
+      "diarias_pais": 360.0
+     }
+    ]
+   ],
+   "fornecedores": [
+    [
+     "WC VIAGENS E TURISMO LTDA",
+     "13480254000104",
+     539145.29,
+     {
+      "passagens": 385056.72,
+      "hospedagem": 154088.57
+     }
+    ],
+    [
+     "MTA TURISMO E CIA LTDA",
+     "52185488000172",
+     330600.0,
+     {
+      "passagens": 257200.0,
+      "hospedagem": 73400.0
+     }
+    ],
+    [
+     "BILACORP VIAGENS E TURISMO LTDA EPP",
+     "27829511000177",
+     73275.6,
+     {
+      "passagens": 55790.66,
+      "hospedagem": 17484.94
+     }
+    ]
+   ],
+   "exterior": [
+    [
+     "2025-02-21",
+     "Secretaria de Desenvolvimento Urbano com Participação Popular (SEDUPP)",
+     10980.0,
+     ""
+    ],
+    [
+     "2025-02-25",
+     "Secretaria da Fazenda",
+     4986.27,
+     ""
+    ],
+    [
+     "2025-02-28",
+     "Secretaria de Governo",
+     5642.35,
+     ""
+    ],
+    [
+     "2025-03-06",
+     "Secretaria de Transporte e Trânsito",
+     7523.32,
+     ""
+    ],
+    [
+     "2025-05-08",
+     "Secretaria de Governo",
+     5550.0,
+     "Holanda, programação da Frente Nacional de Prefeitos"
+    ],
+    [
+     "2025-08-26",
+     "Secretaria da Fazenda",
+     8098.03,
+     ""
+    ],
+    [
+     "2025-09-29",
+     "Secretaria de Governo",
+     7355.15,
+     "China"
+    ],
+    [
+     "2025-09-29",
+     "Secretaria de Comunicação Pública",
+     7975.0,
+     ""
+    ]
+   ]
+  },
+  "2026": {
+   "ate": "2026-11-27",
+   "total": 648890.17,
+   "tipos": {
+    "diarias_pais": 70440.85,
+    "hospedagem": 146612.17,
+    "passagens": 391215.82,
+    "diarias_exterior": 40621.33
+   },
+   "secretarias": [
+    [
+     "Secretaria de Licitações e Contratos",
+     438497.68,
+     {
+      "passagens": 309998.91,
+      "hospedagem": 123553.4,
+      "diarias_pais": 896.0,
+      "diarias_exterior": 4049.37
+     }
+    ],
+    [
+     "Secretaria de Saúde",
+     71380.08,
+     {
+      "passagens": 64966.51,
+      "diarias_pais": 6413.57
+     }
+    ],
+    [
+     "JFPrev",
+     40065.6,
+     {
+      "diarias_pais": 11189.5,
+      "hospedagem": 12625.7,
+      "passagens": 16250.4
+     }
+    ],
+    [
+     "Secretaria de Governo",
+     39455.07,
+     {
+      "diarias_pais": 18682.11,
+      "diarias_exterior": 20772.96
+     }
+    ],
+    [
+     "Procon",
+     16050.68,
+     {
+      "diarias_pais": 5617.61,
+      "hospedagem": 10433.07
+     }
+    ],
+    [
+     "Secretaria de Transporte e Trânsito",
+     8833.81,
+     {
+      "diarias_pais": 3624.88,
+      "diarias_exterior": 5208.93
+     }
+    ],
+    [
+     "Secretaria de Desenvolvimento Urbano com Participação Popular (SEDUPP)",
+     6468.92,
+     {
+      "diarias_pais": 6468.92
+     }
+    ],
+    [
+     "Secretaria de Desenvolvimento Sustentável, Inclusivo, Inovação e Competitividade (SEDIC)",
+     6335.61,
+     {
+      "diarias_exterior": 5635.61,
+      "diarias_pais": 700.0
+     }
+    ],
+    [
+     "Secretaria de Obras",
+     5944.46,
+     {
+      "diarias_pais": 990.0,
+      "diarias_exterior": 4954.46
+     }
+    ],
+    [
+     "Secretaria de Desenvolvimento Agrario",
+     3657.4,
+     {
+      "diarias_pais": 3657.4
+     }
+    ],
+    [
+     "Secretaria da Fazenda",
+     3574.44,
+     {
+      "diarias_pais": 3574.44
+     }
+    ],
+    [
+     "Funalfa",
+     3057.84,
+     {
+      "diarias_pais": 3057.84
+     }
+    ],
+    [
+     "Secretaria de Meio Ambiente e Mudancas Climaticas",
+     910.0,
+     {
+      "diarias_pais": 910.0
+     }
+    ],
+    [
+     "Secretaria Especial de Igualdade Racial",
+     900.0,
+     {
+      "diarias_pais": 900.0
+     }
+    ],
+    [
+     "Controladoria Geral do Municipio",
+     851.6,
+     {
+      "diarias_pais": 851.6
+     }
+    ],
+    [
+     "Secretaria Especial das Mulheres",
+     796.2,
+     {
+      "diarias_pais": 796.2
+     }
+    ],
+    [
+     "Secretaria de Assistência Social",
+     746.0,
+     {
+      "diarias_pais": 746.0
+     }
+    ],
+    [
+     "Secretaria de Turismo",
+     744.78,
+     {
+      "diarias_pais": 744.78
+     }
+    ],
+    [
+     "Secretaria de Educação",
+     620.0,
+     {
+      "diarias_pais": 620.0
+     }
+    ]
+   ],
+   "fornecedores": [
+    [
+     "WC VIAGENS E TURISMO LTDA",
+     "13480254000104",
+     537827.99,
+     {
+      "hospedagem": 146612.17,
+      "passagens": 391215.82
+     }
+    ]
+   ],
+   "exterior": [
+    [
+     "2026-02-09",
+     "Secretaria de Desenvolvimento Sustentável, Inclusivo, Inovação e Competitividade (SEDIC)",
+     5635.61,
+     ""
+    ],
+    [
+     "2026-03-24",
+     "Secretaria de Transporte e Trânsito",
+     5208.93,
+     ""
+    ],
+    [
+     "2026-03-27",
+     "Secretaria de Governo",
+     5092.96,
+     "Holanda, programação da Frente Nacional de Prefeitos"
+    ],
+    [
+     "2026-04-07",
+     "Secretaria de Obras",
+     4954.46,
+     ""
+    ],
+    [
+     "2026-09-01",
+     "Secretaria de Governo",
+     7840.0,
+     "Cidades irmãs de Hunan (China), demanda da SAS e da SEDIC"
+    ],
+    [
+     "2026-09-01",
+     "Secretaria de Governo",
+     7840.0,
+     "Cidades irmãs de Hunan (China), demanda da SAS e da SEDIC"
+    ],
+    [
+     "2026-10-20",
+     "Secretaria de Licitações e Contratos",
+     4049.37,
+     ""
+    ]
+   ]
+  }
+ },
+ "viagens_adm": {
+  "meses": [
+   "2025-01",
+   "2026-04"
+  ],
+  "lancamentos": 275,
+  "pessoas": 102,
+  "total": 138841.16,
+  "por_ano": {
+   "2025": 120991.19,
+   "2026": 17849.97
+  },
+  "ao_aeroporto_rio": 68,
+  "destinos": [
+   [
+    "Belo Horizonte/MG",
+    108,
+    44728.07
+   ],
+   [
+    "Rio de Janeiro/RJ",
+    81,
+    18274.0
+   ],
+   [
+    "Brasília/DF",
+    27,
+    10016.52
+   ],
+   [
+    "São Paulo/SP",
+    6,
+    4399.7
+   ],
+   [
+    "Viçosa/MG",
+    5,
+    1957.47
+   ],
+   [
+    "Porto Alegre/RS",
+    5,
+    4550.0
+   ],
+   [
+    "Foz do Iguaçu/PR",
+    4,
+    2220.0
+   ],
+   [
+    "Goianá/MG",
+    4,
+    240.0
+   ],
+   [
+    "João Pessoa/PB",
+    3,
+    2425.0
+   ],
+   [
+    "São José dos Campos/SP São Paulo/SP",
+    3,
+    3246.0
+   ],
+   [
+    "Vitória/ES",
+    2,
+    1036.79
+   ],
+   [
+    "Goiânia/GO",
+    2,
+    1230.0
+   ],
+   [
+    "Contagem/MG",
+    2,
+    468.6
+   ],
+   [
+    "Visconde do Rio Branco/MG",
+    2,
+    180.0
+   ],
+   [
+    "Jaboticatubas/MG",
+    2,
+    542.4
+   ],
+   [
+    "Ervália/MG",
+    2,
+    240.0
+   ],
+   [
+    "Londrina/PR",
+    2,
+    9966.38
+   ],
+   [
+    "Uberlândia/MG",
+    2,
+    1340.0
+   ],
+   [
+    "Aracaju/SE",
+    2,
+    1696.71
+   ],
+   [
+    "Capitólio/MG",
+    2,
+    1242.6
+   ]
+  ],
+  "mais_viajam": [
+   [
+    "Prefeita",
+    "Secretaria de Governo",
+    22,
+    39.75,
+    11150.67,
+    "Brasília/DF, Belo Horizonte/MG, Rio de Janeiro/RJ, Holanda"
+   ],
+   [
+    "Gerente",
+    "Agência de Proteção e Defesa do Consumidor",
+    11,
+    27.5,
+    5754.39,
+    "Belo Horizonte/MG, Vitória/ES, São Paulo/SP, Porto Alegre/RS"
+   ],
+   [
+    "Secretário",
+    "Secretaria de Governo",
+    10,
+    25.5,
+    11043.52,
+    "Brasília/DF, Bogotá-Medellín- Cartagena/Colômbia"
+   ],
+   [
+    "Assessor",
+    "Secretaria de Governo",
+    28,
+    23.0,
+    4806.0,
+    "Rio de Janeiro/RJ, Belo Horizonte/MG, Viçosa/MG"
+   ],
+   [
+    "Superintendente",
+    "Agência de Proteção e Defesa do Consumidor",
+    10,
+    21.5,
+    4095.0,
+    "Belo Horizonte/MG, Vitória/ES, São Paulo/SP, Porto Alegre/RS"
+   ],
+   [
+    "Motorista",
+    "Agência de Proteção e Defesa do Consumidor",
+    14,
+    12.5,
+    4228.0,
+    "Belo Horizonte/MG, Rio de Janeiro/RJ"
+   ],
+   [
+    "Secretária",
+    "Secretaria de Educação",
+    4,
+    12.5,
+    2625.09,
+    "Belo Horizonte/MG, Viçosa/MG, Salvador/BA"
+   ],
+   [
+    "Gerente",
+    "Agência de Proteção e Defesa do Consumidor",
+    4,
+    11.75,
+    2705.0,
+    "São Paulo/SP, Porto Alegre/RS, Rio de Janeiro/RJ, Uberlândia/MG"
+   ],
+   [
+    "Motorista",
+    "Secretaria da Saúde",
+    11,
+    11.25,
+    4490.8,
+    "Belo Horizonte/MG, Rio de Janeiro/RJ"
+   ],
+   [
+    "Secretária de Obras",
+    "Secretaria de Obras",
+    1,
+    9.75,
+    5341.05,
+    "Amsterdã/Holanda"
+   ],
+   [
+    "Motorista",
+    "Secretaria da Saúde",
+    11,
+    9.25,
+    2705.4,
+    "Rio de Janeiro/RJ, Belo Horizonte/MG"
+   ],
+   [
+    "Motorista",
+    "Secretaria de Governo",
+    11,
+    8.5,
+    3145.0,
+    "Rio de Janeiro/RJ, Belo Horizonte/MG"
+   ],
+   [
+    "Supervisor II",
+    "Agência de Proteção e Defesa do Consumidor",
+    4,
+    8.5,
+    1970.0,
+    "Belo Horizonte/MG, João Pessoa/PB, Rio de Janeiro/RJ"
+   ],
+   [
+    "Gerente",
+    "Agência de Proteção e Defesa do Consumidor",
+    4,
+    8.25,
+    3440.0,
+    "Belo Horizonte/MG, Porto Alegre/RS"
+   ],
+   [
+    "Secretária",
+    "Secretaria da Saúde",
+    5,
+    8.0,
+    2049.69,
+    "Brasília/DF, Belo Horizonte/MG"
+   ]
+  ],
+  "internacionais": [
+   [
+    "09/03/2025 a 17/03/2025",
+    "Secretário",
+    "Secretaria de Governo",
+    "Bogotá-Medellín- Cartagena/Colômbia",
+    "Participar da Missão Internacional da Frente Nacional de Prefeitos - FNP (Mobilidade, resiliência climática, desenvolvimento urbano, políticas socias e de gênero).",
+    8.75,
+    6698.15
+   ],
+   [
+    "16/05/2025 a 26/05/2025",
+    "Prefeita",
+    "Secretaria de Governo",
+    "Holanda",
+    "Participar do evento Miissão Internacional: Resiliência Climáica e Gestão Hídrica da Frente Nacional de Prefeitos - FNP",
+    9.75,
+    5608.67
+   ],
+   [
+    "10/10/2025 a 23/10/2025",
+    "Assessor VI",
+    "Secretaria de Licitação e Gestão de Contratos",
+    "Yueyang - Hunan/China",
+    "Participar da Missão Oficial à China.",
+    2.0,
+    8000.0
+   ],
+   [
+    "10/04/2026 a 19/04/2026",
+    "Secretária de Obras",
+    "Secretaria de Obras",
+    "Amsterdã/Holanda",
+    "Participar da capacitação de gestores públicos com o tema \"Resiliência climática e gestão hídrica\" programada pela Frente Nacional de Prefeitos.",
+    9.75,
+    5341.05
+   ]
+  ],
+  "maiores": [
+   [
+    "03/11/2025 a 07/11/2025",
+    "Gerente",
+    "Departamento Municipal de Limpeza Urbana",
+    "Londrina/PR",
+    "Participar do Treinamento Internacional de Gestão Municipal de Resíduos Sólidos.",
+    5.0,
+    9066.38
+   ],
+   [
+    "10/10/2025 a 23/10/2025",
+    "Assessor VI",
+    "Secretaria de Licitação e Gestão de Contratos",
+    "Yueyang - Hunan/China",
+    "Participar da Missão Oficial à China.",
+    2.0,
+    8000.0
+   ],
+   [
+    "09/03/2025 a 17/03/2025",
+    "Secretário",
+    "Secretaria de Governo",
+    "Bogotá-Medellín- Cartagena/Colômbia",
+    "Participar da Missão Internacional da Frente Nacional de Prefeitos - FNP (Mobilidade, resiliência climática, desenvolvimento urbano, políticas socias e de gênero).",
+    8.75,
+    6698.15
+   ],
+   [
+    "16/05/2025 a 26/05/2025",
+    "Prefeita",
+    "Secretaria de Governo",
+    "Holanda",
+    "Participar do evento Miissão Internacional: Resiliência Climáica e Gestão Hídrica da Frente Nacional de Prefeitos - FNP",
+    9.75,
+    5608.67
+   ],
+   [
+    "10/04/2026 a 19/04/2026",
+    "Secretária de Obras",
+    "Secretaria de Obras",
+    "Amsterdã/Holanda",
+    "Participar da capacitação de gestores públicos com o tema \"Resiliência climática e gestão hídrica\" programada pela Frente Nacional de Prefeitos.",
+    9.75,
+    5341.05
+   ],
+   [
+    "11/11/2025 a 14/11/2025",
+    "Supervisora",
+    "Secretaria de Educação",
+    "Belo Horizonte/MG",
+    "Participar de Reunião Geral de Coordenadores de IPES e Pólos UAB no 21º Congresso Brasileiro de Ensino Superior à Distância (ESUD) e do 10º Congresso Internacional de Educação Superior a Dstância (CIESUD).",
+    4.0,
+    2285.26
+   ],
+   [
+    "26/08/2025 a 29/08/2025",
+    "Gerente",
+    "Agência de Proteção e Defesa do Consumidor",
+    "Porto Alegre/RS",
+    "Participar da eleição da Diretora Executiva , do XXII do Congresso da Associação Nacional do Ministério Público do Consumidor - MPCON e da 36ª reunião da Secretaria Nacional de Defesa do Consumidor",
+    4.0,
+    1670.0
+   ],
+   [
+    "01/04/2025 a 04/04/2025",
+    "Assessor III",
+    "Secretaria da Saúde",
+    "Belo Horizonte/MG",
+    "Participar do Encontro Mineiro de Comunicação e Mobilização em Saúde - EmiCOM/2025).",
+    3.0,
+    1574.26
+   ],
+   [
+    "20/10/2025 a 24/10/2025",
+    "TNM III",
+    "Secretaria de Obras",
+    "São José dos Campos/SP São Paulo/SP",
+    "Levar equipamento de vídeo inspeção para manutenção e substituição no fabricante. Participar da Feira Nacional de Saneamento e Meio Ambiente - FENASAN.",
+    5.0,
+    1446.0
+   ],
+   [
+    "04/11/2025 a 06/11/2025",
+    "Supervisora",
+    "Secretaria de Educação",
+    "Belo Horizonte/MG",
+    "Participar do Seminário Estadual de Educação Inclusiva e Educação Infantil.",
+    2.5,
+    1423.3
+   ],
+   [
+    "13/02/2025",
+    "Secretária",
+    "Secretaria da Fazenda",
+    "Belo Horizonte/MG",
+    "Participar do Fórum de Secretários da Fazenda e Finanças promovido pela Frente Nacional de Prefeitos (FNP).",
+    5.0,
+    1310.61
+   ],
+   [
+    "04/08/2025 a 07/08/2025",
+    "Nutricionista",
+    "Secretaria de Educação",
+    "Viçosa/MG",
+    "Participar do Encontro Estadual do PNAE 2025",
+    3.5,
+    1211.47
+   ]
+  ]
+ },
+ "casos": [
+  {
+   "titulo": "Missão à China (outubro de 2025): agência contratada sem licitação",
+   "fatos": [
+    "A Secretaria de Licitações e Contratos contratou a MTA Turismo e Cia Ltda (CNPJ 52.185.488/0001-72) por inexigibilidade de licitação (nº 073/2025, processo 14.436/2025) para planejar e executar a missão da delegação de Juiz de Fora à China, de 11 a 23/10/2025.",
+    "A contratação foi autorizada em 09/10/2025, dois dias antes da viagem.",
+    "Foram pagos R$ 330.600,00: R$ 257.200,00 em passagens (empenho 2025NE00508) e R$ 73.400,00 em hospedagem (empenho 2025NE00522). Os valores empenhados somam R$ 441.560,00.",
+    "Pela Receita Federal, a empresa foi aberta em 14/09/2023 no Rio de Janeiro, com capital de R$ 150 mil.",
+    "A Prefeitura já tinha ata de registro de preços (pregão eletrônico 131/2024) com outra agência para viagens nacionais e internacionais.",
+    "O empenho 2025NE00510, depois substituído, saiu com o CNPJ 31.249.949/0001-53, que na Receita pertence à Câmara de Comércio e Indústria Brasil-China.",
+    "O tamanho da delegação não aparece nos arquivos publicados."
+   ],
+   "perguntas": [
+    "Por que a missão foi contratada sem licitação, se havia agência contratada por pregão?",
+    "Quem fez parte da delegação e qual foi a programação?",
+    "Por que um empenho saiu no CNPJ da Câmara de Comércio Brasil-China?"
+   ],
+   "fonte": "Arquivo de despesas 2025 (Dados Abertos da Prefeitura) e cadastro de CNPJ da Receita Federal",
+   "pedido_lai": "Pedido de acesso à informação em preparação pelo Radar"
+  }
+ ]
+}

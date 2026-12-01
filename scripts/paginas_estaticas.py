@@ -410,6 +410,7 @@ TEMAS = [
         ("#/prefeitura/impostometro", "Impostômetro", "Impostos municipais pagos no ano: IPTU, ISS e ITBI, ao vivo."),
         ("#/prefeitura/iptu", "Calculadora do IPTU", "Simule o IPTU do seu imóvel."),
         ("#/prefeitura/emendas", "Emendas dos vereadores", "Dinheiro indicado por cada vereador no orçamento e quanto já foi pago."),
+        ("#/prefeitura/viagens", "Viagens da Prefeitura", "Passagens aéreas, hotéis e diárias pagos pela Prefeitura, por secretaria e por agência de viagens."),
         ("#/prefeitura/combustivel", "Combustível da Prefeitura", "Quanto a Prefeitura paga em combustível, por ano e por órgão."),
         ("#/prefeitura/chuvas", "Dinheiro das chuvas", "Para onde foi o dinheiro ligado às chuvas."),
         ("#/prefeitura/pac", "PAC em Juiz de Fora", "Obras do PAC na cidade: quanto foi reservado, quanto foi pago e quem foi contratado."),

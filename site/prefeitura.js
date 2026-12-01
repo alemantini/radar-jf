@@ -567,6 +567,7 @@ async function rotaPrefeitura(p) {
   if (sub === "curiosas") return pgCuriosas();
   if (sub === "alugueis") return pgAlugueisPJF();
   if (sub === "combustivel") return pgCombustivelPJF(a);
+  if (sub === "viagens") return pgViagensPJF(a);
   if (sub === "previdencia") return pgPrevidencia();
   if (sub === "obras") return pgObrasPrevistas();
   if (sub === "pac") return pgPac();
@@ -1308,6 +1309,68 @@ async function pgCombustivelPJF(anoArg) {
       </div>`).join("")}
     <div class="info"><b>Como ler:</b> "reservado" (empenhado) é o dinheiro separado no orçamento para a compra; "pago" é o que já saiu do caixa. Os números são somados exatamente como estão no arquivo oficial, com reforços e anulações. Em alguns empenhos o pago aparece maior que o reservado no mesmo ano; é assim que o arquivo da Prefeitura registra, por isso mostramos os dois números. Entram as compras de combustível em distribuidoras e postos e o serviço de cartão de abastecimento da frota (empresa que gerencia os abastecimentos). <b>Não entram</b> os contratos de aluguel de carros, ônibus e caminhões nem os serviços de transporte contratados (como o transporte escolar), mesmo quando o combustível está incluído no preço. Por isso este número não é o custo total da frota. ${A.com_lubrificante ? `Em ${A.com_lubrificante} ${A.com_lubrificante > 1 ? "empenhos" : "empenho"} a distribuidora também vendeu lubrificante, e o arquivo não separa os valores.` : ""} Gastar mais combustível não é, sozinho, sinal de problema: o tamanho da frota e o tipo de serviço de cada secretaria são diferentes. Para conferir qualquer número, use o link "conferir na busca" ou procure o número do empenho no Portal da Transparência.</div>
     <p class="sub fonte-linha">Também dá para ver o <a href="#/combustivel">combustível dos vereadores</a>. Fonte: <a href="${FONTE_PREF}" target="_blank" rel="noopener">arquivos de despesas do Portal da Transparência de Juiz de Fora</a> (dados até ${dataBR(A.ate)}). Atualizado em ${esc(C.atualizado)}.</p>`;
+}
+
+// ---------- Viagens da Prefeitura (tools/viagens.py: arquivos de despesas + Viagens Administrativas) ----------
+async function pgViagensPJF(anoArg) {
+  const V = await fetch("dados/prefeitura/viagens.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!V || !V.despesas) { app.innerHTML = `<h1>Viagens da Prefeitura</h1><p class="sub">Os dados não carregaram. Tente de novo em instantes.</p>`; return; }
+  const anos = Object.keys(V.despesas).sort().reverse();
+  const ano = anos.includes(anoArg) ? anoArg : anos[0];
+  const A = V.despesas[ano], VA = V.viagens_adm;
+  const brl = v => "R$ " + v.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const T = A.tipos, t = k => T[k] || 0;
+  const NOMES_T = {passagens: "Passagens aéreas", hospedagem: "Hospedagem (hotéis)", diarias_pais: "Diárias no Brasil", diarias_exterior: "Diárias no exterior"};
+  const anoAtual = ano === String(new Date().getFullYear());
+  const MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const mesBR = m => { const [a, mm] = m.split("-"); return MESES_LONGOS[+mm - 1] + " de " + a; };
+  const barras = (lista, iv, rot, sub) => { const mx = Math.max(...lista.map(x => Math.max(x[iv], 0)), 1); return lista.map(x => `
+      <div class="tp-linha">
+        <div class="tp-tit"><b>${rot(x)}</b><span>${brl(x[iv])}</span></div>
+        <span class="tp-barra"><i style="width:${(100 * Math.max(x[iv], 0) / mx).toFixed(1)}%"></i></span>
+        ${sub ? `<small class="sub">${sub(x)}</small>` : ""}
+      </div>`).join(""); };
+  const NOMES_t = {passagens: "passagens aéreas", hospedagem: "hotéis", diarias_pais: "diárias no Brasil", diarias_exterior: "diárias no exterior"};
+  const tiposTxt = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${NOMES_t[k]}: ${brl(v)}`).join(" · ");
+  const intAno = (VA.internacionais || []).filter(x => (x[0].match(/(\d{4})\s*$/) || [])[1] === ano);
+  const dia25 = (V.despesas["2025"] || {}).tipos || {}, dia25t = (dia25.diarias_pais || 0) + (dia25.diarias_exterior || 0);
+  const va25 = (VA.por_ano || {})["2025"] || 0;
+  const ultimo = VA.meses && VA.meses[1];
+  app.innerHTML = `
+    <h1>Viagens da Prefeitura</h1>
+    <p class="sub">Quanto a Prefeitura de Juiz de Fora paga em passagens aéreas, hotéis e diárias quando servidores e autoridades viajam a trabalho, por secretaria, para onde vão e quem vende as passagens. A Câmara Municipal tem <a href="#/diarias">página própria</a>.</p>
+    <div class="filtros">${anos.map(a => `<a class="${a === ano ? "on" : ""}" href="#/prefeitura/viagens/${a}">${a}${a === String(new Date().getFullYear()) ? " (até agora)" : ""}</a>`).join("")}</div>
+    <div class="faixa-nums">
+      <div><b>${reaisCurto(A.total)}</b><span>pagos em viagens em ${ano}${anoAtual ? `, até ${dataBR(A.ate)}` : ""}</span></div>
+      <div><b>${reaisCurto(t("passagens"))}</b><span>só em passagens aéreas</span></div>
+      <div><b>${reaisCurto(t("diarias_exterior"))}</b><span>em diárias para viagens ao exterior</span></div>
+    </div>
+    ${ultimo ? `<div class="info"><b>Atenção:</b> a lista oficial de viagens (com destino e motivo de cada uma) está publicada só até ${mesBR(ultimo)}. Os meses seguintes não aparecem no Portal da Transparência. E ela não mostra todas as viagens: em 2025, a lista soma ${brl(va25)} (diárias e outras despesas de viagem), mas o arquivo de despesas registra ${brl(dia25t)} só em diárias pagas no mesmo ano.</div>` : ""}
+    <h2>Em que foi gasto</h2>
+    ${barras(Object.entries(T).sort((a, b) => b[1] - a[1]).map(([k, v]) => [NOMES_T[k], v]), 1, x => esc(x[0]))}
+    ${V.casos && V.casos.length ? `<h2>Na lupa</h2>` + V.casos.map(c => `
+      <div class="info"><b>${esc(c.titulo)}</b><ul>${c.fatos.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      ${c.perguntas && c.perguntas.length ? `<p><b>Perguntas sem resposta nos dados publicados:</b></p><ul>${c.perguntas.map(q => `<li>${esc(q)}</li>`).join("")}</ul>` : ""}
+      <small class="sub">Fonte: ${esc(c.fonte)}.${c.pedido_lai ? " " + esc(c.pedido_lai) + "." : ""}</small></div>`).join("") : ""}
+    <h2>Viagens ao exterior em ${ano}</h2>
+    <p class="sub">Diárias pagas para viagens internacionais. O arquivo de despesas não traz o destino; quando o texto do empenho fala do lugar, ele aparece abaixo.</p>
+    ${A.exterior.length ? A.exterior.map(x => `<div class="tp-linha"><div class="tp-tit"><b>${esc(x[1])}</b><span>${brl(x[2])}</span></div><small class="sub">empenho de ${dataBR(x[0])}${x[3] ? " · " + esc(x[3]) : " · destino não informado"}</small></div>`).join("") : `<p class="sub">Nenhuma em ${ano}.</p>`}
+    ${intAno.length ? `<p class="sub"><b>Na lista oficial de viagens</b> (só até ${mesBR(ultimo)}):</p>` + intAno.map(x => `<div class="tp-linha"><div class="tp-tit"><b>${esc(x[3])}</b><span>${brl(x[6])}</span></div><small class="sub">${esc(x[1])}, ${esc(x[2])} · ${esc(x[0])} · ${esc(x[4])}</small></div>`).join("") : ""}
+    <h2>Por secretaria</h2>
+    <p class="sub">As passagens e hotéis de quase todas as secretarias são comprados pela Secretaria de Licitações e Contratos, por isso ela aparece no topo.</p>
+    ${barras(A.secretarias.slice(0, 15), 1, x => esc(x[0]), x => tiposTxt(x[2]))}
+    <h2>Quem vende as passagens e os hotéis</h2>
+    ${barras(A.fornecedores, 2, x => `<a href="#/prefeitura/empresa/${ano}/${esc(x[1])}">${esc(x[0])}</a>`, x => `CNPJ ${esc(x[1])} · ${tiposTxt(x[3])}`)}
+    ${VA.lancamentos ? `<h2>Para onde vão</h2>
+    <p class="sub">Pela lista oficial de viagens, de ${mesBR(VA.meses[0])} a ${mesBR(ultimo)}: ${VA.lancamentos} lançamentos de ${VA.pessoas} pessoas, ${brl(VA.total)} no total. Das idas ao Rio de Janeiro, ${VA.ao_aeroporto_rio} são de motoristas e assessores levando autoridades ao aeroporto.</p>
+    ${VA.destinos.slice(0, 12).map(d => `<div class="linha"><span class="nm">${esc(d[0])}</span><span class="vl">${d[1]} ${d[1] > 1 ? "viagens" : "viagem"} · ${brl(d[2])}</span></div>`).join("")}
+    <h2>Quem passa mais dias fora</h2>
+    <p class="sub">Por cargo, sem nome, somando as diárias da lista oficial (meia diária conta 0,5). Viajar muito não é, sozinho, sinal de problema: depende da função.</p>
+    ${VA.mais_viajam.slice(0, 10).map(m => `<div class="tp-linha"><div class="tp-tit"><b>${esc(m[0])}, ${esc(m[1])}</b><span>${m[3].toLocaleString("pt-BR")} diárias</span></div><small class="sub">${m[2]} ${m[2] > 1 ? "viagens" : "viagem"} · ${brl(m[4])} no total · ${esc(m[5])}</small></div>`).join("")}
+    <h2>As viagens mais caras da lista</h2>
+    ${VA.maiores.slice(0, 8).map(x => `<div class="tp-linha"><div class="tp-tit"><b>${esc(x[3])}</b><span>${brl(x[6])}</span></div><small class="sub">${esc(x[1])}, ${esc(x[2])} · ${esc(x[0])} · ${esc(x[4])}</small></div>`).join("")}` : ""}
+    <div class="info"><b>Como ler:</b> os valores são o que já foi <b>pago</b>, somado como está no arquivo oficial de despesas, com reforços e anulações. Entram diárias (no Brasil e no exterior), passagens aéreas e hospedagens. <b>Não entram</b> o transporte de pacientes da Saúde, os ônibus fretados para eventos e a Câmara Municipal. Diárias são pagas a pessoas, por isso o site não mostra nomes. No arquivo oficial, os nomes das secretarias às vezes vêm cortados e os destinos com erro (como "Porto Alegre/RJ"); corrigimos só a grafia.</div>
+    <p class="sub fonte-linha">Fontes: <a href="${FONTE_PREF}" target="_blank" rel="noopener">arquivos de despesas do Portal da Transparência</a> (dados até ${dataBR(A.ate)}) e <a href="https://www.pjf.mg.gov.br/transparencia/despesas_publicas/adiantamentos_viagens/viagens_administrativas/index.php" target="_blank" rel="noopener">Viagens Administrativas</a>${ultimo ? ` (publicadas até ${mesBR(ultimo)})` : ""}. Atualizado em ${esc(V.atualizado)}.</p>`;
 }
 
 // ---------- Coisas curiosas (lista curada à mão; cada número conferido nos empenhos do Portal da Transparência) ----------
