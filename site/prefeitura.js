@@ -1332,6 +1332,8 @@ async function pgViagensPJF(anoArg) {
       </div>`).join(""); };
   const NOMES_t = {passagens: "passagens aéreas", hospedagem: "hotéis", diarias_pais: "diárias no Brasil", diarias_exterior: "diárias no exterior"};
   const tiposTxt = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${NOMES_t[k]}: ${brl(v)}`).join(" · ");
+  const cargoAg = (cargo, unid) => { const c = cargo.toLowerCase(); return /prefeit| de /.test(c) ? c : `${c} (${unid})`; };
+  const quem = (nome, cargo, unid) => nome ? `<b>${esc(nome)}</b>, ${esc(cargoAg(cargo, unid))}` : `${esc(cargo)}, ${esc(unid)}`;
   const intAno = (VA.internacionais || []).filter(x => (x[0].match(/(\d{4})\s*$/) || [])[1] === ano);
   const dia25 = (V.despesas["2025"] || {}).tipos || {}, dia25t = (dia25.diarias_pais || 0) + (dia25.diarias_exterior || 0);
   const va25 = (VA.por_ano || {})["2025"] || 0;
@@ -1355,7 +1357,7 @@ async function pgViagensPJF(anoArg) {
     <h2>Viagens ao exterior em ${ano}</h2>
     <p class="sub">Diárias pagas para viagens internacionais. O arquivo de despesas não traz o destino; quando o texto do empenho fala do lugar, ele aparece abaixo.</p>
     ${A.exterior.length ? A.exterior.map(x => `<div class="tp-linha"><div class="tp-tit"><b>${esc(x[1])}</b><span>${brl(x[2])}</span></div><small class="sub">empenho de ${dataBR(x[0])}${x[3] ? " · " + esc(x[3]) : " · destino não informado"}</small></div>`).join("") : `<p class="sub">Nenhuma em ${ano}.</p>`}
-    ${intAno.length ? `<p class="sub"><b>Na lista oficial de viagens</b> (só até ${mesBR(ultimo)}):</p>` + intAno.map(x => `<div class="tp-linha"><div class="tp-tit"><b>${esc(x[3])}</b><span>${brl(x[6])}</span></div><small class="sub">${esc(x[1])}, ${esc(x[2])} · ${esc(x[0])} · ${esc(x[4])}</small></div>`).join("") : ""}
+    ${intAno.length ? `<p class="sub"><b>Na lista oficial de viagens</b> (só até ${mesBR(ultimo)}):</p>` + intAno.map(x => `<div class="tp-linha"><div class="tp-tit"><b>${esc(x[3])}</b><span>${brl(x[6])}</span></div><small class="sub">${quem(x[7], x[1], x[2])} · ${esc(x[0])} · ${esc(x[4])}</small></div>`).join("") : ""}
     <h2>Por secretaria</h2>
     <p class="sub">As passagens e hotéis de quase todas as secretarias são comprados pela Secretaria de Licitações e Contratos, por isso ela aparece no topo.</p>
     ${barras(A.secretarias.slice(0, 15), 1, x => esc(x[0]), x => tiposTxt(x[2]))}
@@ -1365,11 +1367,11 @@ async function pgViagensPJF(anoArg) {
     <p class="sub">Pela lista oficial de viagens, de ${mesBR(VA.meses[0])} a ${mesBR(ultimo)}: ${VA.lancamentos} lançamentos de ${VA.pessoas} pessoas, ${brl(VA.total)} no total. Das idas ao Rio de Janeiro, ${VA.ao_aeroporto_rio} são de motoristas e assessores levando autoridades ao aeroporto.</p>
     ${VA.destinos.slice(0, 12).map(d => `<div class="linha"><span class="nm">${esc(d[0])}</span><span class="vl">${d[1]} ${d[1] > 1 ? "viagens" : "viagem"} · ${brl(d[2])}</span></div>`).join("")}
     <h2>Quem passa mais dias fora</h2>
-    <p class="sub">Por cargo, sem nome, somando as diárias da lista oficial (meia diária conta 0,5). Viajar muito não é, sozinho, sinal de problema: depende da função.</p>
-    ${VA.mais_viajam.slice(0, 10).map(m => `<div class="tp-linha"><div class="tp-tit"><b>${esc(m[0])}, ${esc(m[1])}</b><span>${m[3].toLocaleString("pt-BR")} diárias</span></div><small class="sub">${m[2]} ${m[2] > 1 ? "viagens" : "viagem"} · ${brl(m[4])} no total · ${esc(m[5])}</small></div>`).join("")}
+    <p class="sub">Somando as diárias da lista oficial (meia diária conta 0,5). Prefeita e secretários aparecem com nome, por serem agentes políticos; os demais servidores, só pelo cargo. Viajar muito não é, sozinho, sinal de problema: depende da função.</p>
+    ${VA.mais_viajam.slice(0, 10).map(m => `<div class="tp-linha"><div class="tp-tit"><b>${m[6] ? esc(m[6]) + ", " + esc(cargoAg(m[0], m[1])) : esc(m[0]) + ", " + esc(m[1])}</b><span>${m[3].toLocaleString("pt-BR")} diárias</span></div><small class="sub">${m[2]} ${m[2] > 1 ? "viagens" : "viagem"} · ${brl(m[4])} no total · ${esc(m[5])}</small></div>`).join("")}
     <h2>As viagens mais caras da lista</h2>
-    ${VA.maiores.slice(0, 8).map(x => `<div class="tp-linha"><div class="tp-tit"><b>${esc(x[3])}</b><span>${brl(x[6])}</span></div><small class="sub">${esc(x[1])}, ${esc(x[2])} · ${esc(x[0])} · ${esc(x[4])}</small></div>`).join("")}` : ""}
-    <div class="info"><b>Como ler:</b> os valores são o que já foi <b>pago</b>, somado como está no arquivo oficial de despesas, com reforços e anulações. Entram diárias (no Brasil e no exterior), passagens aéreas e hospedagens. <b>Não entram</b> o transporte de pacientes da Saúde, os ônibus fretados para eventos e a Câmara Municipal. Diárias são pagas a pessoas, por isso o site não mostra nomes. No arquivo oficial, os nomes das secretarias às vezes vêm cortados e os destinos com erro (como "Porto Alegre/RJ"); corrigimos só a grafia.</div>
+    ${VA.maiores.slice(0, 8).map(x => `<div class="tp-linha"><div class="tp-tit"><b>${esc(x[3])}</b><span>${brl(x[6])}</span></div><small class="sub">${quem(x[7], x[1], x[2])} · ${esc(x[0])} · ${esc(x[4])}</small></div>`).join("")}` : ""}
+    <div class="info"><b>Como ler:</b> os valores são o que já foi <b>pago</b>, somado como está no arquivo oficial de despesas, com reforços e anulações. Entram diárias (no Brasil e no exterior), passagens aéreas e hospedagens. <b>Não entram</b> o transporte de pacientes da Saúde, os ônibus fretados para eventos e a Câmara Municipal. Diárias são pagas a pessoas: o site mostra o nome só da prefeita e dos secretários municipais (agentes políticos); dos demais servidores, só o cargo. No arquivo oficial, os nomes das secretarias às vezes vêm cortados e os destinos com erro (como "Porto Alegre/RJ"); corrigimos só a grafia.</div>
     <p class="sub fonte-linha">Fontes: <a href="${FONTE_PREF}" target="_blank" rel="noopener">arquivos de despesas do Portal da Transparência</a> (dados até ${dataBR(A.ate)}) e <a href="https://www.pjf.mg.gov.br/transparencia/despesas_publicas/adiantamentos_viagens/viagens_administrativas/index.php" target="_blank" rel="noopener">Viagens Administrativas</a>${ultimo ? ` (publicadas até ${mesBR(ultimo)})` : ""}. Atualizado em ${esc(V.atualizado)}.</p>`;
 }
 

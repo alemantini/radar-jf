@@ -621,7 +621,8 @@
     22,
     39.75,
     11150.67,
-    "Brasília/DF, Belo Horizonte/MG, Rio de Janeiro/RJ, Holanda"
+    "Brasília/DF, Belo Horizonte/MG, Rio de Janeiro/RJ, Holanda",
+    "Maria Margarida Martins Salomão"
    ],
    [
     "Gerente",
@@ -629,7 +630,8 @@
     11,
     27.5,
     5754.39,
-    "Belo Horizonte/MG, Vitória/ES, São Paulo/SP, Porto Alegre/RS"
+    "Belo Horizonte/MG, Vitória/ES, São Paulo/SP, Porto Alegre/RS",
+    ""
    ],
    [
     "Secretário",
@@ -637,7 +639,8 @@
     10,
     25.5,
     11043.52,
-    "Brasília/DF, Bogotá-Medellín- Cartagena/Colômbia"
+    "Brasília/DF, Bogotá-Medellín- Cartagena/Colômbia",
+    "Ronaldo Pinto Junior"
    ],
    [
     "Assessor",
@@ -645,7 +648,8 @@
     28,
     23.0,
     4806.0,
-    "Rio de Janeiro/RJ, Belo Horizonte/MG, Viçosa/MG"
+    "Rio de Janeiro/RJ, Belo Horizonte/MG, Viçosa/MG",
+    ""
    ],
    [
     "Superintendente",
@@ -653,7 +657,8 @@
     10,
     21.5,
     4095.0,
-    "Belo Horizonte/MG, Vitória/ES, São Paulo/SP, Porto Alegre/RS"
+    "Belo Horizonte/MG, Vitória/ES, São Paulo/SP, Porto Alegre/RS",
+    ""
    ],
    [
     "Motorista",
@@ -661,7 +666,8 @@
     14,
     12.5,
     4228.0,
-    "Belo Horizonte/MG, Rio de Janeiro/RJ"
+    "Belo Horizonte/MG, Rio de Janeiro/RJ",
+    ""
    ],
    [
     "Secretária",
@@ -669,7 +675,8 @@
     4,
     12.5,
     2625.09,
-    "Belo Horizonte/MG, Viçosa/MG, Salvador/BA"
+    "Belo Horizonte/MG, Viçosa/MG, Salvador/BA",
+    "Ana Lívia de Souza Coimbra"
    ],
    [
     "Gerente",
@@ -677,7 +684,8 @@
     4,
     11.75,
     2705.0,
-    "São Paulo/SP, Porto Alegre/RS, Rio de Janeiro/RJ, Uberlândia/MG"
+    "São Paulo/SP, Porto Alegre/RS, Rio de Janeiro/RJ, Uberlândia/MG",
+    ""
    ],
    [
     "Motorista",
@@ -685,7 +693,8 @@
     11,
     11.25,
     4490.8,
-    "Belo Horizonte/MG, Rio de Janeiro/RJ"
+    "Belo Horizonte/MG, Rio de Janeiro/RJ",
+    ""
    ],
    [
     "Secretária de Obras",
@@ -693,7 +702,8 @@
     1,
     9.75,
     5341.05,
-    "Amsterdã/Holanda"
+    "Amsterdã/Holanda",
+    "Bruna Ferreira da Rocha"
    ],
    [
     "Motorista",
@@ -701,7 +711,8 @@
     11,
     9.25,
     2705.4,
-    "Rio de Janeiro/RJ, Belo Horizonte/MG"
+    "Rio de Janeiro/RJ, Belo Horizonte/MG",
+    ""
    ],
    [
     "Motorista",
@@ -709,7 +720,8 @@
     11,
     8.5,
     3145.0,
-    "Rio de Janeiro/RJ, Belo Horizonte/MG"
+    "Rio de Janeiro/RJ, Belo Horizonte/MG",
+    ""
    ],
    [
     "Supervisor II",
@@ -717,7 +729,8 @@
     4,
     8.5,
     1970.0,
-    "Belo Horizonte/MG, João Pessoa/PB, Rio de Janeiro/RJ"
+    "Belo Horizonte/MG, João Pessoa/PB, Rio de Janeiro/RJ",
+    ""
    ],
    [
     "Gerente",
@@ -725,7 +738,8 @@
     4,
     8.25,
     3440.0,
-    "Belo Horizonte/MG, Porto Alegre/RS"
+    "Belo Horizonte/MG, Porto Alegre/RS",
+    ""
    ],
    [
     "Secretária",
@@ -733,7 +747,8 @@
     5,
     8.0,
     2049.69,
-    "Brasília/DF, Belo Horizonte/MG"
+    "Brasília/DF, Belo Horizonte/MG",
+    "Ana Luisa Afonso Guimarães"
    ]
   ],
   "internacionais": [
@@ -744,7 +759,8 @@
     "Bogotá-Medellín- Cartagena/Colômbia",
     "Participar da Missão Internacional da Frente Nacional de Prefeitos - FNP (Mobilidade, resiliência climática, desenvolvimento urbano, políticas socias e de gênero).",
     8.75,
-    6698.15
+    6698.15,
+    "Ronaldo Pinto Junior"
    ],
    [
     "16/05/2025 a 26/05/2025",
@@ -753,7 +769,8 @@
     "Holanda",
     "Participar do evento Miissão Internacional: Resiliência Climáica e Gestão Hídrica da Frente Nacional de Prefeitos - FNP",
     9.75,
-    5608.67
+    5608.67,
+    "Maria Margarida Martins Salomão"
    ],
    [
     "10/10/2025 a 23/10/2025",
@@ -762,7 +779,8 @@
     "Yueyang - Hunan/China",
     "Participar da Missão Oficial à China.",
     2.0,
-    8000.0
+    8000.0,
+    ""
    ],
    [
     "10/04/2026 a 19/04/2026",
@@ -771,7 +789,8 @@
     "Amsterdã/Holanda",
     "Participar da capacitação de gestores públicos com o tema \"Resiliência climática e gestão hídrica\" programada pela Frente Nacional de Prefeitos.",
     9.75,
-    5341.05
+    5341.05,
+    "Bruna Ferreira da Rocha"
    ]
   ],
   "maiores": [
@@ -782,7 +801,8 @@
     "Londrina/PR",
     "Participar do Treinamento Internacional de Gestão Municipal de Resíduos Sólidos.",
     5.0,
-    9066.38
+    9066.38,
+    ""
    ],
    [
     "10/10/2025 a 23/10/2025",
@@ -791,7 +811,8 @@
     "Yueyang - Hunan/China",
     "Participar da Missão Oficial à China.",
     2.0,
-    8000.0
+    8000.0,
+    ""
    ],
    [
     "09/03/2025 a 17/03/2025",
@@ -800,7 +821,8 @@
     "Bogotá-Medellín- Cartagena/Colômbia",
     "Participar da Missão Internacional da Frente Nacional de Prefeitos - FNP (Mobilidade, resiliência climática, desenvolvimento urbano, políticas socias e de gênero).",
     8.75,
-    6698.15
+    6698.15,
+    "Ronaldo Pinto Junior"
    ],
    [
     "16/05/2025 a 26/05/2025",
@@ -809,7 +831,8 @@
     "Holanda",
     "Participar do evento Miissão Internacional: Resiliência Climáica e Gestão Hídrica da Frente Nacional de Prefeitos - FNP",
     9.75,
-    5608.67
+    5608.67,
+    "Maria Margarida Martins Salomão"
    ],
    [
     "10/04/2026 a 19/04/2026",
@@ -818,7 +841,8 @@
     "Amsterdã/Holanda",
     "Participar da capacitação de gestores públicos com o tema \"Resiliência climática e gestão hídrica\" programada pela Frente Nacional de Prefeitos.",
     9.75,
-    5341.05
+    5341.05,
+    "Bruna Ferreira da Rocha"
    ],
    [
     "11/11/2025 a 14/11/2025",
@@ -827,7 +851,8 @@
     "Belo Horizonte/MG",
     "Participar de Reunião Geral de Coordenadores de IPES e Pólos UAB no 21º Congresso Brasileiro de Ensino Superior à Distância (ESUD) e do 10º Congresso Internacional de Educação Superior a Dstância (CIESUD).",
     4.0,
-    2285.26
+    2285.26,
+    ""
    ],
    [
     "26/08/2025 a 29/08/2025",
@@ -836,7 +861,8 @@
     "Porto Alegre/RS",
     "Participar da eleição da Diretora Executiva , do XXII do Congresso da Associação Nacional do Ministério Público do Consumidor - MPCON e da 36ª reunião da Secretaria Nacional de Defesa do Consumidor",
     4.0,
-    1670.0
+    1670.0,
+    ""
    ],
    [
     "01/04/2025 a 04/04/2025",
@@ -845,7 +871,8 @@
     "Belo Horizonte/MG",
     "Participar do Encontro Mineiro de Comunicação e Mobilização em Saúde - EmiCOM/2025).",
     3.0,
-    1574.26
+    1574.26,
+    ""
    ],
    [
     "20/10/2025 a 24/10/2025",
@@ -854,7 +881,8 @@
     "São José dos Campos/SP São Paulo/SP",
     "Levar equipamento de vídeo inspeção para manutenção e substituição no fabricante. Participar da Feira Nacional de Saneamento e Meio Ambiente - FENASAN.",
     5.0,
-    1446.0
+    1446.0,
+    ""
    ],
    [
     "04/11/2025 a 06/11/2025",
@@ -863,7 +891,8 @@
     "Belo Horizonte/MG",
     "Participar do Seminário Estadual de Educação Inclusiva e Educação Infantil.",
     2.5,
-    1423.3
+    1423.3,
+    ""
    ],
    [
     "13/02/2025",
@@ -872,7 +901,8 @@
     "Belo Horizonte/MG",
     "Participar do Fórum de Secretários da Fazenda e Finanças promovido pela Frente Nacional de Prefeitos (FNP).",
     5.0,
-    1310.61
+    1310.61,
+    "Fernanda Finotti Cordeiro"
    ],
    [
     "04/08/2025 a 07/08/2025",
@@ -881,7 +911,8 @@
     "Viçosa/MG",
     "Participar do Encontro Estadual do PNAE 2025",
     3.5,
-    1211.47
+    1211.47,
+    ""
    ]
   ]
  },

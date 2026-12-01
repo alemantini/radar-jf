@@ -13,7 +13,9 @@ para este script:
 
 Privacidade: diária é paga a pessoa física, então o site nunca mostra nome, CPF nem o
 histórico desses empenhos (o histórico traz número de cartão). Das Viagens
-Administrativas saem só cargo, unidade, destino, motivo, período e valor, sem nome.
+Administrativas saem cargo, unidade, destino, motivo, período e valor; o nome só aparece
+para agentes políticos (prefeita, vice e secretários municipais), por decisão da
+Alessandra em 30/11/2026. Os demais servidores ficam sem nome.
 Câmara Municipal fica de fora (tem página própria). Transporte de pacientes
 (locomoção terrestre da Saúde) também fica de fora: não é viagem de servidor.
 """
@@ -57,6 +59,8 @@ NOMES = {  # nomes que o arquivo oficial corta
     "secretaria de esporte e lazer": "Secretaria de Esporte e Lazer",
     "departamento municipal de limpeza urbana": "Demlurb",
 }
+# Agentes políticos (prefeita, vice e secretários municipais) aparecem com nome; os demais servidores, só pelo cargo.
+AGENTE_POLITICO = re.compile(r"^(prefeit|vice-?prefeit|secretari[oa]\b)")
 MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto",
          "setembro", "outubro", "novembro", "dezembro"]
 
@@ -194,17 +198,20 @@ def viagens_adm(pasta):
                 if re.fullmatch(r"\d{5}(\.0)?", per):  # data gravada como número do Excel
                     per = (dt.date(1899, 12, 30) + dt.timedelta(days=int(float(per)))).strftime("%d/%m/%Y")
                 destino = re.sub(r"\s+", " ", v[5]).replace("Porto Alegre/RJ", "Porto Alegre/RS")
-                linhas.append({"mes": mes, "unidade": unidade, "cargo": re.sub(r"\s+", " ", v[3]),
+                cargo = re.sub(r"\s+", " ", v[3])
+                nome = re.sub(r"\s+", " ", v[2]).strip()
+                linhas.append({"mes": mes, "unidade": unidade, "cargo": cargo,
+                               "nome": nome if AGENTE_POLITICO.search(chave(cargo)) else "",
                                "pessoa": chave(re.sub(r"\s+", " ", v[2])).replace("junior", "jr"),
                                "destino": destino, "motivo": re.sub(r"\s+", " ", v[4]), "periodo": per,
                                "diarias": num(v[7]), "total": num(v[12])})
     # quem mais viaja: por pessoa (só para agrupar), mostrado por cargo e unidade, sem nome
-    pes = defaultdict(lambda: {"viagens": 0, "diarias": 0.0, "total": 0.0, "cargo": "", "unidade": "", "destinos": defaultdict(int)})
+    pes = defaultdict(lambda: {"viagens": 0, "diarias": 0.0, "total": 0.0, "cargo": "", "unidade": "", "nome": "", "destinos": defaultdict(int)})
     dest = defaultdict(lambda: [0, 0.0])
     for l in linhas:
         p = pes[l["pessoa"]]
         p["viagens"] += 1; p["diarias"] += l["diarias"]; p["total"] += l["total"]
-        p["cargo"] = p["cargo"] or l["cargo"]; p["unidade"] = p["unidade"] or l["unidade"]
+        p["cargo"] = p["cargo"] or l["cargo"]; p["unidade"] = p["unidade"] or l["unidade"]; p["nome"] = p["nome"] or l["nome"]
         p["destinos"][l["destino"]] += 1
         dest[l["destino"]][0] += 1; dest[l["destino"]][1] += l["total"]
     mais = sorted(pes.values(), key=lambda p: -p["diarias"])[:15]
@@ -222,9 +229,9 @@ def viagens_adm(pasta):
         "ao_aeroporto_rio": ao_aeroporto,
         "destinos": sorted(([d, n, round(t, 2)] for d, (n, t) in dest.items()), key=lambda z: -z[1])[:20],
         "mais_viajam": [[p["cargo"], p["unidade"], p["viagens"], round(p["diarias"], 2), round(p["total"], 2),
-                         ", ".join(d for d, _ in sorted(p["destinos"].items(), key=lambda kv: -kv[1])[:4])] for p in mais],
-        "internacionais": [[l["periodo"], l["cargo"], l["unidade"], l["destino"], l["motivo"], l["diarias"], round(l["total"], 2)] for l in internacionais],
-        "maiores": [[l["periodo"], l["cargo"], l["unidade"], l["destino"], l["motivo"], l["diarias"], round(l["total"], 2)]
+                         ", ".join(d for d, _ in sorted(p["destinos"].items(), key=lambda kv: -kv[1])[:4]), p["nome"]] for p in mais],
+        "internacionais": [[l["periodo"], l["cargo"], l["unidade"], l["destino"], l["motivo"], l["diarias"], round(l["total"], 2), l["nome"]] for l in internacionais],
+        "maiores": [[l["periodo"], l["cargo"], l["unidade"], l["destino"], l["motivo"], l["diarias"], round(l["total"], 2), l["nome"]]
                     for l in sorted(linhas, key=lambda l: -l["total"])[:12]],
     }
 
