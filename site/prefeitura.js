@@ -1744,10 +1744,10 @@ const POLEMICOS = {
      resumo: "Drones contra a dengue, contratados pela Secretaria de Saúde para achar e tratar focos do mosquito.",
      fatos: [
        "Empresa: Andrones Soluções Aéreas Ltda (CNPJ 33.544.403/0001-50), pregão eletrônico 104/2024, contrato com vigência desde 05/08/2025.",
-       "Em 2026 foram reservados R$ 587.405,84 e pagos <b>R$ 341.833,88</b> até 19/11. Em 2025 o empenho foi aberto e depois cancelado.",
+       "Em 2026 foram reservados R$ 587.405,84 e pagos <b>R$ 341.833,88</b> até 19/11, incluindo R$ 149.439,80 de serviços de 2025 que só foram pagos este ano (em 2025 o empenho foi aberto e depois cancelado).",
        "A Defesa Civil tem um drone próprio (DJI Phantom 4), com seguro de R$ 18,7 mil contratado em 2025.",
        "<b>O Radar não encontrou gasto de milhões com drones</b> nos arquivos de despesas de 2025 e 2026 nem nos contratos publicados no PNCP. Se você sabe de outro contrato, mande para o Radar."],
-     links: [["#/prefeitura/empresa/2026/33544403000150", "pagamentos à Andrones no Radar"]]},
+     links: [["#/prefeitura/empresa/2026/33544403000150", "pagamentos à Andrones no Radar"], ["#/prefeitura/curiosas", "também em Coisas curiosas"]]},
     {id: "china", t: "Viagem à China", ic: "pin", pago: 330600, contrato: 441560,
      resumo: "Missão oficial da delegação de Juiz de Fora à China, de 11 a 23 de outubro de 2025.",
      fatos: [
