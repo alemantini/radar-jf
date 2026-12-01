@@ -1756,6 +1756,15 @@ const POLEMICOS = {
        "O Ministério Público abriu inquérito civil em 14/04/2026 (22ª Promotoria, patrimônio público) para apurar possível falta de transparência na compra, a partir de manifestação na ouvidoria (Acessa.com, 28/04/2026).",
        "É o maior valor desta lista: mais de três vezes o contrato inteiro do Carro do Boniteza."],
      links: [["#/prefeitura/empresa/2026/52165835000103", "a Otacom no Radar"], ["https://www.acessa.com/cidade/2026/04/322046-mp-investiga-contrato-de-rs139-milhoes-da-prefeitura-de-juiz-de-fora-para-compra-de-equipamentos-tecnologicos.html", "Acessa.com"]]},
+    {id: "mural", t: "Pintura da fachada da Prefeitura", ic: "predios", pago: 0, contrato: 32691.30, contrato_t: "contratos dos artistas:", rotulo: "valor a confirmar",
+     resumo: "Mural de 47 metros de altura com bem-te-vi, pardal, garça e folhas de manga na fachada do prédio da Prefeitura, na Avenida Brasil, terminado em novembro de 2023.",
+     fatos: [
+       "Feito pelo programa Boniteza em Cores, da Empav (empresa municipal de pavimentação e urbanidades), com os artistas Fernanda Vale (Pekena Lumen), Gabriel Toledo (Conduta), Mariana Tenório e Mariana Macedo (Tribuna de Minas, 13/11/2023).",
+       "No Diário Oficial de 22/09/2023, a Empav publicou os contratos 041 a 044/2023 com exatamente esses quatro artistas, pelo credenciamento nº 004/2023 (painéis artísticos em praças, viadutos, pontes e empenas), no valor de <b>R$ 32.691,30</b>, a partir de 20/09/2023.",
+       "O extrato não diz onde o trabalho foi feito nem se os R$ 32.691,30 são o total ou o valor de cada um dos quatro contratos (o que daria cerca de R$ 130 mil). <b>O valor ainda precisa ser confirmado</b>.",
+       "O gasto com tinta, balancim e andaime não aparece: a Empav tem orçamento próprio, fora dos arquivos de despesas da Prefeitura.",
+       "As mesmas artistas também receberam prêmios da Secretaria de Governo pelo edital É Nóis na Praça, para pintura de praças: R$ 95 mil para Fernanda Vale e R$ 85 mil para Mariana Tenório em 2023."],
+     links: [["https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id=110488", "extrato dos contratos no Diário Oficial"], ["https://tribunademinas.com.br/noticias/cidade/13-11-2023/mural-pjf.html", "Tribuna de Minas"]]},
     {id: "china", t: "Viagem à China", ic: "pin", pago: 330600, contrato: 441560,
      resumo: "Missão oficial da delegação de Juiz de Fora à China, de 11 a 23 de outubro de 2025.",
      fatos: [
@@ -1780,15 +1789,15 @@ function pgPolemicos() {
   const mx = Math.max(...I.map(x => x.pago));
   app.innerHTML = `
     <h1>Gastos que deram o que falar</h1>
-    <p class="sub">Carro do Boniteza, publicidade, painéis de LED, radares, drones, tablets, China e Holanda: quanto a Prefeitura de Juiz de Fora pagou de verdade em cada assunto, segundo os arquivos oficiais de despesas e os contratos publicados.</p>
-    <div class="faixa-nums"><div><b>${reais(total)}</b><span>pagos nesses ${I.length} assuntos em 2025 e 2026 (até ${dataBR(P.dados_ate)})</span></div></div>
+    <p class="sub">Carro do Boniteza, publicidade, painéis de LED, radares, drones, tablets, a pintura da fachada, China e Holanda: quanto a Prefeitura de Juiz de Fora pagou de verdade em cada assunto, segundo os arquivos oficiais de despesas e os contratos publicados.</p>
+    <div class="faixa-nums"><div><b>${reais(total)}</b><span>pagos nesses assuntos em 2025 e 2026 (até ${dataBR(P.dados_ate)})</span></div></div>
     <h2>Quanto foi pago em cada um</h2>
-    ${I.map(x => `<a class="tp-linha" href="#/prefeitura/polemicos" onclick="document.getElementById('pl-${x.id}').scrollIntoView({behavior:'smooth'});return false" style="display:block;color:inherit;text-decoration:none"><div class="tp-tit"><b>${esc(x.t)}</b><span>${x.pago ? reais(x.pago) : "nada pago ainda"}</span></div><span class="tp-barra"><i style="width:${Math.max(1, 100 * x.pago / mx)}%"></i></span>${x.contrato ? `<small class="sub">${x.contrato_t || "contrato de"} ${reais(x.contrato)}</small>` : ""}</a>`).join("")}
+    ${I.map(x => `<a class="tp-linha" href="#/prefeitura/polemicos" onclick="document.getElementById('pl-${x.id}').scrollIntoView({behavior:'smooth'});return false" style="display:block;color:inherit;text-decoration:none"><div class="tp-tit"><b>${esc(x.t)}</b><span>${x.rotulo || (x.pago ? reais(x.pago) : "nada pago ainda")}</span></div><span class="tp-barra"><i style="width:${Math.max(1, 100 * x.pago / mx)}%"></i></span>${x.contrato ? `<small class="sub">${x.contrato_t || "contrato de"} ${reais(x.contrato)}</small>` : ""}</a>`).join("")}
     <p class="sub">Pago é o dinheiro que já saiu do caixa. O valor do contrato é o máximo combinado, que pode não ser gasto todo.</p>
     ${I.map(x => `<div class="alerta-card" id="pl-${x.id}" style="scroll-margin-top:120px">
-      <div class="ac-topo"><span class="ac-tipo">${ic(x.ic)} ${esc(x.t)}</span><span class="ac-valor">${x.pago ? reais(x.pago) + " pagos" : reais(x.reservado) + " reservados"}</span></div>
+      <div class="ac-topo"><span class="ac-tipo">${ic(x.ic)} ${esc(x.t)}</span><span class="ac-valor">${x.rotulo || (x.pago ? reais(x.pago) + " pagos" : reais(x.reservado) + " reservados")}</span></div>
       <p>${esc(x.resumo)}</p>
       <ul>${x.fatos.map(f => `<li>${f}</li>`).join("")}</ul>
       <div class="ag-bt">${x.links.map(([u, t]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join(" ")}</div></div>`).join("")}
-    <p class="sub fonte-linha">Fontes: arquivos de despesas do ${fonteLink("Portal da Transparência da Prefeitura")} (2025 completo; 2026 até ${dataBR(P.dados_ate)}, planilha baixada em 23/11/2026), contratos publicados pela Prefeitura no <a href="https://pncp.gov.br" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas</a> e reportagens citadas em cada item. Os valores pagos somam os pagamentos à empresa ligados ao assunto; um mesmo empenho pode ter pagamentos em datas diferentes.</p>`;
+    <p class="sub fonte-linha">Fontes: arquivos de despesas do ${fonteLink("Portal da Transparência da Prefeitura")} (2025 completo; 2026 até ${dataBR(P.dados_ate)}, planilha baixada em 23/11/2026), contratos publicados pela Prefeitura no <a href="https://pncp.gov.br" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas</a> e reportagens citadas em cada item. A pintura da fachada é de 2023 e vem do Diário Oficial. Os valores pagos somam os pagamentos à empresa ligados ao assunto; um mesmo empenho pode ter pagamentos em datas diferentes.</p>`;
 }
