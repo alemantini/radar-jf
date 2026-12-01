@@ -893,3 +893,4 @@ a.barra-l:hover .bl-t{text-decoration:underline}
 .selo-home:hover{box-shadow:0 6px 18px rgba(16,24,40,.14)}
 .selo-home:hover .sh-ver{background:#b51f1f}
 @media (max-width:560px){.selo-home{flex-direction:column;align-items:center;text-align:center;padding:16px 14px}.sh-lista span{padding-left:0}.sh-lista span::before{display:none}.sh-rodape{justify-content:center}.sh-tx b{font-size:25px}}
+.sh-lista span:only-child{padding-left:0}.sh-lista span:only-child::before{display:none}

@@ -878,8 +878,11 @@ function pgEscolha() {
       </div>
     </section>
     <section class="dest" id="destaques" hidden aria-label="Destaques sobre Juiz de Fora"></section>
-    <a class="selo-home" id="selo-home" href="#/prefeitura/viagens" hidden></a>
-    <a class="btn-alerta" href="#/prefeitura/alertas">${ic("alerta")}<span class="tx"><b><span id="ba-n">Sinais</span> de alerta nos gastos da Prefeitura</b><small>Compras fatiadas, empresas punidas, sócios que doaram para campanhas e mais. Veja o que merece uma pergunta.</small></span><span class="seta">›</span></a>
+    <a class="selo-home" id="selo-home" href="#/prefeitura/alertas"><span class="sh-selo" aria-hidden="true"><span class="sh-miolo">${ic("alerta")}<b>ALERTA</b><small>DADOS<br>OFICIAIS</small></span></span>
+      <span class="sh-tx"><small class="sh-k">Prefeitura de Juiz de Fora</small>
+      <b><span id="ba-n">Sinais</span> de alerta nos gastos públicos</b>
+      <span class="sh-lista"><span>Compras fatiadas, empresas punidas, contratos sem licitação, sócios que doaram para campanhas e mais</span></span>
+      <span class="sh-rodape"><span class="sh-of">${ic("check")}Não é opinião: o Radar puxa os dados oficiais do Portal da Transparência</span><span class="sh-ver">Ver os alertas ›</span></span></span></a>
     <div class="faixa-nums">
       <a href="#/camara"><b id="fx-sal">${reaisCurto(salarioAcumulado())}</b><span>em salários de vereadores desde a posse</span></a>
       <a href="#/prefeitura/impostometro"><b id="fx-imp">...</b><span>em impostos municipais pagos este ano</span></a>
@@ -920,15 +923,6 @@ function pgEscolha() {
   document.getElementById("esc-ver").onchange = e => { if (e.target.value) location.hash = "#/v/" + e.target.value; };
   document.getElementById("hero-busca").onsubmit = e => { e.preventDefault(); const q = document.getElementById("hb").value.trim(); location.hash = "#/busca" + (q ? "/" + encodeURIComponent(q) : ""); };
   if (window.prefReceitas) prefReceitas().then(R => { const x = R && impostometro(R); const el = document.getElementById("fx-imp"); if (el) el.textContent = x ? reaisCurto(x.total) : "ver"; });
-  fetch("dados/prefeitura/viagens.json").then(r => r.ok ? r.json() : null).catch(() => null).then(V => {
-    const el = document.getElementById("selo-home"), d = dadosSeloViagens(V); if (!el || !d) return;
-    el.innerHTML = `<span class="sh-selo" aria-hidden="true"><span class="sh-miolo">${ic("alerta")}<b>ALERTA</b><small>DADOS<br>OFICIAIS</small></span></span>
-      <span class="sh-tx"><small class="sh-k">Viagens da Prefeitura de Juiz de Fora</small>
-      <b>${reaisCurto(d.total)} pagos em passagens, hotéis e diárias em ${d.ano}</b>
-      <span class="sh-lista">${d.china ? `<span>R$ 330,6 mil na missão à China (out/2025), com agência contratada sem licitação</span>` : ""}${d.ultimo ? `<span>Lista oficial de viagens publicada só até ${d.ultimo}</span>` : ""}</span>
-      <span class="sh-rodape"><span class="sh-of">${ic("check")}Não é opinião: o Radar puxa os números do Portal da Transparência da Prefeitura</span><span class="sh-ver">Ver os dados ›</span></span></span>`;
-    el.hidden = false;
-  });
   fetch("dados/prefeitura/alertas.json").then(r => r.ok ? r.json() : null).catch(() => null).then(A => { const el = document.getElementById("ba-n"); if (el && A) el.textContent = fmt(A.alertas.length) + " sinais"; });
 }
 
