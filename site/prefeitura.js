@@ -1754,7 +1754,7 @@ const POLEMICOS = {
      fatos: [
        "Empresa: Otacom Technologies Ltda (CNPJ 52.165.835/0001-03). Ata de registro de preços 03.2025.454, de 11/12/2025 (pregão eletrônico 110/2025), de <b>R$ 13.980.000,00</b>.",
        "Em 25/02/2026 a Secretaria de Educação reservou o valor inteiro, R$ 13.980.000,00, em um único empenho (2026NE00546). Até 19/11/2026 nada tinha sido pago.",
-       "O Ministério Público abriu inquérito civil em 14/04/2026 (22ª Promotoria, patrimônio público) para apurar possível falta de transparência na compra, a partir de manifestação na ouvidoria (Acessa.com, 28/04/2026).",
+       "O Ministério Público abriu o Inquérito Civil 02.16.0145.0371324.2026-08 em 14/04/2026 (patrimônio público), a pedido da SIEG Apoio Administrativo, segundo o Diário Oficial do MPMG de 16/04/2026. Pela imprensa, apura possível falta de transparência na compra (Acessa.com, 28/04/2026).",
        "É o maior valor desta lista: mais de três vezes o contrato inteiro do Carro do Boniteza."],
      links: [["#/prefeitura/tablets", "tudo sobre a compra dos tablets"], ["#/prefeitura/empresa/2026/52165835000103", "a Otacom no Radar"], ["https://www.acessa.com/cidade/2026/04/322046-mp-investiga-contrato-de-rs139-milhoes-da-prefeitura-de-juiz-de-fora-para-compra-de-equipamentos-tecnologicos.html", "Acessa.com"]]},
     {id: "mural", t: "Pintura da fachada da Prefeitura", ic: "predios", pago: 0, contrato: 32691.30, contrato_t: "contratos dos artistas:", rotulo: "valor a confirmar",
@@ -1818,7 +1818,7 @@ function pgTablets() {
       <div><b>R$ 0</b><span>pagos até 19/11/2026</span></div>
       <div><b>10 mil</b><span>tablets, mais 103 telas interativas</span></div>
     </div>
-    <div class="aviso-forte"><b>O Ministério Público investiga.</b> A 22ª Promotoria de Justiça (patrimônio público) abriu inquérito civil em 14/04/2026 para apurar possível falta de transparência na compra (${lk("https://www.acessa.com/cidade/2026/04/322046-mp-investiga-contrato-de-rs139-milhoes-da-prefeitura-de-juiz-de-fora-para-compra-de-equipamentos-tecnologicos.html", "Acessa.com, 28/04/2026")}).</div>
+    <div class="aviso-forte"><b>O Ministério Público investiga.</b> O Inquérito Civil nº 02.16.0145.0371324.2026-08 foi instaurado em 14/04/2026 em Juiz de Fora, na área de patrimônio público, sob responsabilidade da promotora Danielle Vignoli Guzella Leite, segundo o ${lk("https://www.mpmg.mp.br/diariooficial/DO-20260416.PDF", "Diário Oficial do MPMG de 16/04/2026, página 42")}. Quem levou o caso ao MP foi a SIEG Apoio Administrativo, uma das empresas que pediram mudanças no edital do pregão. Segundo o ${lk("https://www.acessa.com/cidade/2026/04/322046-mp-investiga-contrato-de-rs139-milhoes-da-prefeitura-de-juiz-de-fora-para-compra-de-equipamentos-tecnologicos.html", "Acessa.com (28/04/2026)")}, o inquérito apura possível falta de transparência na compra.</div>
 
     <h2>A compra</h2>
     <ul>
@@ -1863,7 +1863,7 @@ function pgTablets() {
     ${linha("05 e 09/12/2025", "Adjudicação e homologação. O despacho traz o nome da secretária de Educação, Ana Lívia de Souza Coimbra, e foi assinado digitalmente por Priscila Fernandes Sant'Anna.")}
     ${linha("11/12/2025", "Ata de registro de preços 03.2025.454 assinada: R$ 13.980.000,00.")}
     ${linha("25/02/2026", "Empenho de R$ 13.980.000,00 pela Secretaria de Educação.")}
-    ${linha("14/04/2026", "Ministério Público abre inquérito civil.")}
+    ${linha("14/04/2026", "Ministério Público abre o Inquérito Civil 02.16.0145.0371324.2026-08, a pedido da SIEG Apoio Administrativo (publicado no Diário Oficial do MPMG em 16/04/2026).")}
     ${linha("04/05/2026", "Documentos do pregão publicados no PNCP.")}
     ${linha("19/11/2026", "Nenhum pagamento registrado nos arquivos da Prefeitura.")}
 
@@ -1879,11 +1879,12 @@ function pgTablets() {
     <h2>Documentos</h2>
     <div class="ag-bt" style="flex-wrap:wrap">
       ${lk("https://pncp.gov.br/app/editais/18338178000102/2025/272", "pregão no PNCP")}
+      ${lk("https://www.mpmg.mp.br/diariooficial/DO-20260416.PDF", "Diário Oficial do MPMG (16/04/2026, p. 42)")}
       ${lk("https://pncp.gov.br/app/contratos/18338178000102/2025/657", "ata 03.2025.454 no PNCP")}
       ${lk("https://www.portaldecompraspublicas.com.br/processos/MG/Prefeitura-Municipal-de-Juiz-de-Fora-13/RPE-110-2025-2025-428661", "sessão no Portal de Compras Públicas")}
       ${doc(5, "ata final da sessão")} ${doc(9, "pesquisa de preços")} ${doc(3, "laudo das amostras")} ${doc(4, "homologação")} ${doc(6, "edital corrigido")} ${doc(7, "termo de referência")} ${doc(23, "impugnação da Microtécnica")} ${doc(2, "resposta às impugnações")}
       <a href="#/prefeitura/empresa/2026/52165835000103">pagamentos à Otacom no Radar</a>
       <a href="#/prefeitura/polemicos">outros gastos que deram o que falar</a>
     </div>
-    <p class="sub fonte-linha">Fontes: documentos do Pregão Eletrônico 110/2025 publicados pela Prefeitura no Portal Nacional de Contratações Públicas e no Portal de Compras Públicas; arquivo de despesas de 2026 do ${fonteLink("Portal da Transparência")} (até 19/11/2026); cadastro de CNPJ da Receita Federal; Acessa.com. Os pontos acima são o que os documentos mostram; a Prefeitura pode ter explicações que não foram publicadas.</p>`;
+    <p class="sub fonte-linha">Fontes: documentos do Pregão Eletrônico 110/2025 publicados pela Prefeitura no Portal Nacional de Contratações Públicas e no Portal de Compras Públicas; arquivo de despesas de 2026 do ${fonteLink("Portal da Transparência")} (até 19/11/2026); cadastro de CNPJ da Receita Federal; Diário Oficial do Ministério Público de Minas Gerais; Acessa.com. Os pontos acima são o que os documentos mostram; a Prefeitura pode ter explicações que não foram publicadas.</p>`;
 }
