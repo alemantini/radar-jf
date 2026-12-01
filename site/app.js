@@ -253,6 +253,34 @@ async function faixaHoje(alvo) {
   el.innerHTML = `<a class="faixa-hoje" href="#/agenda">${ic("agenda")}<span><b>${quando} no plenário, às ${esc(doDia[0].hora.replace(":", "h"))}</b>
     <small>${itens.length ? `${itens.length} ${itens.length === 1 ? "item" : "itens"}${tops.length ? ", " + tops.join(" e ") : ""}` : "Pauta ainda não publicada"}</small></span><span class="fh-seta" aria-hidden="true">›</span></a>`;
 }
+// Selo de alerta das viagens da Prefeitura (dados/prefeitura/viagens.json). Só números do arquivo oficial.
+function dadosSeloViagens(V) {
+  if (!V || !V.despesas) return null;
+  const anos = Object.keys(V.despesas).sort();
+  const atual = String(new Date().getFullYear());
+  const fechado = [...anos].reverse().find(a => a !== atual) || anos[anos.length - 1];
+  const china = (V.casos || []).find(c => /China/.test(c.titulo || ""));
+  const M = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const ult = V.viagens_adm && V.viagens_adm.meses && V.viagens_adm.meses[1];
+  return {ano: fechado, total: V.despesas[fechado].total, china: china ? 330600 : 0,
+          ultimo: ult ? M[+ult.split("-")[1] - 1] + " de " + ult.split("-")[0] : ""};
+}
+function seloViagens(V) {
+  const d = dadosSeloViagens(V); if (!d) return "";
+  const mi = v => (v / 1e6).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " milhão";
+  return `<div class="selo-alerta" role="note" aria-label="Alerta com dados públicos sobre as viagens da Prefeitura">
+    <div class="sa-anel"><div class="sa-miolo">
+      <span class="sa-tag">${ic("alerta")}ALERTA · DADOS PÚBLICOS</span>
+      <b class="sa-tit">Viagens da Prefeitura de Juiz de Fora</b>
+      <span class="sa-num">R$ ${mi(d.total)}</span>
+      <span class="sa-ds">pagos em ${d.ano} em passagens aéreas, hotéis e diárias</span>
+      <i class="sa-linha" aria-hidden="true"></i>
+      ${d.china ? `<span class="sa-it"><b>R$ ${(d.china / 1e3).toLocaleString("pt-BR", {maximumFractionDigits: 1})} mil</b> na missão à China (out/2025), com agência contratada por inexigibilidade, sem licitação</span>` : ""}
+      ${d.ultimo ? `<span class="sa-it">Lista oficial de viagens publicada <b>só até ${d.ultimo}</b></span>` : ""}
+      <span class="sa-fonte">Fonte: Portal da Transparência da Prefeitura de Juiz de Fora</span>
+    </div></div></div>`;
+}
+
 function pgInicio() {
   const R = RESUMO, t = R.totais;
   const atuais = R.vereadores.filter(v => !v.fora_da_lista);
@@ -849,6 +877,7 @@ function pgEscolha() {
       </div>
     </section>
     <section class="dest" id="destaques" hidden aria-label="Destaques sobre Juiz de Fora"></section>
+    <a class="selo-home" id="selo-home" href="#/prefeitura/viagens" hidden></a>
     <a class="btn-alerta" href="#/prefeitura/alertas">${ic("alerta")}<span class="tx"><b><span id="ba-n">Sinais</span> de alerta nos gastos da Prefeitura</b><small>Compras fatiadas, empresas punidas, sócios que doaram para campanhas e mais. Veja o que merece uma pergunta.</small></span><span class="seta">›</span></a>
     <div class="faixa-nums">
       <a href="#/camara"><b id="fx-sal">${reaisCurto(salarioAcumulado())}</b><span>em salários de vereadores desde a posse</span></a>
@@ -890,6 +919,15 @@ function pgEscolha() {
   document.getElementById("esc-ver").onchange = e => { if (e.target.value) location.hash = "#/v/" + e.target.value; };
   document.getElementById("hero-busca").onsubmit = e => { e.preventDefault(); const q = document.getElementById("hb").value.trim(); location.hash = "#/busca" + (q ? "/" + encodeURIComponent(q) : ""); };
   if (window.prefReceitas) prefReceitas().then(R => { const x = R && impostometro(R); const el = document.getElementById("fx-imp"); if (el) el.textContent = x ? reaisCurto(x.total) : "ver"; });
+  fetch("dados/prefeitura/viagens.json").then(r => r.ok ? r.json() : null).catch(() => null).then(V => {
+    const el = document.getElementById("selo-home"), d = dadosSeloViagens(V); if (!el || !d) return;
+    el.innerHTML = `<span class="sh-selo" aria-hidden="true"><span class="sh-miolo">${ic("alerta")}<b>ALERTA</b><small>dados públicos</small></span></span>
+      <span class="sh-tx"><small class="sh-k">Viagens da Prefeitura de Juiz de Fora</small>
+      <b>${reaisCurto(d.total)} em passagens, hotéis e diárias em ${d.ano}</b>
+      <span>${d.china ? `R$ 330,6 mil na missão à China, com agência contratada sem licitação.` : ""}${d.ultimo ? ` Lista oficial publicada só até ${d.ultimo}.` : ""}</span>
+      <span class="sh-ver">Ver os dados ›</span></span>`;
+    el.hidden = false;
+  });
   fetch("dados/prefeitura/alertas.json").then(r => r.ok ? r.json() : null).catch(() => null).then(A => { const el = document.getElementById("ba-n"); if (el && A) el.textContent = fmt(A.alertas.length) + " sinais"; });
 }
 

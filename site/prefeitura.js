@@ -1340,6 +1340,7 @@ async function pgViagensPJF(anoArg) {
   const ultimo = VA.meses && VA.meses[1];
   app.innerHTML = `
     <h1>Viagens da Prefeitura</h1>
+    ${seloViagens(V)}
     <p class="sub">Quanto a Prefeitura de Juiz de Fora paga em passagens aéreas, hotéis e diárias quando servidores e autoridades viajam a trabalho, por secretaria, para onde vão e quem vende as passagens. A Câmara Municipal tem <a href="#/diarias">página própria</a>.</p>
     <div class="filtros">${anos.map(a => `<a class="${a === ano ? "on" : ""}" href="#/prefeitura/viagens/${a}">${a}${a === String(new Date().getFullYear()) ? " (até agora)" : ""}</a>`).join("")}</div>
     <div class="faixa-nums">
