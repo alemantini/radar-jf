@@ -1740,14 +1740,22 @@ const POLEMICOS = {
        "Pago: R$ 2.435.889,80 em 2025 e R$ 3.399.137,56 em 2026 até 19/11, total de <b>R$ 5.835.027,36</b>.",
        "Novo contrato 01.2026.123, assinado em 04/09/2026 (pregão eletrônico 125/2025): <b>R$ 35.400.338,40</b> por cinco anos, cerca de R$ 7 milhões por ano. A Prefeitura disse que é a \"continuidade do serviço\" e não informou quantos radares nem onde (Acessa.com, 11/09/2026)."],
      links: [["#/prefeitura/empresa/2026/16383848000187", "pagamentos à Mobit no Radar"], ["https://www.acessa.com/cidade/2026/09/339390-prefeitura-contrata-empresa-por-rs35-milhoes-para-operar-e-manter-sistema-de-radares-em-juiz-de-fora.html", "Acessa.com"]]},
-    {id: "drones", t: "Drones", ic: "alerta", pago: 341833.88, contrato: null,
+    {id: "drones", t: "Drones contra a dengue", ic: "alerta", pago: 341833.88, contrato: null,
      resumo: "Drones contra a dengue, contratados pela Secretaria de Saúde para achar e tratar focos do mosquito.",
      fatos: [
        "Empresa: Andrones Soluções Aéreas Ltda (CNPJ 33.544.403/0001-50), pregão eletrônico 104/2024, contrato com vigência desde 05/08/2025.",
        "Em 2026 foram reservados R$ 587.405,84 e pagos <b>R$ 341.833,88</b> até 19/11, incluindo R$ 149.439,80 de serviços de 2025 que só foram pagos este ano (em 2025 o empenho foi aberto e depois cancelado).",
        "A Defesa Civil tem um drone próprio (DJI Phantom 4), com seguro de R$ 18,7 mil contratado em 2025.",
-       "<b>O Radar não encontrou gasto de milhões com drones</b> nos arquivos de despesas de 2025 e 2026 nem nos contratos publicados no PNCP. Se você sabe de outro contrato, mande para o Radar."],
+       "São mais de meio milhão de reais reservados para drones em um único ano. A Prefeitura não divulgou quantas áreas foram mapeadas nem o efeito no número de casos de dengue."],
      links: [["#/prefeitura/empresa/2026/33544403000150", "pagamentos à Andrones no Radar"], ["#/prefeitura/curiosas", "também em Coisas curiosas"]]},
+    {id: "tablets", t: "Tablets para as escolas", ic: "alerta", pago: 0, contrato: 13980000, contrato_t: "ata de preços de", reservado: 13980000,
+     resumo: "Compra de 10 mil tablets para a rede municipal, com 103 telas interativas, 103 centrais de carregamento e suportes.",
+     fatos: [
+       "Empresa: Otacom Technologies Ltda (CNPJ 52.165.835/0001-03). Ata de registro de preços 03.2025.454, de 11/12/2025 (pregão eletrônico 110/2025), de <b>R$ 13.980.000,00</b>.",
+       "Em 25/02/2026 a Secretaria de Educação reservou o valor inteiro, R$ 13.980.000,00, em um único empenho (2026NE00546). Até 19/11/2026 nada tinha sido pago.",
+       "O Ministério Público abriu inquérito civil em 14/04/2026 (22ª Promotoria, patrimônio público) para apurar possível falta de transparência na compra, a partir de manifestação na ouvidoria (Acessa.com, 28/04/2026).",
+       "É o maior valor desta lista: mais de três vezes o contrato inteiro do Carro do Boniteza."],
+     links: [["#/prefeitura/empresa/2026/52165835000103", "a Otacom no Radar"], ["https://www.acessa.com/cidade/2026/04/322046-mp-investiga-contrato-de-rs139-milhoes-da-prefeitura-de-juiz-de-fora-para-compra-de-equipamentos-tecnologicos.html", "Acessa.com"]]},
     {id: "china", t: "Viagem à China", ic: "pin", pago: 330600, contrato: 441560,
      resumo: "Missão oficial da delegação de Juiz de Fora à China, de 11 a 23 de outubro de 2025.",
      fatos: [
@@ -1772,13 +1780,13 @@ function pgPolemicos() {
   const mx = Math.max(...I.map(x => x.pago));
   app.innerHTML = `
     <h1>Gastos que deram o que falar</h1>
-    <p class="sub">Carro do Boniteza, publicidade, painéis de LED, radares, drones, China e Holanda: quanto a Prefeitura de Juiz de Fora pagou de verdade em cada assunto, segundo os arquivos oficiais de despesas e os contratos publicados.</p>
+    <p class="sub">Carro do Boniteza, publicidade, painéis de LED, radares, drones, tablets, China e Holanda: quanto a Prefeitura de Juiz de Fora pagou de verdade em cada assunto, segundo os arquivos oficiais de despesas e os contratos publicados.</p>
     <div class="faixa-nums"><div><b>${reais(total)}</b><span>pagos nesses ${I.length} assuntos em 2025 e 2026 (até ${dataBR(P.dados_ate)})</span></div></div>
     <h2>Quanto foi pago em cada um</h2>
-    ${I.map(x => `<a class="tp-linha" href="#/prefeitura/polemicos" onclick="document.getElementById('pl-${x.id}').scrollIntoView({behavior:'smooth'});return false" style="display:block;color:inherit;text-decoration:none"><div class="tp-tit"><b>${esc(x.t)}</b><span>${reais(x.pago)}</span></div><span class="tp-barra"><i style="width:${Math.max(1, 100 * x.pago / mx)}%"></i></span>${x.contrato ? `<small class="sub">${x.contrato_t || "contrato de"} ${reais(x.contrato)}</small>` : ""}</a>`).join("")}
+    ${I.map(x => `<a class="tp-linha" href="#/prefeitura/polemicos" onclick="document.getElementById('pl-${x.id}').scrollIntoView({behavior:'smooth'});return false" style="display:block;color:inherit;text-decoration:none"><div class="tp-tit"><b>${esc(x.t)}</b><span>${x.pago ? reais(x.pago) : "nada pago ainda"}</span></div><span class="tp-barra"><i style="width:${Math.max(1, 100 * x.pago / mx)}%"></i></span>${x.contrato ? `<small class="sub">${x.contrato_t || "contrato de"} ${reais(x.contrato)}</small>` : ""}</a>`).join("")}
     <p class="sub">Pago é o dinheiro que já saiu do caixa. O valor do contrato é o máximo combinado, que pode não ser gasto todo.</p>
     ${I.map(x => `<div class="alerta-card" id="pl-${x.id}" style="scroll-margin-top:120px">
-      <div class="ac-topo"><span class="ac-tipo">${ic(x.ic)} ${esc(x.t)}</span><span class="ac-valor">${reais(x.pago)} pagos</span></div>
+      <div class="ac-topo"><span class="ac-tipo">${ic(x.ic)} ${esc(x.t)}</span><span class="ac-valor">${x.pago ? reais(x.pago) + " pagos" : reais(x.reservado) + " reservados"}</span></div>
       <p>${esc(x.resumo)}</p>
       <ul>${x.fatos.map(f => `<li>${f}</li>`).join("")}</ul>
       <div class="ag-bt">${x.links.map(([u, t]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join(" ")}</div></div>`).join("")}

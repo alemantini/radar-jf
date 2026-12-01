@@ -891,7 +891,7 @@ function pgEscolha() {
     <div id="instalar-app"></div>
     <p class="sec-t">Novidades no Radar</p>
     <div class="novos">
-      <a href="#/prefeitura/polemicos" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Gastos que deram o que falar</b><small>Carro do Boniteza, publicidade, painéis de LED, radares, drones, China e Holanda: quanto foi pago.</small>${SELO_NOVO}</a>
+      <a href="#/prefeitura/polemicos" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Gastos que deram o que falar</b><small>Boniteza, publicidade, LED, radares, drones, tablets, China e Holanda.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/viagens" class="pref"><span class="nv-ic">${ic("pin")}</span><b>Viagens da Prefeitura</b><small>Passagens, hotéis e diárias: quanto custa, quem vende e a missão à China.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/pac" class="pref"><span class="nv-ic">${ic("predios")}</span><b>PAC em Juiz de Fora</b><small>As obras do dinheiro federal: quanto foi reservado, quanto foi pago e quem faz.</small>${SELO_NOVO}</a>
       <a href="#/teste"><span class="nv-ic">${ic("balanca")}</span><b>Teste: qual vereador combina com você?</b><small>Responda sobre votações da Câmara e sobre o seu bairro.</small>${SELO_NOVO}</a>
