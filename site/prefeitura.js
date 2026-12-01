@@ -572,6 +572,7 @@ async function rotaPrefeitura(p) {
   if (sub === "obras") return pgObrasPrevistas();
   if (sub === "pac") return pgPac();
   if (sub === "polemicos") return pgPolemicos();
+  if (sub === "tablets") return pgTablets();
   return pgPrefInicio();
 }
 
@@ -1755,7 +1756,7 @@ const POLEMICOS = {
        "Em 25/02/2026 a Secretaria de Educação reservou o valor inteiro, R$ 13.980.000,00, em um único empenho (2026NE00546). Até 19/11/2026 nada tinha sido pago.",
        "O Ministério Público abriu inquérito civil em 14/04/2026 (22ª Promotoria, patrimônio público) para apurar possível falta de transparência na compra, a partir de manifestação na ouvidoria (Acessa.com, 28/04/2026).",
        "É o maior valor desta lista: mais de três vezes o contrato inteiro do Carro do Boniteza."],
-     links: [["#/prefeitura/empresa/2026/52165835000103", "a Otacom no Radar"], ["https://www.acessa.com/cidade/2026/04/322046-mp-investiga-contrato-de-rs139-milhoes-da-prefeitura-de-juiz-de-fora-para-compra-de-equipamentos-tecnologicos.html", "Acessa.com"]]},
+     links: [["#/prefeitura/tablets", "tudo sobre a compra dos tablets"], ["#/prefeitura/empresa/2026/52165835000103", "a Otacom no Radar"], ["https://www.acessa.com/cidade/2026/04/322046-mp-investiga-contrato-de-rs139-milhoes-da-prefeitura-de-juiz-de-fora-para-compra-de-equipamentos-tecnologicos.html", "Acessa.com"]]},
     {id: "mural", t: "Pintura da fachada da Prefeitura", ic: "predios", pago: 0, contrato: 32691.30, contrato_t: "contratos dos artistas:", rotulo: "valor a confirmar",
      resumo: "Mural de 47 metros de altura com bem-te-vi, pardal, garça e folhas de manga na fachada do prédio da Prefeitura, na Avenida Brasil, terminado em novembro de 2023.",
      fatos: [
@@ -1800,4 +1801,89 @@ function pgPolemicos() {
       <ul>${x.fatos.map(f => `<li>${f}</li>`).join("")}</ul>
       <div class="ag-bt">${x.links.map(([u, t]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join(" ")}</div></div>`).join("")}
     <p class="sub fonte-linha">Fontes: arquivos de despesas do ${fonteLink("Portal da Transparência da Prefeitura")} (2025 completo; 2026 até ${dataBR(P.dados_ate)}, planilha baixada em 23/11/2026), contratos publicados pela Prefeitura no <a href="https://pncp.gov.br" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas</a> e reportagens citadas em cada item. A pintura da fachada é de 2023 e vem do Diário Oficial. Os valores pagos somam os pagamentos à empresa ligados ao assunto; um mesmo empenho pode ter pagamentos em datas diferentes.</p>`;
+}
+
+
+// Página da compra dos tablets da Educação (Pregão 110/2025). Fontes: PNCP, Portal de Compras Públicas, arquivos de despesas, Receita Federal e imprensa.
+function pgTablets() {
+  const PN = "https://pncp.gov.br/pncp-api/v1/orgaos/18338178000102/compras/2025/272/arquivos/";
+  const doc = (n, t) => `<a href="${PN}${n}" target="_blank" rel="noopener">${t}</a>`;
+  const lk = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const linha = (d, t) => `<div class="ag-item"><div class="ag-tx"><small class="sub">${d}</small><p>${t}</p></div></div>`;
+  app.innerHTML = `
+    <h1>Tablets das escolas: a compra de R$ 14 milhões</h1>
+    <p class="sub">Como a Prefeitura de Juiz de Fora escolheu a empresa que vai vender 10 mil tablets e 103 telas interativas para a rede municipal de ensino, segundo os documentos oficiais do pregão.</p>
+    <div class="faixa-nums">
+      <div><b>R$ 13,98 mi</b><span>valor da ata de preços</span></div>
+      <div><b>R$ 0</b><span>pagos até 19/11/2026</span></div>
+      <div><b>10 mil</b><span>tablets, mais 103 telas interativas</span></div>
+    </div>
+    <div class="aviso-forte"><b>O Ministério Público investiga.</b> A 22ª Promotoria de Justiça (patrimônio público) abriu inquérito civil em 14/04/2026 para apurar possível falta de transparência na compra (${lk("https://www.acessa.com/cidade/2026/04/322046-mp-investiga-contrato-de-rs139-milhoes-da-prefeitura-de-juiz-de-fora-para-compra-de-equipamentos-tecnologicos.html", "Acessa.com, 28/04/2026")}).</div>
+
+    <h2>A compra</h2>
+    <ul>
+      <li><b>Pregão eletrônico nº 110/2025</b> (registro de preços), processo 14.710/2025, para a Secretaria de Educação. Tudo em um lote só: 10.000 tablets com sistema de gerenciamento (MDM), 103 telas interativas, 103 centrais de carregamento e 103 suportes móveis, com garantia e suporte.</li>
+      <li><b>Vencedora:</b> Otacom Technologies Ltda (CNPJ 52.165.835/0001-03), por <b>R$ 13.980.000,00</b>. Marca e modelo declarados no pregão: "próprio".</li>
+      <li><b>Ata de registro de preços 03.2025.454</b>, assinada em 11/12/2025, válida até 13/12/2026.</li>
+      <li><b>Empenho 2026NE00546</b>, de 25/02/2026: a Secretaria de Educação reservou os R$ 13,98 milhões de uma vez. Até 19/11/2026 nada tinha sido pago, e não há informação pública sobre a entrega.</li>
+    </ul>
+
+    <h2>A empresa</h2>
+    <ul>
+      <li>Aberta em 13/09/2023 em Três Rios (RJ), segundo a Receita Federal. Tinha cerca de dois anos quando venceu.</li>
+      <li>Empresa de pequeno porte, capital social de R$ 2 milhões, um sócio-administrador. Atividade principal: desenvolvimento e licenciamento de programas de computador.</li>
+    </ul>
+
+    <h2>O que chama atenção</h2>
+    <div class="alerta-card"><div class="ac-topo"><span class="ac-tipo">${ic("alerta")} 1. O teto da licitação veio da própria vencedora</span></div>
+      <p>Na pesquisa de preços, a Prefeitura aceitou só duas propostas completas: Otacom (R$ 19.036.240,00) e CooperX Brasil (R$ 20.690.740,00). Gazin (R$ 11.999.000,00) e Positivo (R$ 12.000.000,00) cotaram só os tablets e foram deixadas de lado. A Microsens pediu prazo até 08/10/2025 para cotar e o pedido foi negado "em razão do planejamento estratégico da gestão sobre a data de publicação do edital".</p>
+      <p>O valor de referência escolhido foi o menor, o da Otacom: <b>R$ 19.036.240,00</b>. No pregão, a proposta inicial da Otacom foi exatamente esse valor.</p>
+      <div class="ag-bt">${doc(9, "pesquisa de preços (estudo técnico preliminar)")}</div></div>
+    <div class="alerta-card"><div class="ac-topo"><span class="ac-tipo">${ic("alerta")} 2. Venceu com benefício de pequena empresa em uma compra de R$ 19 milhões</span></div>
+      <p>Na disputa de lances, a Repremig (que ofereceu Samsung) chegou ao menor preço: R$ 13.988.147,74. Como empresa de pequeno porte, a Otacom teve direito a um lance de desempate e cobriu por R$ 13.980.000,00, R$ 8.147,74 a menos.</p>
+      <p>A Lei de Licitações (Lei 14.133/2021, art. 4º, § 1º, I) diz que esse benefício <b>não se aplica</b> quando o valor estimado do item passa da receita máxima de uma empresa de pequeno porte (R$ 4,8 milhões por ano). O item estava estimado em R$ 19 milhões. A Repremig recorreu por esse motivo e a Microsens também recorreu. A decisão dos recursos não foi publicada com os documentos do pregão.</p>
+      <div class="ag-bt">${doc(5, "ata da sessão, com todos os lances")} ${lk("https://planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm", "Lei 14.133, art. 4º")}</div></div>
+    <div class="alerta-card"><div class="ac-topo"><span class="ac-tipo">${ic("alerta")} 3. Edital com valor errado e documentos publicados meses depois</span></div>
+      <p>Um dia depois de publicado, o pregão foi retificado em 10/10/2025 com o motivo "valor informado errado". O edital original não abre no Portal Nacional de Contratações Públicas (PNCP).</p>
+      <p>O edital corrigido, o termo de referência, as impugnações, os esclarecimentos, os documentos técnicos da Otacom e o arquivo da ata só foram publicados no PNCP em <b>04/05/2026</b>: quase cinco meses depois da assinatura da ata e três semanas depois de aberto o inquérito do Ministério Público.</p>
+      <div class="ag-bt">${doc(6, "edital corrigido")} ${doc(7, "termo de referência")}</div></div>
+    <div class="alerta-card"><div class="ac-topo"><span class="ac-tipo">${ic("alerta")} 4. Quatro pedidos para mudar o edital, todos negados</span></div>
+      <p>SIEG Apoio Administrativo, Controle Serviços e Comércio de Informática (duas vezes) e Microtécnica Informática pediram mudanças no edital. Todos os pedidos foram negados em 04/11/2025, véspera da disputa. A Microtécnica argumentou que exigir o sistema de gerenciamento "nativo e integrado" ao tablet amarrava o software ao fabricante e limitava a concorrência. Outra empresa pediu o preço estimado de cada item, porque o edital só trazia o valor total.</p>
+      <div class="ag-bt">${doc(23, "impugnação da Microtécnica")} ${doc(2, "resposta técnica da EMTECJF e da Educação")}</div></div>
+
+    <h2>Passo a passo</h2>
+    ${linha("26 a 30/09/2025", "Pesquisa de preços com fornecedores. A Otacom cota R$ 19.036.240,00.")}
+    ${linha("09/10/2025", "Edital publicado. Valor de referência: R$ 19.036.240,00, em lote único.")}
+    ${linha("10/10/2025", "Retificação: \"valor informado errado\". Edital e termo de referência com \"valor correto\".")}
+    ${linha("31/10/2025", "Quatro impugnações e quatro pedidos de esclarecimento.")}
+    ${linha("04/11/2025", "Impugnações negadas. Doze empresas mandam proposta, de R$ 5 milhões a R$ 300 milhões.")}
+    ${linha("05/11/2025", "Disputa de lances. Repremig chega a R$ 13.988.147,74; Otacom cobre com R$ 13.980.000,00 no desempate de pequena empresa.")}
+    ${linha("13/11/2025", "Diligências: certidão de falência da comarca de Três Rios e comprovação de responsável técnico.")}
+    ${linha("26 e 27/11/2025", "Amostras analisadas pela EMTECJF: tablet de 12 polegadas e tela de 75 polegadas, acima do pedido. Otacom habilitada. Repremig e Microsens anunciam recurso.")}
+    ${linha("05 e 09/12/2025", "Adjudicação e homologação. O despacho traz o nome da secretária de Educação, Ana Lívia de Souza Coimbra, e foi assinado digitalmente por Priscila Fernandes Sant'Anna.")}
+    ${linha("11/12/2025", "Ata de registro de preços 03.2025.454 assinada: R$ 13.980.000,00.")}
+    ${linha("25/02/2026", "Empenho de R$ 13.980.000,00 pela Secretaria de Educação.")}
+    ${linha("14/04/2026", "Ministério Público abre inquérito civil.")}
+    ${linha("04/05/2026", "Documentos do pregão publicados no PNCP.")}
+    ${linha("19/11/2026", "Nenhum pagamento registrado nos arquivos da Prefeitura.")}
+
+    <h2>Perguntas sem resposta</h2>
+    <ul>
+      <li>Como foram julgados os recursos da Repremig e da Microsens, e por que valeu o benefício de pequena empresa num item de R$ 19 milhões?</li>
+      <li>Qual era o valor "errado" do edital original?</li>
+      <li>Quanto custa cada tablet e cada tela na proposta da Otacom?</li>
+      <li>Os equipamentos foram entregues? Em quais escolas?</li>
+      <li>Por que os documentos só foram ao PNCP em maio de 2026?</li>
+    </ul>
+
+    <h2>Documentos</h2>
+    <div class="ag-bt" style="flex-wrap:wrap">
+      ${lk("https://pncp.gov.br/app/editais/18338178000102/2025/272", "pregão no PNCP")}
+      ${lk("https://pncp.gov.br/app/contratos/18338178000102/2025/657", "ata 03.2025.454 no PNCP")}
+      ${lk("https://www.portaldecompraspublicas.com.br/processos/MG/Prefeitura-Municipal-de-Juiz-de-Fora-13/RPE-110-2025-2025-428661", "sessão no Portal de Compras Públicas")}
+      ${doc(5, "ata final da sessão")} ${doc(9, "pesquisa de preços")} ${doc(3, "laudo das amostras")} ${doc(4, "homologação")} ${doc(6, "edital corrigido")} ${doc(7, "termo de referência")} ${doc(23, "impugnação da Microtécnica")} ${doc(2, "resposta às impugnações")}
+      <a href="#/prefeitura/empresa/2026/52165835000103">pagamentos à Otacom no Radar</a>
+      <a href="#/prefeitura/polemicos">outros gastos que deram o que falar</a>
+    </div>
+    <p class="sub fonte-linha">Fontes: documentos do Pregão Eletrônico 110/2025 publicados pela Prefeitura no Portal Nacional de Contratações Públicas e no Portal de Compras Públicas; arquivo de despesas de 2026 do ${fonteLink("Portal da Transparência")} (até 19/11/2026); cadastro de CNPJ da Receita Federal; Acessa.com. Os pontos acima são o que os documentos mostram; a Prefeitura pode ter explicações que não foram publicadas.</p>`;
 }
