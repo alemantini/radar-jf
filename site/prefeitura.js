@@ -571,6 +571,7 @@ async function rotaPrefeitura(p) {
   if (sub === "previdencia") return pgPrevidencia();
   if (sub === "obras") return pgObrasPrevistas();
   if (sub === "pac") return pgPac();
+  if (sub === "polemicos") return pgPolemicos();
   return pgPrefInicio();
 }
 
@@ -1700,4 +1701,86 @@ function pgObrasPrevistas() {
     </div>`).join("")}
     <p class="cu-perg"><b>Vale perguntar:</b> quais obras previstas em 2025 ficaram para depois? Com só ${pc(A[2].liq, A[2].atu)} entregue até agosto, o orçamento de ${M(A[2].ini)} para 2026 é realista?</p>
     <div class="info"><b>Como ler:</b> o orçamento costuma crescer durante o ano com créditos adicionais, e o que não é feito em um ano pode virar "resto a pagar" no seguinte; no fim de 2025 o saldo total de restos a pagar da Prefeitura (todas as despesas) era de R$ 40,6 milhões. Obra que atrasa nem sempre é culpa da Prefeitura: há licitações que fracassam, chuvas e recursos de convênio que demoram. 2026 tem só até agosto (o relatório de setembro e outubro ainda não foi publicado). Fonte: <a href="https://siconfi.tesouro.gov.br/" target="_blank" rel="noopener">Siconfi, Tesouro Nacional</a>, RREO, Anexo 1, linha Investimentos.</div>`;
+}
+
+
+// Gastos que deram o que falar: números conferidos nos empenhos oficiais (Portal da Transparência, 2025 e 2026 até 19/11/2026)
+// e nos contratos publicados no PNCP. Atualizar à mão quando sair arquivo novo de despesas.
+const POLEMICOS = {
+  dados_ate: "2026-11-19",
+  itens: [
+    {id: "boniteza", t: "Carro do Boniteza", ic: "carro", pago: 1932126.23, contrato: 3910560,
+     resumo: "Carro com câmeras e inteligência artificial que rodava pelos bairros fotografando buracos, lixo, calçadas e outros problemas de zeladoria.",
+     fatos: [
+       "Empresa: Mapzer Inteligência Artificial Ltda (CNPJ 38.537.651/0001-98), contratada <b>sem licitação</b> (inexigibilidade nº 008/2025, contrato 01.2025.128), assinado em 10/07/2025.",
+       "Valor do contrato: <b>R$ 3.910.560,00</b> por 24 meses (R$ 162.940,00 por mês).",
+       "Pago até agora: <b>R$ 1.932.126,23</b>, todo lançado em 2026 (R$ 814.700,00 por serviços de 2025 e o resto por meses de 2026), pela Secretaria de Desenvolvimento Urbano.",
+       "A Prefeitura rescindiu o contrato em agosto de 2026, cerca de um ano depois da assinatura. Disse que a ferramenta \"cumpriu de forma satisfatória a etapa para a qual foi contratada\" e não informou o motivo nem se houve multa (Tribuna de Minas, 07/08/2026).",
+       "Uma ação popular questiona o contrato e o Ministério Público entrou no processo (Folha JF, 08/08/2026)."],
+     links: [["#/prefeitura/empresa/2026/38537651000198", "pagamentos à Mapzer no Radar"], ["https://tribunademinas.com.br/noticias/cidade/07-08-2026/carro-do-boniteza-pjf-rescinde-contrato.html", "Tribuna de Minas"], ["https://folhajf.com.br/pjf-rescinde-com-carro-boniteza/", "Folha JF"]]},
+    {id: "publicidade", t: "R$ 3 milhões em publicidade", ic: "jornal", pago: 255.68, contrato: 3000000,
+     resumo: "Contrato com agência de propaganda para campanhas da Prefeitura: criação, produção e compra de espaço em TV, rádio, jornal e internet.",
+     fatos: [
+       "Contrato atual: Today Marketing Ltda (CNPJ 58.059.934/0001-89), contrato 01.2026.153, assinado em 29/10/2026, <b>R$ 3.000.000,00</b> por um ano, pela Secretaria de Comunicação Pública.",
+       "Até 19/11/2026 foram reservados R$ 75.000,00 para a agência e pagos R$ 255,68.",
+       "Antes disso houve outra tentativa: a Concorrência 023/2025, de até R$ 3 milhões por ano, teve contrato assinado com a Sagres Criativa em 20/03/2026 e anulado pela própria Prefeitura em 16/04/2026. Uma nova concorrência (012/2026) foi suspensa em agosto de 2026 para revisão do edital (Acessa.com).",
+       "Em 2026, somando todas as secretarias, a Prefeitura reservou R$ 1,82 milhão em \"serviços de publicidade e propaganda\" e pagou R$ 721,6 mil até 19/11. Quem mais recebeu nesse tipo de despesa: TV Juiz de Fora, Uma Petite e Solar Comunicações."],
+     links: [["#/prefeitura/empresa/2026/58059934000189", "pagamentos à Today Marketing no Radar"], ["https://www.acessa.com/cidade/2026/11/344962-prefeitura-de-juiz-de-fora-firma-novo-contrato-de-rs3-milhoes-para-servicos-de-publicidade.html", "Acessa.com, 26/11/2026"], ["https://concreto.jor.br/politica/prefeitura-cancela-contrato-de-publicidade-de-r-3-milhoes-apos-recuo-eleitoral-de-cidinha/", "anulação do contrato anterior"]]},
+    {id: "led", t: "Painéis de LED nas ruas", ic: "alerta", pago: 1598505.25, contrato: 3578400,
+     resumo: "Aluguel de painéis eletrônicos de mensagens nas vias, usados para avisos de trânsito.",
+     fatos: [
+       "Empresa: Trafeg Sinalização (CNPJ 35.864.628/0001-10). Ata de registro de preços 03.2025.285, de 16/06/2025, até <b>R$ 3.578.400,00</b> em 12 meses, para \"locação de painéis de mensagens variáveis\" da Secretaria de Transporte e Trânsito. O contrato 01.2025.133 ganhou termo aditivo em abril de 2026.",
+       "Pago: R$ 128.668,58 em 2025 e R$ 1.469.836,67 em 2026, total de <b>R$ 1.598.505,25</b>.",
+       "Os painéis são alugados, não comprados: o dinheiro paga o uso enquanto durar o contrato."],
+     links: [["#/prefeitura/empresa/2026/35864628000110", "pagamentos à Trafeg no Radar"]]},
+    {id: "radares", t: "Radares de trânsito", ic: "carro", pago: 5835027.36, contrato: 35400338.40, contrato_t: "novo contrato (5 anos) de",
+     resumo: "Radares de velocidade e de avanço de sinal: fornecimento, instalação, operação e manutenção.",
+     fatos: [
+       "Empresa: Mobit Mobilidade, Iluminação e Tecnologia Ltda (CNPJ 16.383.848/0001-87), que já operava os radares da cidade.",
+       "Pago: R$ 2.435.889,80 em 2025 e R$ 3.399.137,56 em 2026 até 19/11, total de <b>R$ 5.835.027,36</b>.",
+       "Novo contrato 01.2026.123, assinado em 04/09/2026 (pregão eletrônico 125/2025): <b>R$ 35.400.338,40</b> por cinco anos, cerca de R$ 7 milhões por ano. A Prefeitura disse que é a \"continuidade do serviço\" e não informou quantos radares nem onde (Acessa.com, 11/09/2026)."],
+     links: [["#/prefeitura/empresa/2026/16383848000187", "pagamentos à Mobit no Radar"], ["https://www.acessa.com/cidade/2026/09/339390-prefeitura-contrata-empresa-por-rs35-milhoes-para-operar-e-manter-sistema-de-radares-em-juiz-de-fora.html", "Acessa.com"]]},
+    {id: "drones", t: "Drones", ic: "alerta", pago: 341833.88, contrato: null,
+     resumo: "Drones contra a dengue, contratados pela Secretaria de Saúde para achar e tratar focos do mosquito.",
+     fatos: [
+       "Empresa: Andrones Soluções Aéreas Ltda (CNPJ 33.544.403/0001-50), pregão eletrônico 104/2024, contrato com vigência desde 05/08/2025.",
+       "Em 2026 foram reservados R$ 587.405,84 e pagos <b>R$ 341.833,88</b> até 19/11. Em 2025 o empenho foi aberto e depois cancelado.",
+       "A Defesa Civil tem um drone próprio (DJI Phantom 4), com seguro de R$ 18,7 mil contratado em 2025.",
+       "<b>O Radar não encontrou gasto de milhões com drones</b> nos arquivos de despesas de 2025 e 2026 nem nos contratos publicados no PNCP. Se você sabe de outro contrato, mande para o Radar."],
+     links: [["#/prefeitura/empresa/2026/33544403000150", "pagamentos à Andrones no Radar"]]},
+    {id: "china", t: "Viagem à China", ic: "pin", pago: 330600, contrato: 441560,
+     resumo: "Missão oficial da delegação de Juiz de Fora à China, de 11 a 23 de outubro de 2025.",
+     fatos: [
+       "A agência MTA Turismo e Cia Ltda (CNPJ 52.185.488/0001-72) foi contratada <b>sem licitação</b> (inexigibilidade 073/2025) dois dias antes da viagem, por até R$ 441.560,00.",
+       "Pago: <b>R$ 330.600,00</b> (R$ 257.200,00 em passagens e R$ 73.400,00 em hospedagem), fora as diárias dos servidores.",
+       "A Prefeitura já tinha agência de viagens contratada por pregão. O tamanho da delegação não aparece nos arquivos publicados."],
+     links: [["#/prefeitura/viagens", "todos os detalhes em Viagens da Prefeitura"]]},
+    {id: "holanda", t: "Viagens à Holanda", ic: "pin", pago: 15597.42, contrato: null,
+     resumo: "Missões da Frente Nacional de Prefeitos sobre resiliência climática e gestão da água.",
+     fatos: [
+       "Maio de 2025: a prefeita Margarida Salomão ficou fora de 16 a 26/05 (9,75 diárias, R$ 5.608,67). A Prefeitura não divulgou a agenda; o vice-prefeito também viajou, segundo a Folha JF.",
+       "Abril de 2026: a secretária de Obras, Bruna Ferreira da Rocha, foi a Amsterdã de 10 a 19/04 (9,75 diárias, R$ 5.341,05).",
+       "Nos arquivos de despesas, as diárias para a Holanda somam <b>R$ 15.597,42</b>: R$ 5.550,00 (maio de 2025) e R$ 5.092,96 (março de 2026) pela Secretaria de Governo, e R$ 4.954,46 (abril de 2026) pela Secretaria de Obras.",
+       "Não aparece pagamento de passagem aérea para a Holanda nos arquivos da Prefeitura. Quem pagou as passagens não está informado."],
+     links: [["#/prefeitura/viagens", "Viagens da Prefeitura"], ["https://folhajf.com.br/margarida-e-detoni-viagem-europa-caos-saude-jf/", "Folha JF, 16/05/2025"]]},
+  ],
+};
+
+function pgPolemicos() {
+  const P = POLEMICOS, I = P.itens;
+  const total = I.reduce((s, x) => s + x.pago, 0);
+  const mx = Math.max(...I.map(x => x.pago));
+  app.innerHTML = `
+    <h1>Gastos que deram o que falar</h1>
+    <p class="sub">Carro do Boniteza, publicidade, painéis de LED, radares, drones, China e Holanda: quanto a Prefeitura de Juiz de Fora pagou de verdade em cada assunto, segundo os arquivos oficiais de despesas e os contratos publicados.</p>
+    <div class="faixa-nums"><div><b>${reais(total)}</b><span>pagos nesses ${I.length} assuntos em 2025 e 2026 (até ${dataBR(P.dados_ate)})</span></div></div>
+    <h2>Quanto foi pago em cada um</h2>
+    ${I.map(x => `<a class="tp-linha" href="#/prefeitura/polemicos" onclick="document.getElementById('pl-${x.id}').scrollIntoView({behavior:'smooth'});return false" style="display:block;color:inherit;text-decoration:none"><div class="tp-tit"><b>${esc(x.t)}</b><span>${reais(x.pago)}</span></div><span class="tp-barra"><i style="width:${Math.max(1, 100 * x.pago / mx)}%"></i></span>${x.contrato ? `<small class="sub">${x.contrato_t || "contrato de"} ${reais(x.contrato)}</small>` : ""}</a>`).join("")}
+    <p class="sub">Pago é o dinheiro que já saiu do caixa. O valor do contrato é o máximo combinado, que pode não ser gasto todo.</p>
+    ${I.map(x => `<div class="alerta-card" id="pl-${x.id}" style="scroll-margin-top:120px">
+      <div class="ac-topo"><span class="ac-tipo">${ic(x.ic)} ${esc(x.t)}</span><span class="ac-valor">${reais(x.pago)} pagos</span></div>
+      <p>${esc(x.resumo)}</p>
+      <ul>${x.fatos.map(f => `<li>${f}</li>`).join("")}</ul>
+      <div class="ag-bt">${x.links.map(([u, t]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join(" ")}</div></div>`).join("")}
+    <p class="sub fonte-linha">Fontes: arquivos de despesas do ${fonteLink("Portal da Transparência da Prefeitura")} (2025 completo; 2026 até ${dataBR(P.dados_ate)}, planilha baixada em 23/11/2026), contratos publicados pela Prefeitura no <a href="https://pncp.gov.br" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas</a> e reportagens citadas em cada item. Os valores pagos somam os pagamentos à empresa ligados ao assunto; um mesmo empenho pode ter pagamentos em datas diferentes.</p>`;
 }
