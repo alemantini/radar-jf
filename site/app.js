@@ -44,6 +44,7 @@ const ICONE = {
   carro: '<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 16v2M17 16v2M7 12.5h.01M17 12.5h.01"/>',
   coracao: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   alerta: '<path d="M12 3 2 20h20zM12 10v4M12 17h.01"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
   placar: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   balanca: '<path d="M12 3v18M5 21h14M3 7h18M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',
   camara: '<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6z"/>',
@@ -268,16 +269,16 @@ function dadosSeloViagens(V) {
 function seloViagens(V) {
   const d = dadosSeloViagens(V); if (!d) return "";
   const mi = v => (v / 1e6).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " milhão";
-  return `<div class="selo-alerta" role="note" aria-label="Alerta com dados públicos sobre as viagens da Prefeitura">
+  return `<div class="selo-alerta" role="note" aria-label="Alerta com dados oficiais sobre as viagens da Prefeitura">
     <div class="sa-anel"><div class="sa-miolo">
-      <span class="sa-tag">${ic("alerta")}ALERTA · DADOS PÚBLICOS</span>
+      <span class="sa-tag">${ic("alerta")}ALERTA · DADOS OFICIAIS</span>
       <b class="sa-tit">Viagens da Prefeitura de Juiz de Fora</b>
       <span class="sa-num">R$ ${mi(d.total)}</span>
       <span class="sa-ds">pagos em ${d.ano} em passagens aéreas, hotéis e diárias</span>
       <i class="sa-linha" aria-hidden="true"></i>
       ${d.china ? `<span class="sa-it"><b>R$ ${(d.china / 1e3).toLocaleString("pt-BR", {maximumFractionDigits: 1})} mil</b> na missão à China (out/2025), com agência contratada por inexigibilidade, sem licitação</span>` : ""}
       ${d.ultimo ? `<span class="sa-it">Lista oficial de viagens publicada <b>só até ${d.ultimo}</b></span>` : ""}
-      <span class="sa-fonte">Fonte: Portal da Transparência da Prefeitura de Juiz de Fora</span>
+      <span class="sa-fonte">Não é opinião: dados oficiais do Portal da Transparência da Prefeitura de Juiz de Fora</span>
     </div></div></div>`;
 }
 
@@ -921,11 +922,11 @@ function pgEscolha() {
   if (window.prefReceitas) prefReceitas().then(R => { const x = R && impostometro(R); const el = document.getElementById("fx-imp"); if (el) el.textContent = x ? reaisCurto(x.total) : "ver"; });
   fetch("dados/prefeitura/viagens.json").then(r => r.ok ? r.json() : null).catch(() => null).then(V => {
     const el = document.getElementById("selo-home"), d = dadosSeloViagens(V); if (!el || !d) return;
-    el.innerHTML = `<span class="sh-selo" aria-hidden="true"><span class="sh-miolo">${ic("alerta")}<b>ALERTA</b><small>dados públicos</small></span></span>
+    el.innerHTML = `<span class="sh-selo" aria-hidden="true"><span class="sh-miolo">${ic("alerta")}<b>ALERTA</b><small>DADOS<br>OFICIAIS</small></span></span>
       <span class="sh-tx"><small class="sh-k">Viagens da Prefeitura de Juiz de Fora</small>
-      <b>${reaisCurto(d.total)} em passagens, hotéis e diárias em ${d.ano}</b>
-      <span>${d.china ? `R$ 330,6 mil na missão à China, com agência contratada sem licitação.` : ""}${d.ultimo ? ` Lista oficial publicada só até ${d.ultimo}.` : ""}</span>
-      <span class="sh-ver">Ver os dados ›</span></span>`;
+      <b>${reaisCurto(d.total)} pagos em passagens, hotéis e diárias em ${d.ano}</b>
+      <span class="sh-lista">${d.china ? `<span>R$ 330,6 mil na missão à China (out/2025), com agência contratada sem licitação</span>` : ""}${d.ultimo ? `<span>Lista oficial de viagens publicada só até ${d.ultimo}</span>` : ""}</span>
+      <span class="sh-rodape"><span class="sh-of">${ic("check")}Não é opinião: o Radar puxa os números do Portal da Transparência da Prefeitura</span><span class="sh-ver">Ver os dados ›</span></span></span>`;
     el.hidden = false;
   });
   fetch("dados/prefeitura/alertas.json").then(r => r.ok ? r.json() : null).catch(() => null).then(A => { const el = document.getElementById("ba-n"); if (el && A) el.textContent = fmt(A.alertas.length) + " sinais"; });
