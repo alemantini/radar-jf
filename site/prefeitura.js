@@ -1891,7 +1891,7 @@ function pgTablets() {
 }
 
 
-// Saúde de JF: siga o dinheiro (prévia). Números fixos conferidos em 01/12/2026.
+// Saúde de JF: siga o dinheiro (no ar desde 01/12/2026). Números fixos conferidos em 01/12/2026.
 // Fontes: SIOPS (RREO Anexo 12), Fundo Nacional de Saúde, arquivos de despesas da PJF, atas do CMS, MPMG e imprensa.
 const SAUDE = {
   anos: ["2023", "2024", "2025", "2026*"],
@@ -1934,7 +1934,7 @@ function pgSaude() {
   </style>
   <h1>Saúde de JF: siga o dinheiro</h1>
   <p class="sub">De onde vem, para onde vai e onde trava o dinheiro da saúde pública de Juiz de Fora. Cada número tem fonte; abra "Olhar de auditor" para ver a regra da lei e o que ainda precisa ser explicado.</p>
-  <div class="aviso-forte"><b>Prévia</b> em revisão. Números conferidos em 01/12/2026; 2026 vai até outubro (SIOPS) ou 19/11 (despesas da Prefeitura).</div>
+  <p class="sub">Números conferidos em 01/12/2026. Os dados de 2026 vão até outubro (SIOPS) ou até 19/11 (despesas da Prefeitura).</p>
 
   ${cap(1, "Em 30 segundos")}
   <div class="sd-big">
