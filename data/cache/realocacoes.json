@@ -12466,5 +12466,39 @@
 ],
 "id": 148447,
 "data": "2026-11-30"
+},
+"148549": {
+"num": "246",
+"valor": 2313023.96,
+"para": [
+[
+"RH",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.11",
+1213023.96
+],
+[
+"RH",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.11",
+1100000.0
+]
+],
+"de": [
+[
+"RH",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.94",
+1213023.96
+],
+[
+"RH",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.04",
+1100000.0
+]
+],
+"id": 148549,
+"data": "2026-12-01"
 }
 }
