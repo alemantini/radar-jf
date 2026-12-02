@@ -682,6 +682,58 @@ async function pgPlacarFiscal(medida0) {
 }
 
 
+// Sinais de alerta organizados por assunto, com uma frase curta e a regra completa de cada um
+const SINAIS_GRUPOS = [
+  ["compra", "🧾", "Como a compra foi feita", "Licitação, dispensa, emergência e contratos que mudaram", ["fracionamento", "direta", "emergencia", "apuracao", "acima", "desconto", "aditivo", "contrato", "pac"]],
+  ["empresa", "🏢", "Quem é a empresa", "Cadastro na Receita, tamanho, ramo e ligações com outros fornecedores", ["nova", "situacao", "capital", "atividade", "concentracao", "socio_comum", "endereco"]],
+  ["politica", "🤝", "Ligações com política e governo", "Sócios que doaram em campanha ou têm cargo de confiança", ["doador", "comissionado"]],
+  ["punicao", "⛔", "Histórico de punição", "Empresas nos cadastros de punidos da CGU", ["punida", "punida_outro"]],
+];
+const SINAL_CURTO = {
+  fracionamento: "Várias compras pequenas que, somadas, pediriam licitação",
+  direta: "Muito dinheiro em contratos sem licitação",
+  emergencia: "Compras emergenciais mês após mês",
+  apuracao: "Casos conferidos um a um pelo Radar",
+  acima: "Licitação fechada acima do preço estimado",
+  desconto: "Licitação grande quase sem desconto",
+  aditivo: "Contrato que passou de 25% do valor inicial",
+  contrato: "Contrato que mudou de prazo ou valor várias vezes",
+  pac: "Dinheiro federal reservado e parado",
+  nova: "Aberta menos de um ano antes de receber",
+  situacao: "CNPJ que não está ativo na Receita",
+  capital: "Capital muito pequeno para o que recebe",
+  atividade: "Ramo da empresa não bate com o serviço pago",
+  concentracao: "Uma empresa leva 40% ou mais da secretaria",
+  socio_comum: "Empresas do mesmo ramo com o mesmo sócio",
+  endereco: "Empresas do mesmo ramo no mesmo endereço",
+  doador: "Sócio doou para campanha em 2024",
+  comissionado: "Nome de sócio igual ao de cargo de confiança",
+  punida: "Proibida de contratar com o poder público",
+  punida_outro: "Punida por outro órgão (histórico)",
+};
+const SINAL_COMO = {
+  fracionamento: "só para empresas (associações e órgãos públicos recebem repasses parcelados). 4 ou mais empenhos de compras, serviços, equipamentos ou obras no mesmo ano, para o mesmo fornecedor, na mesma secretaria e no mesmo tipo de despesa, cada um abaixo do limite de dispensa (em 2026, R$ 65.492,11 para compras e R$ 130.984,20 para obras), que somados passam de uma vez e meia o limite, sem citar licitação, ata ou contrato no histórico.",
+  direta: "pelo menos 3 empenhos que citam dispensa, inexigibilidade ou emergência, somando R$ 500 mil ou mais.",
+  emergencia: "empenhos citando emergência em 4 meses diferentes ou mais.",
+  concentracao: "uma empresa ou entidade privada recebe 40% ou mais do que a secretaria pagou a empresas e entidades no ano (secretarias com mais de R$ 2 milhões; órgãos públicos como a JFPrev ficam de fora).",
+  nova: "matriz aberta menos de um ano antes do primeiro empenho, com R$ 100 mil ou mais. Consórcios formados para uma obra e órgãos públicos ficam de fora.",
+  situacao: "CNPJ que não está \"ativo\" na Receita Federal.",
+  capital: "empresa com capital menor que 2% do que recebeu (acima de R$ 1 milhão).",
+  doador: "só para empresas (em associações e órgãos públicos, o cadastro lista dirigentes, não sócios). Sócio da empresa com o mesmo nome e os mesmos 6 dígitos do meio do CPF de um doador da eleição de 2024 em Juiz de Fora. O site não mostra o nome do sócio.",
+  punida: "CNPJ no CEIS ou no CNEP (cadastros de punidos da Controladoria-Geral da União) com sanção que vale para toda a administração pública (inidoneidade ou proibição de contratar com o poder público), vigente enquanto recebia da Prefeitura.",
+  punida_outro: "sanções de impedimento ou suspensão aplicadas por outro órgão, vigentes no período. Em regra elas valem só para quem as aplicou, então não impedem o contrato com a Prefeitura; o sinal mostra histórico de problemas.",
+  comissionado: "o nome completo (três palavras ou mais) de um comissionado ou de um concursado em função de confiança da Prefeitura é igual ao de um sócio ou dirigente de empresa ou entidade que recebe da Prefeitura, segundo a Receita Federal. A lista de servidores não traz CPF, então pode ser outra pessoa com o mesmo nome. Servidor pode ser sócio de empresa, mas não pode contratar com o próprio órgão nem participar da escolha dela.",
+  atividade: "R$ 100 mil ou mais em empenhos de um tipo de serviço (mão de obra, obras, medicamentos, combustível, alimentos, transporte, informática ou cuidado de animais) para empresa ou entidade cuja atividade principal e secundárias na Receita não são desse ramo.",
+  aditivo: "contrato publicado pela Prefeitura no Portal Nacional de Contratações Públicas cujo valor global passou 25% do valor inicial (e pelo menos R$ 100 mil a mais). A lei limita acréscimos a 25% (50% em reforma), mas prorrogar serviço contínuo é permitido: confira os termos aditivos.",
+  acima: "pregão ou concorrência de R$ 500 mil ou mais homologado por valor maior que o estimado pela própria Prefeitura.",
+  desconto: "pregão ou concorrência de R$ 1 milhão ou mais homologado com desconto menor que 1% sobre o orçado, o que costuma indicar pouca disputa. Aparece a empresa que mais ganhou itens da licitação.",
+  socio_comum: "duas empresas diferentes (não filiais) com pelo menos um sócio igual no cadastro da Receita (mesmo nome e mesmos dígitos do CPF), do mesmo ramo segundo a Receita, as duas pagas pela mesma secretaria, com R$ 50 mil ou mais cada. Hospitais, clínicas e laboratórios credenciados ao SUS ficam de fora, porque não disputam preço entre si. Não é ilegal, mas se as duas disputaram a mesma licitação a concorrência pode ter sido de fachada.",
+  apuracao: "casos conferidos um a um na lista de dispensas e inexigibilidades publicada pela Prefeitura, cruzada com os empenhos, o cadastro da Receita Federal e as doações de 2024 do TSE. Entram empresas abertas pouco antes de ganhar contrato sem licitação e sócios que doaram para campanhas ou foram candidatos. O site não mostra o nome de pessoas físicas.",
+  pac: "obras pagas com dinheiro federal do PAC em que o valor reservado ficou meses sem pagamento ou foi cortado ou cancelado, conferidas uma a uma nos empenhos. Não quer dizer irregularidade: o PAC só paga depois de medição aprovada pela Caixa. Detalhes na página <a href=\"#/prefeitura/pac\">PAC em Juiz de Fora</a>.",
+  contrato: "contratos conferidos um a um pelo Radar nos extratos do Diário Oficial (termos aditivos) e nos empenhos, que mudaram de prazo ou de valor mais de uma vez. Prorrogar, acrescentar até 25% e reajustar preços é permitido; o sinal mostra o histórico para quem quiser perguntar.",
+  endereco: "empresas diferentes, sem sócio em comum, do mesmo ramo, registradas na Receita no mesmo CEP, número e complemento, pagas pela mesma secretaria. Pode ser um prédio comercial ou um escritório de contabilidade; vale conferir se disputaram a mesma compra."
+};
+
 // ---------- Sinais de alerta ----------
 let ALERTAS = null;
 async function pgAlertas(tipo) {
@@ -694,10 +746,20 @@ async function pgAlertas(tipo) {
     <h1>Sinais de alerta nos gastos</h1>
     <p class="sub">O Radar cruza dados públicos (empenhos da Prefeitura, cadastro de empresas da Receita, doações de campanha do TSE, cadastros de punidos da CGU, lista de cargos de confiança e contratos publicados no Portal Nacional de Contratações Públicas) e aponta situações que merecem uma pergunta.</p>
     <div class="aviso-forte"><b>Sinal não é prova.</b> Cada item abaixo pode ter explicação legal: emergência real, fornecedor único, contrato antigo, hospital conveniado. Ninguém aqui está sendo acusado de nada. Use os sinais para perguntar à Prefeitura, à Câmara ou ao Tribunal de Contas, sempre conferindo nos documentos oficiais.</div>
-    <div class="chips-filtro">
-      <a href="#/prefeitura/alertas" class="${!tipo ? "on" : ""}">Todos <b>${fmt(A.alertas.length)}</b></a>
-      ${Object.entries(A.tipos).filter(([k]) => A.contagem[k]).map(([k, t]) => `<a href="#/prefeitura/alertas/${k}" class="${tipo === k ? "on" : ""}">${t} <b>${fmt(A.contagem[k])}</b></a>`).join("")}
+    ${tipo && A.tipos[tipo] ? `
+    <div class="sinal-atual">
+      <div><small>Mostrando</small><b>${esc(A.tipos[tipo])}</b><span>${fmt(lista.length)} ${lista.length === 1 ? "caso" : "casos"}</span></div>
+      <a href="#/prefeitura/alertas" class="sinal-voltar">← Ver todos os tipos</a>
     </div>
+    ${SINAL_COMO[tipo] ? `<p class="sub"><b>Como o Radar acha este sinal:</b> ${SINAL_COMO[tipo]}</p>` : ""}` : `
+    <p class="sinal-total"><b>${fmt(A.alertas.length)}</b> sinais encontrados. Escolha um tipo para ver os casos:</p>
+    ${SINAIS_GRUPOS.map(([id, emo, tit, sub, ks]) => { const ativos = ks.filter(k => A.contagem[k]); if (!ativos.length) return "";
+      const tot = ativos.reduce((t, k) => t + A.contagem[k], 0);
+      return `<section class="sinal-grupo">
+        <div class="sg-cab"><span class="sg-emo" aria-hidden="true">${emo}</span><div><b>${tit}</b><small>${sub}</small></div><span class="sg-tot">${fmt(tot)}</span></div>
+        <div class="sg-grade">${ativos.sort((a, b) => A.contagem[b] - A.contagem[a]).map(k => `<a href="#/prefeitura/alertas/${k}" class="sg-item"><b>${fmt(A.contagem[k])}</b><span>${esc(A.tipos[k])}</span><small>${esc(SINAL_CURTO[k] || "")}</small></a>`).join("")}</div>
+      </section>`; }).join("")}
+    <h2>Todos os sinais</h2>`}
     ${lista.map(a => `
       <div class="alerta-card">
         <div class="ac-topo"><span class="ac-tipo">${esc(A.tipos[a.tipo] || a.tipo)}${a.desde && a.desde !== "antes" && (Date.now() - new Date(a.desde + "T12:00:00")) < 8 * 864e5 ? ' <b class="ac-novo">novo</b>' : ""}</span><span class="ac-valor">${reais(a.valor)}</span></div>
@@ -707,29 +769,9 @@ async function pgAlertas(tipo) {
         ${a.refs.length ? `<small class="sub">Empenhos: ${a.refs.map(esc).join(", ")}</small>` : ""}
         ${a.link ? `<small class="sub"><a href="${esc(a.link)}" target="_blank" rel="noopener">Ver no Portal Nacional de Contratações Públicas</a></small>` : ""}
       </div>`).join("") || '<p class="sub">Nenhum sinal deste tipo.</p>'}
-    <h2>Como cada sinal é calculado</h2>
-    <ul class="metodo">
-      <li><b>Possível fracionamento:</b> só para empresas (associações e órgãos públicos recebem repasses parcelados). 4 ou mais empenhos de compras, serviços, equipamentos ou obras no mesmo ano, para o mesmo fornecedor, na mesma secretaria e no mesmo tipo de despesa, cada um abaixo do limite de dispensa (em 2026, R$ 65.492,11 para compras e R$ 130.984,20 para obras), que somados passam de uma vez e meia o limite, sem citar licitação, ata ou contrato no histórico.</li>
-      <li><b>Muita contratação sem licitação:</b> pelo menos 3 empenhos que citam dispensa, inexigibilidade ou emergência, somando R$ 500 mil ou mais.</li>
-      <li><b>Emergência que se repete:</b> empenhos citando emergência em 4 meses diferentes ou mais.</li>
-      <li><b>Fornecedor concentra pagamentos:</b> uma empresa ou entidade privada recebe 40% ou mais do que a secretaria pagou a empresas e entidades no ano (secretarias com mais de R$ 2 milhões; órgãos públicos como a JFPrev ficam de fora).</li>
-      <li><b>Empresa recém-aberta:</b> matriz aberta menos de um ano antes do primeiro empenho, com R$ 100 mil ou mais. Consórcios formados para uma obra e órgãos públicos ficam de fora.</li>
-      <li><b>Cadastro irregular:</b> CNPJ que não está "ativo" na Receita Federal.</li>
-      <li><b>Capital social pequeno:</b> empresa com capital menor que 2% do que recebeu (acima de R$ 1 milhão).</li>
-      <li><b>Sócio doador de campanha:</b> só para empresas (em associações e órgãos públicos, o cadastro lista dirigentes, não sócios). Sócio da empresa com o mesmo nome e os mesmos 6 dígitos do meio do CPF de um doador da eleição de 2024 em Juiz de Fora. O site não mostra o nome do sócio.</li>
-      <li><b>Empresa inidônea ou proibida:</b> CNPJ no CEIS ou no CNEP (cadastros de punidos da Controladoria-Geral da União) com sanção que vale para toda a administração pública (inidoneidade ou proibição de contratar com o poder público), vigente enquanto recebia da Prefeitura.</li>
-      <li><b>Punida por outro órgão:</b> sanções de impedimento ou suspensão aplicadas por outro órgão, vigentes no período. Em regra elas valem só para quem as aplicou, então não impedem o contrato com a Prefeitura; o sinal mostra histórico de problemas.</li>
-      <li><b>Cargo de confiança com nome de sócio:</b> o nome completo (três palavras ou mais) de um comissionado ou de um concursado em função de confiança da Prefeitura é igual ao de um sócio ou dirigente de empresa ou entidade que recebe da Prefeitura, segundo a Receita Federal. A lista de servidores não traz CPF, então pode ser outra pessoa com o mesmo nome. Servidor pode ser sócio de empresa, mas não pode contratar com o próprio órgão nem participar da escolha dela.</li>
-      <li><b>Atividade não combina com o pagamento:</b> R$ 100 mil ou mais em empenhos de um tipo de serviço (mão de obra, obras, medicamentos, combustível, alimentos, transporte, informática ou cuidado de animais) para empresa ou entidade cuja atividade principal e secundárias na Receita não são desse ramo.</li>
-      <li><b>Contrato cresceu muito:</b> contrato publicado pela Prefeitura no Portal Nacional de Contratações Públicas cujo valor global passou 25% do valor inicial (e pelo menos R$ 100 mil a mais). A lei limita acréscimos a 25% (50% em reforma), mas prorrogar serviço contínuo é permitido: confira os termos aditivos.</li>
-      <li><b>Licitação acima do orçado:</b> pregão ou concorrência de R$ 500 mil ou mais homologado por valor maior que o estimado pela própria Prefeitura.</li>
-      <li><b>Licitação sem desconto:</b> pregão ou concorrência de R$ 1 milhão ou mais homologado com desconto menor que 1% sobre o orçado, o que costuma indicar pouca disputa. Aparece a empresa que mais ganhou itens da licitação.</li>
-      <li><b>Sócio em comum com outro fornecedor:</b> duas empresas diferentes (não filiais) com pelo menos um sócio igual no cadastro da Receita (mesmo nome e mesmos dígitos do CPF), do mesmo ramo segundo a Receita, as duas pagas pela mesma secretaria, com R$ 50 mil ou mais cada. Hospitais, clínicas e laboratórios credenciados ao SUS ficam de fora, porque não disputam preço entre si. Não é ilegal, mas se as duas disputaram a mesma licitação a concorrência pode ter sido de fachada.</li>
-      <li><b>Contratação direta: apuração do Radar:</b> casos conferidos um a um na lista de dispensas e inexigibilidades publicada pela Prefeitura, cruzada com os empenhos, o cadastro da Receita Federal e as doações de 2024 do TSE. Entram empresas abertas pouco antes de ganhar contrato sem licitação e sócios que doaram para campanhas ou foram candidatos. O site não mostra o nome de pessoas físicas.</li>
-      <li><b>Obra do PAC: pagamento travado:</b> obras pagas com dinheiro federal do PAC em que o valor reservado ficou meses sem pagamento ou foi cortado ou cancelado, conferidas uma a uma nos empenhos. Não quer dizer irregularidade: o PAC só paga depois de medição aprovada pela Caixa. Detalhes na página <a href="#/prefeitura/pac">PAC em Juiz de Fora</a>.</li>
-      <li><b>Contrato em acompanhamento:</b> contratos conferidos um a um pelo Radar nos extratos do Diário Oficial (termos aditivos) e nos empenhos, que mudaram de prazo ou de valor mais de uma vez. Prorrogar, acrescentar até 25% e reajustar preços é permitido; o sinal mostra o histórico para quem quiser perguntar.</li>
-      <li><b>Mesmo endereço de outro fornecedor:</b> empresas diferentes, sem sócio em comum, do mesmo ramo, registradas na Receita no mesmo CEP, número e complemento, pagas pela mesma secretaria. Pode ser um prédio comercial ou um escritório de contabilidade; vale conferir se disputaram a mesma compra.</li>
-    </ul>
+    <details class="tp-det"><summary>Como cada sinal é calculado</summary>
+      <ul class="metodo">${Object.entries(SINAL_COMO).map(([k, t]) => `<li><b>${esc(A.tipos[k] || k)}:</b> ${t}</li>`).join("")}</ul>
+    </details>
     <p class="sub fonte-linha">Atualizado em ${esc(A.coletado_em)}. Fontes: ${A.fontes.map(esc).join("; ")}. Os gastos da Prefeitura estão na última versão que o Radar conseguiu baixar. Achou um sinal errado? <a href="mailto:radarjflandia@gmail.com?subject=Sinal%20de%20alerta%20errado">Avise pelo e-mail radarjflandia@gmail.com</a> que a gente corrige.</p>`;
 }
 
