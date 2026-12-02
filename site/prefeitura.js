@@ -574,6 +574,7 @@ async function rotaPrefeitura(p) {
   if (sub === "polemicos") return pgPolemicos();
   if (sub === "tablets") return pgTablets();
   if (sub === "saude") return pgSaude();
+  if (sub === "empregos") return pgEmpregos(a);
   return pgPrefInicio();
 }
 
@@ -1217,6 +1218,53 @@ function quadroFolha(A, O, ano) {
       <p><b>O alerta já tinha sido feito.</b> Em 22 de outubro e 17 de novembro, pedidos de informação da vereadora <a href="#/v/42">Roberta Lopes (PL)</a>, aprovados na Câmara, perguntaram à Prefeitura se havia dinheiro para a folha até dezembro e para o 13º, por causa dos decretos que, em pouco mais de um mês, retiraram R$ 88,4 milhões das dotações que pagam os salários da Saúde. Em 28 de outubro, o Decreto nº 18.051 proibiu novas despesas não obrigatórias para ajustar os gastos ao dinheiro em caixa.</p>
       <p class="sub" style="margin-bottom:0">Fontes: pautas oficiais da Câmara, decretos do Diário Oficial do Município lidos pelo Radar e ${Q.fontes.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(", ")}.</p>
     </div>`;
+}
+
+// ---------- Empregos com carteira em JF (Novo CAGED) ----------
+async function pgEmpregos(anoSet) {
+  const D = await temaPref("empregos");
+  if (!D || !D.anual) { app.innerHTML = "<h1>Empregos em Juiz de Fora</h1><p>Os dados ainda não foram publicados. Volte mais tarde.</p>"; return; }
+  const MX = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const n = v => v.toLocaleString("pt-BR");
+  const sn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + n(Math.abs(v));
+  const [ua, um] = D.ate.split("-").map(Number);
+  const periodo = um === 12 ? "o ano todo" : `janeiro a ${MX[um - 1]}`;
+  const atual = D.anual.find(a => a.ano === ua), ant = D.anual.find(a => a.ano === ua - 1);
+  const mp = D.mesmo_periodo, mpA = mp.find(x => x.ano === ua), mpB = mp.find(x => x.ano === ua - 1);
+  const piores = mp.filter(x => x.ano < ua && x.saldo <= mpA.saldo).map(x => x.ano);
+  const mxA = Math.max(...D.anual.map(a => Math.abs(a.saldo)), 1);
+  const linhaAno = a => `<div class="tp-linha"><div class="tp-tit"><b>${a.ano}${a.meses < 12 ? ` <small>(${a.meses === 1 ? "janeiro" : "jan a " + NOMES_MES[a.meses - 1].toLowerCase().slice(0, 3)})</small>` : ""}</b><span>${sn(a.saldo)} vagas${a.sal_adm ? ` · salário de entrada ${reais(a.sal_adm)}` : ""}</span></div><span class="tp-barra${a.saldo < 0 ? " neg" : ""}"><i style="width:${100 * Math.abs(a.saldo) / mxA}%"></i></span></div>`;
+  // gráfico mês a mês dos últimos 28 meses, com barras para cima (mais vagas) e para baixo (menos vagas)
+  const M = D.mensal.slice(-28), mxM = Math.max(...M.map(m => Math.abs(m.saldo)), 1), W = 100 / M.length;
+  const svg = `<svg viewBox="0 0 100 60" preserveAspectRatio="none" style="width:100%;height:180px;display:block" role="img" aria-label="Saldo de vagas mês a mês">
+    <line x1="0" y1="30" x2="100" y2="30" stroke="#c9ced6" stroke-width=".3"/>
+    ${M.map((m, i) => { const h = 28 * Math.abs(m.saldo) / mxM; return `<rect x="${i * W + W * .15}" width="${W * .7}" y="${m.saldo >= 0 ? 30 - h : 30}" height="${Math.max(h, .3)}" fill="${m.saldo >= 0 ? "#0f6b4b" : "#c0392b"}"><title>${MX[m.mes - 1]} de ${m.ano}: ${sn(m.saldo)} vagas</title></rect>`; }).join("")}
+  </svg>
+  <div style="display:flex;justify-content:space-between" class="sub"><small>${NOMES_MES[M[0].mes - 1]}/${String(M[0].ano).slice(2)}</small><small>${NOMES_MES[M[M.length - 1].mes - 1]}/${String(M[M.length - 1].ano).slice(2)}</small></div>`;
+  const anosSet = Object.keys(D.setores).sort();
+  const aS = anosSet.includes(anoSet) ? anoSet : anosSet[anosSet.length - 1];
+  const S = D.setores[aS].filter(s => s.saldo !== 0), mxS = Math.max(...S.map(s => Math.abs(s.saldo)), 1);
+  const linhaS = s => `<div class="tp-linha"><div class="tp-tit"><b>${esc(s.nome)}</b><span>${sn(s.saldo)}${s.sal_adm ? ` · entrada ${reais(s.sal_adm)}` : ""}</span></div><span class="tp-barra${s.saldo < 0 ? " neg" : ""}"><i style="width:${100 * Math.abs(s.saldo) / mxS}%"></i></span></div>`;
+  app.innerHTML = `
+    <h1>Empregos com carteira em Juiz de Fora</h1>
+    <p class="sub">Todo mês, as empresas informam ao Ministério do Trabalho quem contrataram e quem desligaram (o Novo CAGED). A diferença entre contratações e desligamentos é o <b>saldo</b>: quantas vagas com carteira assinada a cidade ganhou ou perdeu. Não entram servidores estatutários, autônomos nem quem trabalha sem carteira.</p>
+    <div class="faixa-nums">
+      <div><b>${sn(mpA.saldo)}</b><span>vagas de ${periodo} de ${ua}</span></div>
+      ${mpB ? `<div><b>${sn(mpB.saldo)}</b><span>no mesmo período de ${ua - 1}</span></div>` : ""}
+      ${ant ? `<div><b>${sn(ant.saldo)}</b><span>vagas em ${ant.ano}, o ano inteiro</span></div>` : ""}
+    </div>
+    ${mpB && mpA.saldo < mpB.saldo ? `<div class="aviso-forte" style="margin:16px 0"><p style="margin:0"><b>${ua} começou fraco.</b> De ${periodo}, Juiz de Fora abriu ${n(mpA.saldo)} vagas com carteira a mais do que fechou, contra ${n(mpB.saldo)} no mesmo período de ${ua - 1}${mpB.saldo > 0 ? ` (${Math.round(100 * (1 - mpA.saldo / mpB.saldo))}% a menos)` : ""}. ${piores.length ? `Desde 2020, só ${piores.join(", ")} ${piores.length === 1 ? "teve" : "tiveram"} um começo de ano pior${piores.includes(2020) ? ", na pandemia" : ""}.` : ""}</p></div>` : ""}
+    <h2>Mês a mês</h2>
+    <p class="sub">Barras verdes: a cidade ganhou vagas no mês. Vermelhas: perdeu. Dezembro costuma ser negativo, com o fim dos contratos temporários do comércio.</p>
+    ${svg}
+    <h2>Ano a ano</h2>
+    ${D.anual.map(linhaAno).join("")}
+    <p class="sub">Salário de entrada: média do salário de quem foi contratado no ano, sem correção pela inflação.</p>
+    <h2>Quais setores ganharam e perderam vagas</h2>
+    <div class="anos">${anosSet.map(a => `<button class="${a === aS ? "on" : ""}" onclick="location.hash='#/prefeitura/empregos/${a}'">${a}${+a === ua && um < 12 ? ` (até ${NOMES_MES[um - 1]})` : ""}</button>`).join("")}</div>
+    ${S.slice().sort((a, b) => b.saldo - a.saldo).map(linhaS).join("")}
+    <div class="info" style="margin-top:16px">O emprego depende da economia do país e da região, não só da Prefeitura. Mas a Prefeitura pesa: contrata serviços terceirizados (limpeza, vigilância, apoio), paga obras e mantém a rede de saúde. Por isso vale olhar os setores de serviços administrativos, construção e saúde junto com os gastos da Prefeitura (veja <a href="#/prefeitura/creditos">Orçamento que muda</a>).</div>
+    <p class="sub fonte-linha">Fonte: Novo CAGED, Ministério do Trabalho e Emprego, microdados organizados pela <a href="https://basedosdados.org" target="_blank" rel="noopener">Base dos Dados</a> (município ${esc(D.municipio)}), com dados até ${MX[um - 1]} de ${ua}. Os totais saem da soma dos microdados e podem ser um pouco diferentes do saldo oficial divulgado pelo ministério, que inclui declarações entregues fora do prazo. Os números mais recentes estão no <a href="https://pdet.mte.gov.br/novo-caged" target="_blank" rel="noopener">painel do Novo CAGED</a>.</p>`;
 }
 
 // Realocações por portaria do secretário da Fazenda (art. 23 da LDO): mudam o orçamento sem decreto e fora do limite.
