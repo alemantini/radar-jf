@@ -1,0 +1,12470 @@
+{
+"137231": {
+"num": "83",
+"valor": 17000.0,
+"para": [
+[
+"Secretaria da Fazenda",
+"Dívida Contratada - Município",
+"3.2.91.21",
+17000.0
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Dívida Contratada - Município",
+"3.2.90.21",
+17000.0
+]
+],
+"id": 137231,
+"data": "2025-12-04"
+},
+"137378": {
+"num": "84",
+"valor": 59000.0,
+"para": [
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Creches",
+"3.3.90.39",
+20000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentadorias/Pensões Especiais - PJF",
+"3.1.90.01",
+39000.0
+]
+],
+"de": [
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Creches",
+"3.3.50.39",
+20000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentadorias/Pensões Especiais - PJF",
+"3.1.90.92",
+39000.0
+]
+],
+"id": 137378,
+"data": "2025-12-09"
+},
+"137744": {
+"num": "85",
+"valor": 43254.78,
+"para": [
+[
+"Secretaria de Esporte e Lazer",
+"Atividades Administrativas",
+"3.3.90.30",
+25000.0
+],
+[
+"Secretaria de Esporte e Lazer",
+"Atividades Administrativas",
+"3.3.90.39",
+18254.78
+]
+],
+"de": [
+[
+"Secretaria de Esporte e Lazer",
+"Atividades Administrativas",
+"3.3.90.92",
+7096.0
+],
+[
+"Secretaria de Esporte e Lazer",
+"Atividades Administrativas",
+"3.3.90.39",
+17904.0
+],
+[
+"Secretaria de Esporte e Lazer",
+"Atividades Administrativas",
+"3.3.90.92",
+18254.78
+]
+],
+"id": 137744,
+"data": "2025-12-17"
+},
+"137817": {
+"num": "86",
+"valor": 800000.0,
+"para": [
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentadorias/Pensões Especiais - PJF",
+"3.1.90.01",
+615000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentados/Pensionistas - PJF",
+"3.1.90.03",
+185000.0
+]
+],
+"de": [
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentadorias/Pensões Especiais - PJF",
+"3.1.90.03",
+615000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentados/Pensionistas - PJF",
+"3.1.90.01",
+185000.0
+]
+],
+"id": 137817,
+"data": "2025-12-19"
+},
+"137867": {
+"num": "87",
+"valor": 11400.0,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+6000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+2200.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+3200.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+6000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+2200.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+3200.0
+]
+],
+"id": 137867,
+"data": "2025-12-22"
+},
+"138292": {
+"num": "90",
+"valor": 313162.81,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+90000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+223162.81
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+90000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.37",
+223162.81
+]
+],
+"id": 138292,
+"data": "2026-01-09"
+},
+"138344": {
+"num": "91",
+"valor": 12209000.0,
+"para": [
+[
+"Plano de Assistência À Saude do Servidor",
+"Plano de Saúde para o Servidor Municipal : solidário e resolutivo",
+"3.3.90.92",
+6100000.0
+],
+[
+"Secretaria de Recursos Humanos",
+"Vale Alimentação para Servidores",
+"3.3.90.92",
+6109000.0
+]
+],
+"de": [
+[
+"Plano de Assistência À Saude do Servidor",
+"Plano de Saúde para o Servidor Municipal : solidário e resolutivo",
+"3.3.90.39",
+6100000.0
+],
+[
+"Secretaria de Recursos Humanos",
+"Vale Alimentação para Servidores",
+"3.3.90.46",
+6109000.0
+]
+],
+"id": 138344,
+"data": "2026-01-09"
+},
+"138373": {
+"num": "92",
+"valor": 43398672.43,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+377659.63
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+1305957.01
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+706040.17
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+2219254.4
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+2459981.08
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+7267036.44
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+10608023.04
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+16248355.76
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+2188579.1
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.50.92",
+1366.26
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.60.92",
+15776.39
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.92",
+643.15
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+377659.63
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1305957.01
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+706040.17
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+2219254.4
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+2459981.08
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+7267036.44
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+10608023.04
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+16248355.76
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+2188579.1
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.50.43",
+1366.26
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.60.45",
+15776.39
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.43",
+643.15
+]
+],
+"id": 138373,
+"data": "2026-01-12"
+},
+"138396": {
+"num": "93",
+"valor": 881837.92,
+"para": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.92",
+279398.84
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Básica (PSB)",
+"3.3.50.92",
+178430.08
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.92",
+52415.0
+],
+[
+"Fundo Municipal dos Direitos da Criança e do Adolescente",
+"Políticas para Promoção e Defesa dos Direitos da Criança e do Adolescentes",
+"3.3.50.92",
+26207.5
+],
+[
+"Fundo Municipal dos Direitos da Pessoa com Deficiência",
+"Proteção Social Especial (PSE)",
+"3.3.50.92",
+144111.9
+],
+[
+"Fundo Municipal de Promoção do Idoso",
+"Proteção Social Especial (PSE)",
+"3.3.50.92",
+201274.6
+]
+],
+"de": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+279398.84
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Básica (PSB)",
+"3.3.50.39",
+178430.08
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+52415.0
+],
+[
+"Fundo Municipal dos Direitos da Criança e do Adolescente",
+"Políticas para Promoção e Defesa dos Direitos da Criança e do Adolescentes",
+"3.3.50.39",
+26207.5
+],
+[
+"Fundo Municipal dos Direitos da Pessoa com Deficiência",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+144111.9
+],
+[
+"Fundo Municipal de Promoção do Idoso",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+201274.6
+]
+],
+"id": 138396,
+"data": "2026-01-13"
+},
+"138458": {
+"num": "95",
+"valor": 48000.0,
+"para": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.39",
+48000.0
+]
+],
+"de": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+48000.0
+]
+],
+"id": 138458,
+"data": "2026-01-14"
+},
+"138466": {
+"num": "94",
+"valor": 6117817.0,
+"para": [
+[
+"Secretaria da Fazenda",
+"Contribuição ao PASEP",
+"3.3.90.92",
+1550.83
+],
+[
+"Secretaria de Obras",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.92",
+39142.45
+],
+[
+"Secretaria de Assistência Social",
+"Atividades Administrativas",
+"3.3.90.92",
+148393.97
+],
+[
+"Secretaria de Assistência Social",
+"Gestão do Programa Bolsa Família e Cadastro Único",
+"3.3.90.92",
+169583.75
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.92",
+2500000.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.3.90.92",
+500000.0
+],
+[
+"Secretaria de Educação",
+"Adquirir e distribuir alimentos saudáveis e de qualidade - Merenda Escolar",
+"3.3.90.92",
+1000000.0
+],
+[
+"Secretaria de Recursos Humanos",
+"Implantação do sistema informatizado de gestão integrada de pessoas",
+"3.3.90.92",
+1020100.0
+],
+[
+"Secretaria de Recursos Humanos",
+"Implantação do sistema informatizado de gestão integrada de pessoas",
+"3.3.90.40",
+739046.0
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Contribuição ao PASEP",
+"3.3.90.47",
+1550.83
+],
+[
+"Secretaria de Obras",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.30",
+39142.45
+],
+[
+"Secretaria de Assistência Social",
+"Atividades Administrativas",
+"3.3.90.39",
+148393.97
+],
+[
+"Secretaria de Assistência Social",
+"Gestão do Programa Bolsa Família e Cadastro Único",
+"3.3.90.40",
+169583.75
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.37",
+2500000.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.3.90.37",
+500000.0
+],
+[
+"Secretaria de Educação",
+"Adquirir e distribuir alimentos saudáveis e de qualidade - Merenda Escolar",
+"3.3.90.32",
+1000000.0
+],
+[
+"Secretaria de Recursos Humanos",
+"Implantação do sistema informatizado de gestão integrada de pessoas",
+"3.3.90.39",
+1020100.0
+],
+[
+"Secretaria de Recursos Humanos",
+"Implantação do sistema informatizado de gestão integrada de pessoas",
+"3.3.90.39",
+739046.0
+]
+],
+"id": 138466,
+"data": "2026-01-14"
+},
+"138513": {
+"num": "96",
+"valor": 376863.96,
+"para": [
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.92",
+10000.0
+],
+[
+"Secretaria de Obras",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.92",
+210240.0
+],
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.92",
+36483.24
+],
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.92",
+51438.88
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.92",
+14302.26
+],
+[
+"Fundação Museu Mariano Procópio",
+"Contribuição ao PASEP",
+"3.3.90.92",
+1308.53
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.92",
+4591.39
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.92",
+1562.81
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Atividades Administrativas",
+"3.3.90.92",
+46936.85
+]
+],
+"de": [
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.39",
+10000.0
+],
+[
+"Secretaria de Obras",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.30",
+210240.0
+],
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.39",
+36483.24
+],
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.39",
+51438.88
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.39",
+14302.26
+],
+[
+"Fundação Museu Mariano Procópio",
+"Contribuição ao PASEP",
+"3.3.90.47",
+1308.53
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.39",
+4591.39
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.39",
+1562.81
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Atividades Administrativas",
+"3.3.90.39",
+46936.85
+]
+],
+"id": 138513,
+"data": "2026-01-15"
+},
+"138575": {
+"num": "97",
+"valor": 29490258.0,
+"para": [
+[
+"Secretaria de Governo",
+"Serviços de Postagem e Similares",
+"3.3.90.92",
+10457.68
+],
+[
+"Secretaria da Fazenda",
+"Sistemas de Informação",
+"3.3.90.92",
+281250.0
+],
+[
+"Secretaria de Obras",
+"Atividades Administrativas",
+"3.3.90.92",
+59246.24
+],
+[
+"Secretaria de Obras",
+"Pavimentação Asfáltica",
+"4.4.90.92",
+1249796.39
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+3500000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+14272328.55
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+300221.58
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+3360973.05
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+1449454.1
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.92",
+965359.52
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+378644.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.92",
+220.0
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.92",
+34947.05
+],
+[
+"Controladoria Geral do Município",
+"Atividades Administrativas",
+"3.3.90.92",
+518.63
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.92",
+1670000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.92",
+366950.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.92",
+255550.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.96",
+280000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+811301.0
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Assistência Técnica e Extensão Rural",
+"3.3.90.92",
+243040.21
+]
+],
+"de": [
+[
+"Secretaria de Governo",
+"Serviços de Postagem e Similares",
+"3.3.90.39",
+10457.68
+],
+[
+"Secretaria da Fazenda",
+"Sistemas de Informação",
+"3.3.90.40",
+281250.0
+],
+[
+"Secretaria de Obras",
+"Atividades Administrativas",
+"3.3.90.30",
+59246.24
+],
+[
+"Secretaria de Obras",
+"Pavimentação Asfáltica",
+"4.4.90.51",
+1249796.39
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+3500000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+14272328.55
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+300221.58
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+3360973.05
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1449454.1
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.39",
+965359.52
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.30",
+378644.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.39",
+220.0
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.39",
+34947.05
+],
+[
+"Controladoria Geral do Município",
+"Atividades Administrativas",
+"3.3.90.40",
+518.63
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.39",
+1670000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.30",
+366950.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.30",
+255550.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+280000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.37",
+811301.0
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Assistência Técnica e Extensão Rural",
+"3.3.90.39",
+243040.21
+]
+],
+"id": 138575,
+"data": "2026-01-16"
+},
+"138621": {
+"num": "99",
+"valor": 228657.86,
+"para": [
+[
+"Secretaria de Governo",
+"Serviços de Postagem e Similares",
+"3.3.90.92",
+6676.58
+],
+[
+"Procuradoria Geral do Município",
+"Defesa Jurídica do Município",
+"3.3.90.92",
+894.0
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.92",
+5255.28
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Política para Promoçao e Defesa da Juventude",
+"3.3.90.92",
+6250.0
+],
+[
+"Secretaria de Meio Ambiente e Mudanças Climaticas",
+"Atividades Administrativas",
+"3.3.90.40",
+9582.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.92",
+200000.0
+]
+],
+"de": [
+[
+"Secretaria de Governo",
+"Serviços de Postagem e Similares",
+"3.3.90.39",
+6676.58
+],
+[
+"Procuradoria Geral do Município",
+"Defesa Jurídica do Município",
+"3.3.90.39",
+894.0
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.40",
+5255.28
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Política para Promoçao e Defesa da Juventude",
+"3.3.90.31",
+6250.0
+],
+[
+"Secretaria de Meio Ambiente e Mudanças Climaticas",
+"Atividades Administrativas",
+"3.3.90.39",
+9582.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.39",
+200000.0
+]
+],
+"id": 138621,
+"data": "2026-01-20"
+},
+"138666": {
+"num": "100",
+"valor": 5090333.33,
+"para": [
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.92",
+25500.0
+],
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.92",
+138630.67
+],
+[
+"Secretaria da Fazenda",
+"Despesas Financeiras, Bancárias, Outras e Restituições",
+"3.3.90.92",
+31483.94
+],
+[
+"Secretaria da Fazenda",
+"Contribuição ao PASEP",
+"3.3.90.92",
+3710644.16
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.92",
+7073.65
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+25000.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - EJA",
+"3.1.90.94",
+83000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+547008.75
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.92",
+108423.83
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.92",
+2632.1
+],
+[
+"Fundação Museu Mariano Procópio",
+"Gestão do Parque Mariano Procópio",
+"3.3.90.92",
+13258.26
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.92",
+8369.24
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.92",
+30066.73
+],
+[
+"Secretaria de Recursos Humanos",
+"Atividades Administrativas",
+"3.3.90.92",
+100.0
+],
+[
+"Secretaria de Desenvolvimento Sustentável e Inclusivo, da Inovação e Competitividade",
+"Desenvolve Juiz de Fora",
+"3.3.50.92",
+3750.0
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Conservação da Frota de Veículos",
+"3.3.90.92",
+600.0
+],
+[
+"Fundo Municipal dos Direitos da Criança e do Adolescente",
+"Políticas para Promoção e Defesa dos Direitos da Criança e do Adolescentes",
+"3.3.90.92",
+200035.0
+],
+[
+"Fundo Municipal de Promoção do Idoso",
+"Políticas para Promoção e Defesa da População Idosa.",
+"3.3.90.92",
+35.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.92",
+53000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.92",
+100000.0
+],
+[
+"Secretaria Especial da Igualdade Racial",
+"Atividades Administrativas",
+"3.3.90.40",
+1722.0
+]
+],
+"de": [
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.39",
+25500.0
+],
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.39",
+138630.67
+],
+[
+"Secretaria da Fazenda",
+"Despesas Financeiras, Bancárias, Outras e Restituições",
+"3.3.90.39",
+31483.94
+],
+[
+"Secretaria da Fazenda",
+"Contribuição ao PASEP",
+"3.3.90.47",
+3710644.16
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+7073.65
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+25000.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - EJA",
+"3.1.90.11",
+83000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+547008.75
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.39",
+108423.83
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.40",
+2632.1
+],
+[
+"Fundação Museu Mariano Procópio",
+"Gestão do Parque Mariano Procópio",
+"3.3.90.30",
+13258.26
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.30",
+8369.24
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.39",
+30066.73
+],
+[
+"Secretaria de Recursos Humanos",
+"Atividades Administrativas",
+"3.3.90.30",
+100.0
+],
+[
+"Secretaria de Desenvolvimento Sustentável e Inclusivo, da Inovação e Competitividade",
+"Desenvolve Juiz de Fora",
+"3.3.50.41",
+3750.0
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Conservação da Frota de Veículos",
+"3.3.90.39",
+600.0
+],
+[
+"Fundo Municipal dos Direitos da Criança e do Adolescente",
+"Políticas para Promoção e Defesa dos Direitos da Criança e do Adolescentes",
+"3.3.90.39",
+200035.0
+],
+[
+"Fundo Municipal de Promoção do Idoso",
+"Políticas para Promoção e Defesa da População Idosa.",
+"3.3.90.39",
+35.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.39",
+53000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.39",
+100000.0
+],
+[
+"Secretaria Especial da Igualdade Racial",
+"Atividades Administrativas",
+"3.3.90.39",
+1722.0
+]
+],
+"id": 138666,
+"data": "2026-01-21"
+},
+"138716": {
+"num": "102",
+"valor": 165550.03,
+"para": [
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+150550.03
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+15000.0
+]
+],
+"de": [
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+150550.03
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+15000.0
+]
+],
+"id": 138716,
+"data": "2026-01-22"
+},
+"138750": {
+"num": "103",
+"valor": 6425033.03,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+2628583.14
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+1500000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+122920.62
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+31691.6
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+197219.8
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+3584.63
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+208.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+6919.34
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+679888.73
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+1664.0
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+871200.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.92",
+280000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.92",
+4826.0
+],
+[
+"Procon-jf",
+"Contribuição ao Plano de Assistência à Saúde (PAS-JF)",
+"3.3.91.92",
+541.95
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.92",
+12896.09
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.92",
+22342.44
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+60546.69
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+2628583.14
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+1500000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+122920.62
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+21623.8
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+10067.8
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.40",
+56651.61
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+140568.19
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.39",
+591.2
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.40",
+2993.43
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+208.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+6919.34
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+679145.98
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.40",
+742.75
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+1664.0
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.39",
+871200.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.39",
+280000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+4826.0
+],
+[
+"Procon-jf",
+"Contribuição ao Plano de Assistência à Saúde (PAS-JF)",
+"3.3.90.92",
+541.95
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.37",
+12896.09
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.37",
+22342.44
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.40",
+60546.69
+]
+],
+"id": 138750,
+"data": "2026-01-23"
+},
+"138775": {
+"num": "104",
+"valor": 11773640.16,
+"para": [
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.92",
+10000.0
+],
+[
+"Secretaria da Fazenda",
+"Nota Fiscal Premiada JF / Nota Legal JF",
+"3.3.90.92",
+1428.57
+],
+[
+"Secretaria da Fazenda",
+"Despesas Financeiras, Bancárias, Outras e Restituições",
+"3.3.90.92",
+19976.42
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+16053.87
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+13005.09
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+129757.42
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+48693.9
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+1147.12
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+13004.29
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.92",
+515144.55
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+33562.5
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+138198.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+348030.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+17266.08
+],
+[
+"Secretaria de Saúde",
+"Vigilância Sanitária",
+"3.3.90.92",
+8857.55
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+8837.26
+],
+[
+"Secretaria de Educação",
+"Adquirir e distribuir alimentos saudáveis e de qualidade - Merenda Escolar",
+"3.3.90.30",
+4400000.0
+],
+[
+"Secretaria de Educação",
+"Adquirir e distribuir alimentos saudáveis e de qualidade - Merenda Escolar",
+"3.3.90.30",
+5992600.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Contribuição ao PASEP",
+"3.3.90.92",
+3839.89
+],
+[
+"Secretaria de Meio Ambiente e Mudanças Climaticas",
+"Gestão das Unidades de Conservação Municipais",
+"3.3.90.37",
+17693.78
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+28858.87
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.93",
+7576.0
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Atividades Administrativas",
+"3.3.90.40",
+109.0
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.39",
+10000.0
+],
+[
+"Secretaria da Fazenda",
+"Nota Fiscal Premiada JF / Nota Legal JF",
+"3.3.90.31",
+1428.57
+],
+[
+"Secretaria da Fazenda",
+"Despesas Financeiras, Bancárias, Outras e Restituições",
+"3.3.90.39",
+19976.42
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+16053.87
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+13005.09
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+86748.08
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.33",
+41259.34
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.48",
+1750.0
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+48000.0
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.40",
+693.9
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.40",
+1147.12
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+13004.29
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.39",
+308983.12
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.40",
+103141.43
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.30",
+103020.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+33562.5
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.39",
+64928.1
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.30",
+73269.9
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+348030.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.30",
+17266.08
+],
+[
+"Secretaria de Saúde",
+"Vigilância Sanitária",
+"3.3.90.40",
+8857.55
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.39",
+8837.26
+],
+[
+"Secretaria de Educação",
+"Adquirir e distribuir alimentos saudáveis e de qualidade - Merenda Escolar",
+"3.3.90.32",
+4400000.0
+],
+[
+"Secretaria de Educação",
+"Adquirir e distribuir alimentos saudáveis e de qualidade - Merenda Escolar",
+"3.3.90.32",
+5992600.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Contribuição ao PASEP",
+"3.3.90.47",
+3839.89
+],
+[
+"Secretaria de Meio Ambiente e Mudanças Climaticas",
+"Gestão das Unidades de Conservação Municipais",
+"3.3.90.39",
+17693.78
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.33",
+8844.15
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+20014.72
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.37",
+7576.0
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Atividades Administrativas",
+"3.3.90.39",
+109.0
+]
+],
+"id": 138775,
+"data": "2026-01-23"
+},
+"138835": {
+"num": "106",
+"valor": 23012284.01,
+"para": [
+[
+"Secretaria da Fazenda",
+"Aportes periódicos p/ amortização do déficit atuarial do RPPS",
+"3.3.91.92",
+20581573.49
+],
+[
+"Secretaria de Obras",
+"Infraestrutura Urbana e Viária",
+"3.3.90.92",
+98596.38
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+577640.0
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.93",
+191107.2
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.48",
+1750.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Sistemas de Informação",
+"3.3.90.92",
+84753.96
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+594000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+882862.98
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Aportes periódicos p/ amortização do déficit atuarial do RPPS",
+"3.3.91.97",
+20581573.49
+],
+[
+"Secretaria de Obras",
+"Infraestrutura Urbana e Viária",
+"3.3.90.30",
+98596.38
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.30",
+577640.0
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.36",
+191107.2
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1750.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Sistemas de Informação",
+"3.3.90.40",
+84753.96
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+594000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+882862.98
+]
+],
+"id": 138835,
+"data": "2026-01-27"
+},
+"138871": {
+"num": "107",
+"valor": 1816946.06,
+"para": [
+[
+"Secretaria de Governo",
+"Atividades Administrativas",
+"3.3.90.92",
+154219.9
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+20000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+1595.89
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+4774.08
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+39648.4
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+51906.88
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+12828.56
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+677.1
+],
+[
+"Secretaria de Saúde",
+"Saúde Digital e Integrada: Modernização da Gestão e do Cuidado",
+"3.3.90.92",
+558406.95
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+676.74
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+202.08
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+14969.19
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+186458.24
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+4200.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+7585.41
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+25641.27
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+20000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+200000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Infraestrutura de Tecnologia",
+"3.3.90.92",
+513155.37
+]
+],
+"de": [
+[
+"Secretaria de Governo",
+"Atividades Administrativas",
+"3.3.90.39",
+154219.9
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+20000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+1595.89
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+4774.08
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.39",
+39648.4
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+51906.88
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.39",
+12828.56
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.30",
+677.1
+],
+[
+"Secretaria de Saúde",
+"Saúde Digital e Integrada: Modernização da Gestão e do Cuidado",
+"3.3.90.40",
+558406.95
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.39",
+676.74
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+202.08
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+14969.19
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+186458.24
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+4200.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+7585.41
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+25641.27
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+20000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+200000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Infraestrutura de Tecnologia",
+"3.3.90.40",
+513155.37
+]
+],
+"id": 138871,
+"data": "2026-01-27"
+},
+"138886": {
+"num": "108",
+"valor": 812538.47,
+"para": [
+[
+"Secretaria de Obras",
+"Infraestrutura Urbana e Viária",
+"3.3.90.92",
+19999.8
+],
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.92",
+26455.11
+],
+[
+"Secretaria de Obras",
+"Atividades Administrativas",
+"3.3.90.92",
+14077.53
+],
+[
+"Rh",
+"Vigilância Sanitária",
+"3.1.90.04",
+330000.0
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.92",
+5900.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+250000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Gestão dos Equipamentos Públicos",
+"3.3.90.92",
+43044.54
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.92",
+73061.49
+],
+[
+"Secretaria Especial das Muheres/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+20000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+30000.0
+]
+],
+"de": [
+[
+"Secretaria de Obras",
+"Infraestrutura Urbana e Viária",
+"3.3.90.30",
+19999.8
+],
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.39",
+26455.11
+],
+[
+"Secretaria de Obras",
+"Atividades Administrativas",
+"3.3.90.39",
+14077.53
+],
+[
+"Rh",
+"Vigilância Sanitária",
+"3.1.90.11",
+330000.0
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.39",
+5900.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+250000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Gestão dos Equipamentos Públicos",
+"3.3.90.39",
+43044.54
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.30",
+73061.49
+],
+[
+"Secretaria Especial das Muheres/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+20000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+30000.0
+]
+],
+"id": 138886,
+"data": "2026-01-28"
+},
+"138932": {
+"num": "109",
+"valor": 1696717.68,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+19500.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+102824.49
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+1520.0
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+2274.46
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.37",
+341865.56
+],
+[
+"Secretaria de Assistência Social",
+"Gestão do Programa Bolsa Família e Cadastro Único",
+"3.3.90.92",
+3508.62
+],
+[
+"Secretaria de Assistência Social",
+"Gestão de Benefícios Eventuais",
+"3.3.90.92",
+102924.85
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.92",
+57692.55
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+562466.52
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+8217.76
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Conselhos Tutelares dos Direitos da Criança e do Adolescente",
+"3.3.90.37",
+7317.99
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Conselhos Tutelares dos Direitos da Criança e do Adolescente",
+"3.3.90.92",
+128484.26
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+334798.35
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Sistemas de Informação",
+"3.3.90.92",
+1800.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Gestão dos Equipamentos Públicos",
+"3.3.90.92",
+21522.27
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+242351.46
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+99514.1
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+19500.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+102824.49
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+1520.0
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.39",
+2274.46
+],
+[
+"Secretaria de Assistência Social",
+"Gestão do Programa Bolsa Família e Cadastro Único",
+"3.3.90.40",
+3508.62
+],
+[
+"Secretaria de Assistência Social",
+"Gestão de Benefícios Eventuais",
+"3.3.90.48",
+102924.85
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+57692.55
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.39",
+562466.52
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.39",
+8217.76
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Conselhos Tutelares dos Direitos da Criança e do Adolescente",
+"3.3.90.30",
+7317.99
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Conselhos Tutelares dos Direitos da Criança e do Adolescente",
+"3.3.90.39",
+112000.0
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Conselhos Tutelares dos Direitos da Criança e do Adolescente",
+"3.3.90.40",
+13802.25
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Conselhos Tutelares dos Direitos da Criança e do Adolescente",
+"3.3.90.30",
+2682.01
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.37",
+334798.35
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Sistemas de Informação",
+"3.3.90.40",
+1800.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Gestão dos Equipamentos Públicos",
+"3.3.90.39",
+21522.27
+]
+],
+"id": 138932,
+"data": "2026-01-28"
+},
+"138965": {
+"num": "111",
+"valor": 977718.16,
+"para": [
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.04",
+150000.0
+],
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.16",
+280000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.16",
+5000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.04",
+230000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.16",
+80000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.16",
+50000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.96",
+3000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.92",
+9400.19
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Limpeza Urbana",
+"3.3.90.92",
+7700.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.92",
+162617.97
+]
+],
+"de": [
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.11",
+150000.0
+],
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.11",
+280000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+5000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+230000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+80000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.04",
+50000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.04",
+3000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.36",
+9400.19
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Limpeza Urbana",
+"3.3.90.36",
+7700.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.30",
+162617.97
+]
+],
+"id": 138965,
+"data": "2026-01-30"
+},
+"139001": {
+"num": "113",
+"valor": 689040.35,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.30",
+131639.45
+],
+[
+"Secretaria de Saúde",
+"Saúde do Trabalhador",
+"3.3.90.30",
+32946.68
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.36",
+120000.0
+],
+[
+"Rh",
+"Enfrentamento às ISTs",
+"3.1.90.16",
+10000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.16",
+50000.0
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.39",
+78000.0
+],
+[
+"Secretaria de Recursos Humanos",
+"Implantação do sistema informatizado de gestão integrada de pessoas",
+"3.3.90.30",
+11000.0
+],
+[
+"Secretaria de Desenvolvimento Sustentável e Inclusivo, da Inovação e Competitividade",
+"Desenvolve Juiz de Fora",
+"3.3.90.92",
+4000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.92",
+238503.42
+],
+[
+"Fundo Municipal de Segurança Alimentar",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.92",
+12950.8
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+131639.45
+],
+[
+"Secretaria de Saúde",
+"Saúde do Trabalhador",
+"3.3.90.37",
+32946.68
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+120000.0
+],
+[
+"Rh",
+"Enfrentamento às ISTs",
+"3.1.90.11",
+10000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.11",
+50000.0
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+78000.0
+],
+[
+"Secretaria de Recursos Humanos",
+"Implantação do sistema informatizado de gestão integrada de pessoas",
+"3.3.90.39",
+11000.0
+],
+[
+"Secretaria de Desenvolvimento Sustentável e Inclusivo, da Inovação e Competitividade",
+"Desenvolve Juiz de Fora",
+"3.3.90.39",
+4000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.30",
+238503.42
+],
+[
+"Fundo Municipal de Segurança Alimentar",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.30",
+12950.8
+]
+],
+"id": 139001,
+"data": "2026-01-30"
+},
+"139057": {
+"num": "114",
+"valor": 9538006.87,
+"para": [
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.92",
+59076.17
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+13213.2
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+309861.24
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+447560.6
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+73600.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+64754.76
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+11822.57
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+16861.56
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+6433.12
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+10345.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+601951.99
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+50000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+14846.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+33332.17
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+18000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+248922.83
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+3108.56
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+134642.64
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+23151.28
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+3060.0
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+1926.0
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.92",
+365311.4
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.92",
+99577.18
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.92",
+244801.24
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+125869.8
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+489843.59
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+107891.1
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+703441.02
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+53958.58
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+24568.65
+],
+[
+"Secretaria de Saúde",
+"Farmácia de Minas",
+"3.3.90.92",
+22640.14
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+160674.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+72657.48
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+111826.26
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+18933.4
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+28724.32
+],
+[
+"Secretaria de Educação",
+"Elaboração e implementação de projetos para melhoria da aprendizagem",
+"3.3.90.92",
+300000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+140960.18
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Processamento de Multas de Trânsito",
+"3.3.90.92",
+1624046.72
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Sinalização Viária",
+"4.4.90.92",
+1026525.81
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Policiamento e Fiscalização do Trânsito e Transporte",
+"3.3.90.92",
+1646201.43
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Educação de Trânsito",
+"3.3.90.92",
+23084.88
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.40",
+59076.17
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+13213.2
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+309861.24
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+447560.6
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.30",
+73600.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.30",
+64754.76
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+11822.57
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+16861.56
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+6433.12
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+10345.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+601951.99
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+50000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+14846.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+33332.17
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+18000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+248922.83
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+3108.56
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+134642.64
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.30",
+23151.28
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.39",
+3060.0
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.39",
+1926.0
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.30",
+365311.4
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.40",
+99577.18
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.39",
+244801.24
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+125869.8
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+489843.59
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.30",
+107891.1
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.39",
+703441.02
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.39",
+53958.58
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.40",
+24568.65
+],
+[
+"Secretaria de Saúde",
+"Farmácia de Minas",
+"3.3.90.39",
+22640.14
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+160674.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+72657.48
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+111826.26
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.40",
+18933.4
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+28724.32
+],
+[
+"Secretaria de Educação",
+"Elaboração e implementação de projetos para melhoria da aprendizagem",
+"3.3.90.39",
+300000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.40",
+140960.18
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Processamento de Multas de Trânsito",
+"3.3.90.40",
+1624046.72
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Sinalização Viária",
+"4.4.90.51",
+1026525.81
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Policiamento e Fiscalização do Trânsito e Transporte",
+"3.3.90.40",
+1646201.43
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Educação de Trânsito",
+"3.3.90.36",
+23084.88
+]
+],
+"id": 139057,
+"data": "2026-02-03"
+},
+"139097": {
+"num": "115",
+"valor": 4005705.27,
+"para": [
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.92",
+1052195.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+9140.18
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+804648.14
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+7056.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+151770.9
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+14193.3
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+1105249.61
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+137142.94
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+5308.0
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+91409.76
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+152349.6
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+220205.46
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+7058.01
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.92",
+2579.94
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+32832.76
+],
+[
+"Secretaria de Saúde",
+"Vigilância Sanitária",
+"3.3.90.92",
+180452.61
+],
+[
+"Rh",
+"Farmácia de Minas",
+"3.1.90.16",
+2000.0
+],
+[
+"Fundo Municipal de Segurança Alimentar",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.92",
+20531.06
+],
+[
+"Fundo Municipal de Segurança Alimentar",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.40",
+9582.0
+]
+],
+"de": [
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.39",
+1052195.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.48",
+9140.18
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+804648.14
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+7056.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+151770.9
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+14193.3
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+1105249.61
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+137142.94
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+5308.0
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.39",
+91409.76
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+152349.6
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+220205.46
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+7058.01
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.40",
+2579.94
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.30",
+32832.76
+],
+[
+"Secretaria de Saúde",
+"Vigilância Sanitária",
+"3.3.90.37",
+180452.61
+],
+[
+"Rh",
+"Farmácia de Minas",
+"3.1.90.11",
+2000.0
+],
+[
+"Fundo Municipal de Segurança Alimentar",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.30",
+20531.06
+],
+[
+"Fundo Municipal de Segurança Alimentar",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.30",
+9582.0
+]
+],
+"id": 139097,
+"data": "2026-02-04"
+},
+"139137": {
+"num": "116",
+"valor": 8397431.71,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+246827.82
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.30",
+41437.5
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.33",
+1704397.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.92",
+715000.0
+],
+[
+"Secretaria de Educação",
+"Adquirir e distribuir alimentos saudáveis e de qualidade - Merenda Escolar",
+"3.3.90.92",
+1500000.0
+],
+[
+"Secretaria de Educação",
+"Melhorias das unidades escolares",
+"3.3.90.92",
+80100.0
+],
+[
+"Secretaria de Educação",
+"Melhorias das unidades escolares",
+"4.4.90.92",
+130000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Agenda da Construção Civil ? Implantar as agendas setoriais no âmbito do PMGIRS",
+"3.3.90.92",
+67225.35
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Central de Tratamento de Resíduos ? CTR - Monitoramento",
+"3.3.90.92",
+2910000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Central de Tratamento de Resíduos ? CTR - Monitoramento",
+"3.3.90.92",
+251265.86
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Limpeza Urbana",
+"3.3.90.92",
+704.58
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Ampliação da Coleta Seletiva e Educação Ambiental",
+"3.3.90.92",
+139835.83
+],
+[
+"Rh",
+"Conservação da Frota de Veículos",
+"3.1.90.94",
+14437.77
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Eventos e ações culturais",
+"3.3.90.39",
+40000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.90.92",
+556200.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+246827.82
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+41437.5
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1704397.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.39",
+715000.0
+],
+[
+"Secretaria de Educação",
+"Adquirir e distribuir alimentos saudáveis e de qualidade - Merenda Escolar",
+"3.3.90.30",
+1500000.0
+],
+[
+"Secretaria de Educação",
+"Melhorias das unidades escolares",
+"3.3.90.39",
+80100.0
+],
+[
+"Secretaria de Educação",
+"Melhorias das unidades escolares",
+"4.4.90.51",
+130000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Agenda da Construção Civil ? Implantar as agendas setoriais no âmbito do PMGIRS",
+"3.3.90.39",
+67225.35
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Central de Tratamento de Resíduos ? CTR - Monitoramento",
+"3.3.90.39",
+2910000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Central de Tratamento de Resíduos ? CTR - Monitoramento",
+"3.3.90.39",
+251265.86
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Limpeza Urbana",
+"3.3.90.39",
+704.58
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Ampliação da Coleta Seletiva e Educação Ambiental",
+"3.3.90.39",
+139835.83
+],
+[
+"Rh",
+"Conservação da Frota de Veículos",
+"3.1.90.11",
+14437.77
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Eventos e ações culturais",
+"3.3.90.99",
+40000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.90.39",
+556200.0
+]
+],
+"id": 139137,
+"data": "2026-02-05"
+},
+"139165": {
+"num": "117",
+"valor": 1011035.27,
+"para": [
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.92",
+46738.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+424666.12
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+5184.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+40626.56
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+135133.44
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.40",
+16544.65
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+15577.5
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.94",
+10000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.94",
+20000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.94",
+100000.0
+],
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.04",
+21000.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.92",
+115000.0
+],
+[
+"Secretaria de Turismo",
+"Promoção, Posicionamento e Visibilidade do Destino",
+"3.3.90.92",
+60565.0
+]
+],
+"de": [
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.39",
+46738.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+424666.12
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+5184.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+40626.56
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+135133.44
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.39",
+16544.65
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+15577.5
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+10000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.04",
+20000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.04",
+100000.0
+],
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.11",
+21000.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.39",
+115000.0
+],
+[
+"Secretaria de Turismo",
+"Promoção, Posicionamento e Visibilidade do Destino",
+"3.3.90.39",
+60565.0
+]
+],
+"id": 139165,
+"data": "2026-02-05"
+},
+"139196": {
+"num": "118",
+"valor": 1749456.67,
+"para": [
+[
+"Secretaria de Obras",
+"Zeladoria de Infraestrutura Rural",
+"4.4.90.92",
+483976.59
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+1265480.08
+]
+],
+"de": [
+[
+"Secretaria de Obras",
+"Zeladoria de Infraestrutura Rural",
+"4.4.90.51",
+483976.59
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.37",
+1265480.08
+]
+],
+"id": 139196,
+"data": "2026-02-06"
+},
+"139324": {
+"num": "123",
+"valor": 3273926.55,
+"para": [
+[
+"Secretaria da Fazenda",
+"Nota Fiscal Premiada JF / Nota Legal JF",
+"3.3.90.92",
+1428.57
+],
+[
+"Secretaria de Obras",
+"Atividades Administrativas",
+"3.3.90.92",
+3406.98
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.92",
+63060.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+229406.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.92",
+1825997.38
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Limpeza Urbana",
+"3.3.90.92",
+1105850.19
+],
+[
+"Rh",
+"Conservação da Frota de Veículos",
+"3.1.90.92",
+18239.69
+],
+[
+"Rh",
+"Conservação da Frota de Veículos",
+"3.1.90.94",
+8207.28
+],
+[
+"Rh",
+"Limpeza Urbana",
+"3.1.90.92",
+10837.99
+],
+[
+"Rh",
+"Aportes periódicos p/ amortização do déficit atuarial do RPPS",
+"3.3.91.92",
+7492.47
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Nota Fiscal Premiada JF / Nota Legal JF",
+"3.3.90.31",
+1428.57
+],
+[
+"Secretaria de Obras",
+"Atividades Administrativas",
+"3.3.90.40",
+3406.98
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+63060.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.30",
+150000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.39",
+79406.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.39",
+1825997.38
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Limpeza Urbana",
+"3.3.90.39",
+1105850.19
+],
+[
+"Rh",
+"Conservação da Frota de Veículos",
+"3.1.90.11",
+18239.69
+],
+[
+"Rh",
+"Conservação da Frota de Veículos",
+"3.1.90.11",
+8207.28
+],
+[
+"Rh",
+"Limpeza Urbana",
+"3.1.90.11",
+10837.99
+],
+[
+"Rh",
+"Aportes periódicos p/ amortização do déficit atuarial do RPPS",
+"3.3.91.97",
+7492.47
+]
+],
+"id": 139324,
+"data": "2026-02-12"
+},
+"139430": {
+"num": "124",
+"valor": 100000.0,
+"para": [
+[
+"Secretaria da Fazenda",
+"Dívida Contratada - Município",
+"3.2.91.22",
+100000.0
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Dívida Contratada - Município",
+"3.2.90.22",
+100000.0
+]
+],
+"id": 139430,
+"data": "2026-02-13"
+},
+"139452": {
+"num": "125",
+"valor": 3895570.79,
+"para": [
+[
+"Secretaria de Obras",
+"Qualicação das margens do Rio Paraibuna",
+"4.4.90.92",
+1594672.95
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.92",
+823000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.92",
+1317092.33
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.92",
+14585.54
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Conservação da Frota de Veículos",
+"3.3.90.92",
+2553.0
+],
+[
+"Rh",
+"Serviços de Coleta de Resíduos",
+"3.1.90.92",
+123666.97
+],
+[
+"Secretaria de Turismo",
+"Planejamento, Política Pública e Regionalização do Turismo",
+"3.3.90.39",
+20000.0
+]
+],
+"de": [
+[
+"Secretaria de Obras",
+"Qualicação das margens do Rio Paraibuna",
+"4.4.90.51",
+1594672.95
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.37",
+823000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.39",
+1317092.33
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.39",
+14585.54
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Conservação da Frota de Veículos",
+"3.3.90.39",
+2553.0
+],
+[
+"Rh",
+"Serviços de Coleta de Resíduos",
+"3.1.90.11",
+123666.97
+],
+[
+"Secretaria de Turismo",
+"Planejamento, Política Pública e Regionalização do Turismo",
+"3.3.90.99",
+20000.0
+]
+],
+"id": 139452,
+"data": "2026-02-13"
+},
+"139499": {
+"num": "127",
+"valor": 8385071.93,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+10000.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+98756.66
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+117890.75
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+81062.56
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+55622.05
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.92",
+1487.76
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.92",
+21298.48
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+60988.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+96579.37
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+114811.23
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+291742.14
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+1641780.9
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+17989.94
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+199978.75
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+135.32
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+6870.83
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+46080.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+32206.5
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+76000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+208628.91
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+4068.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+217165.48
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+519896.44
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+18525.57
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+4510.3
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+2360.53
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+4510.3
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+10984.24
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+63956.1
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+515720.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+1000.0
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+1689.8
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+207111.19
+],
+[
+"Secretaria de Saúde",
+"Enfrentamento às ISTs",
+"3.3.90.92",
+383.26
+],
+[
+"Secretaria de Saúde",
+"Vigilância Sanitária",
+"3.3.90.92",
+14800.3
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+54014.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+569780.21
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+1567598.4
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+269855.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+206674.23
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+94603.52
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+30000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Sinalização Viária",
+"3.3.90.92",
+350350.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+250000.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.92",
+25604.91
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+100000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+100000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+10000.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.40",
+98756.66
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.37",
+117890.75
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.37",
+81062.56
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+55622.05
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.39",
+1487.76
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.39",
+21298.48
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+60988.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+96579.37
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+114811.23
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+291742.14
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1641780.9
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+17989.94
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+199978.75
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+135.32
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+6870.83
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+46080.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+32206.5
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+76000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+208628.91
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+4068.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+217165.48
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+519896.44
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+18525.57
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+4510.3
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+2360.53
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.39",
+4510.3
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.39",
+10984.24
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+63956.1
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+515720.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+1000.0
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.39",
+1689.8
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.39",
+207111.19
+],
+[
+"Secretaria de Saúde",
+"Enfrentamento às ISTs",
+"3.3.90.39",
+383.26
+],
+[
+"Secretaria de Saúde",
+"Vigilância Sanitária",
+"3.3.90.39",
+14800.3
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.30",
+54014.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.39",
+569780.21
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.39",
+1567598.4
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+269855.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+206674.23
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+94603.52
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+30000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Sinalização Viária",
+"3.3.90.30",
+350350.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+250000.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.30",
+25604.91
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+100000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+100000.0
+]
+],
+"id": 139499,
+"data": "2026-02-20"
+},
+"139590": {
+"num": "128",
+"valor": 8183246.71,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+4026334.72
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+3556534.83
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+92700.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+42351.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+13955.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+4909.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+150517.48
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+24800.0
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+11111.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+33.68
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.39",
+190000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.39",
+70000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+4026334.72
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.39",
+3556534.83
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+92700.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+42351.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.30",
+13955.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+4909.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+150517.48
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+24800.0
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.39",
+11111.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+33.68
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.37",
+190000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.30",
+70000.0
+]
+],
+"id": 139590,
+"data": "2026-02-24"
+},
+"139636": {
+"num": "129",
+"valor": 853893.42,
+"para": [
+[
+"Secretaria de Educação",
+"Elaboração e implementação de projetos para melhoria da aprendizagem",
+"3.3.90.92",
+54415.88
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+15649.54
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Processamento de Multas de Trânsito",
+"3.3.90.92",
+291777.75
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+132909.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.92",
+139892.92
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Central de Tratamento de Resíduos ? CTR - Monitoramento",
+"3.3.90.92",
+12000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+17409.22
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Limpeza Urbana",
+"3.3.90.92",
+85199.89
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.92",
+13900.0
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.92",
+8311.4
+],
+[
+"Secretaria de Turismo",
+"Gestão dos Equipamentos Públicos",
+"4.4.90.51",
+82427.82
+]
+],
+"de": [
+[
+"Secretaria de Educação",
+"Elaboração e implementação de projetos para melhoria da aprendizagem",
+"3.3.90.39",
+54415.88
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.30",
+15649.54
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Processamento de Multas de Trânsito",
+"3.3.90.40",
+291777.75
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.39",
+132909.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.39",
+139892.92
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Central de Tratamento de Resíduos ? CTR - Monitoramento",
+"3.3.90.39",
+12000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.39",
+17409.22
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Limpeza Urbana",
+"3.3.90.39",
+85199.89
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Serviços de Coleta de Resíduos",
+"3.3.90.39",
+13900.0
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.39",
+8311.4
+],
+[
+"Secretaria de Turismo",
+"Gestão dos Equipamentos Públicos",
+"4.4.90.52",
+82427.82
+]
+],
+"id": 139636,
+"data": "2026-02-25"
+},
+"139656": {
+"num": "130",
+"valor": 982162.96,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.40",
+37903.32
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+6446.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+6845.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+265.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+350225.05
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+3956.85
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+20511.5
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+73917.6
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+235.2
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+37777.44
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+94800.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+349280.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+37903.32
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+6446.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+6845.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+265.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+350225.05
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+3956.85
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+20511.5
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.30",
+73917.6
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+235.2
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.30",
+37777.44
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.30",
+94800.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+349280.0
+]
+],
+"id": 139656,
+"data": "2026-02-25"
+},
+"139708": {
+"num": "131",
+"valor": 487463.1,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.92",
+487463.1
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+487463.1
+]
+],
+"id": 139708,
+"data": "2026-02-27"
+},
+"139709": {
+"num": "132",
+"valor": 832971.76,
+"para": [
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+754068.83
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+30000.0
+],
+[
+"Rh",
+"Proteção Social Especial (PSE)",
+"3.1.90.16",
+4000.0
+],
+[
+"Fundo Municipal de Manutenção e Funcionamento do Restaurante Popular",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.92",
+34042.93
+],
+[
+"Secretaria de Turismo",
+"Gestão dos Equipamentos Públicos",
+"3.3.90.40",
+10860.0
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+754068.83
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+30000.0
+],
+[
+"Rh",
+"Proteção Social Especial (PSE)",
+"3.1.90.11",
+4000.0
+],
+[
+"Fundo Municipal de Manutenção e Funcionamento do Restaurante Popular",
+"Fornecimento de alimentação saudável pelos Restaurantes Populares",
+"3.3.90.39",
+34042.93
+],
+[
+"Secretaria de Turismo",
+"Gestão dos Equipamentos Públicos",
+"3.3.90.36",
+10860.0
+]
+],
+"id": 139709,
+"data": "2026-02-27"
+},
+"139740": {
+"num": "133",
+"valor": 201063.02,
+"para": [
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+199064.92
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.30",
+1998.1
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+199064.92
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+1998.1
+]
+],
+"id": 139740,
+"data": "2026-02-27"
+},
+"139790": {
+"num": "134",
+"valor": 101345.43,
+"para": [
+[
+"Rh",
+"Vigilância Sanitária",
+"3.1.90.16",
+40000.0
+],
+[
+"Rh",
+"Saúde do Trabalhador",
+"3.1.90.04",
+30000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.16",
+10000.0
+],
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Atividades Administrativas",
+"3.3.90.92",
+1345.43
+],
+[
+"Fundo Municipal de Turismo",
+"Promoção, Posicionamento e Visibilidade do Destino",
+"3.3.90.39",
+20000.0
+]
+],
+"de": [
+[
+"Rh",
+"Vigilância Sanitária",
+"3.1.90.94",
+40000.0
+],
+[
+"Rh",
+"Saúde do Trabalhador",
+"3.1.90.94",
+30000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+10000.0
+],
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Atividades Administrativas",
+"3.3.90.39",
+1345.43
+],
+[
+"Fundo Municipal de Turismo",
+"Promoção, Posicionamento e Visibilidade do Destino",
+"3.3.90.99",
+20000.0
+]
+],
+"id": 139790,
+"data": "2026-03-03"
+},
+"139841": {
+"num": "135",
+"valor": 214370.68,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+93735.13
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.39",
+5900.0
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.92",
+4735.55
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.39",
+70000.0
+],
+[
+"Secretaria de Turismo",
+"Promoção, Posicionamento e Visibilidade do Destino",
+"3.3.90.39",
+20000.0
+],
+[
+"Secretaria de Turismo",
+"Desenvolvimento e Gestão de Programas e Projetos Turísticos",
+"3.3.90.39",
+20000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+93735.13
+],
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.92",
+5900.0
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.40",
+4735.55
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.40",
+70000.0
+],
+[
+"Secretaria de Turismo",
+"Promoção, Posicionamento e Visibilidade do Destino",
+"3.3.90.99",
+20000.0
+],
+[
+"Secretaria de Turismo",
+"Desenvolvimento e Gestão de Programas e Projetos Turísticos",
+"3.3.90.99",
+20000.0
+]
+],
+"id": 139841,
+"data": "2026-03-04"
+},
+"139842": {
+"num": "136",
+"valor": 241662.38,
+"para": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.39",
+241662.38
+]
+],
+"de": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+241662.38
+]
+],
+"id": 139842,
+"data": "2026-03-04"
+},
+"139966": {
+"num": "138",
+"valor": 805623.48,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+15963.75
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+108393.25
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+45970.2
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+36474.18
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+265700.4
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+26880.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+2644.8
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+2230.36
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+48866.32
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.37",
+252500.22
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+15963.75
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+108393.25
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+45970.2
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+36474.18
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+265700.4
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+26880.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.30",
+2644.8
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.14",
+2230.36
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.39",
+48866.32
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+252500.22
+]
+],
+"id": 139966,
+"data": "2026-03-06"
+},
+"140045": {
+"num": "139",
+"valor": 7627494.91,
+"para": [
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+909615.0
+],
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+394000.0
+],
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+270615.0
+],
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+245000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+108525.7
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+31779.91
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+225.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+527653.1
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+1593578.91
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+22134.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+244511.06
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+24240.15
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+500390.72
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+15577.5
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+20235.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+44919.76
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+55119.8
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+91029.2
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+274165.6
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+1172.88
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+184642.64
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+174770.98
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.92",
+923397.5
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+291241.43
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+66942.24
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+13816.2
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+2562.66
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+118457.9
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.92",
+5076.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+159154.25
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+311944.88
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Conservação da Frota de Veículos",
+"3.3.90.92",
+999.94
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+909615.0
+],
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+394000.0
+],
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+270615.0
+],
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+245000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+108525.7
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+31779.91
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+225.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+527653.1
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+1593578.91
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+22134.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.30",
+244511.06
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+24240.15
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+500390.72
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+15577.5
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.30",
+20235.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+44919.76
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+55119.8
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+91029.2
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+274165.6
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+1172.88
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+184642.64
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.30",
+174770.98
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.30",
+923397.5
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+291241.43
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+66942.24
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+13816.2
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+2562.66
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.30",
+118457.9
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.30",
+5076.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.30",
+159154.25
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.39",
+311944.88
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Conservação da Frota de Veículos",
+"3.3.90.30",
+999.94
+]
+],
+"id": 140045,
+"data": "2026-03-11"
+},
+"140078": {
+"num": "140",
+"valor": 904241.99,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+389812.5
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+168356.17
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+2836.4
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.92",
+44328.25
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+89723.76
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+3351.37
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.92",
+14003.18
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+25647.2
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+2663.39
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+27507.06
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+3000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+4351.19
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+3779.0
+],
+[
+"Secretaria de Saúde",
+"Vigilância Sanitária",
+"3.3.90.92",
+6527.26
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+2000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+32292.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+12400.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+7081.59
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.30",
+9091.05
+],
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Atividades Administrativas",
+"3.3.90.92",
+55490.62
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+389812.5
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+168356.17
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+2836.4
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.39",
+44328.25
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+89723.76
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+3351.37
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.39",
+14003.18
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.30",
+25647.2
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.39",
+2663.39
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.30",
+27507.06
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+3000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+4351.19
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+3779.0
+],
+[
+"Secretaria de Saúde",
+"Vigilância Sanitária",
+"3.3.90.37",
+6527.26
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+2000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+32292.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+12400.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+7081.59
+],
+[
+"Secretaria de Saúde",
+"Vigilância Epidemiológica e Ambiental",
+"3.3.90.36",
+9091.05
+],
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Atividades Administrativas",
+"3.3.90.39",
+55490.62
+]
+],
+"id": 140078,
+"data": "2026-03-11"
+},
+"140097": {
+"num": "141",
+"valor": 2823389.84,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.39",
+437077.69
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.39",
+600220.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.39",
+1786092.15
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+437077.69
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+600220.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1786092.15
+]
+],
+"id": 140097,
+"data": "2026-03-11"
+},
+"140141": {
+"num": "142",
+"valor": 10191534.86,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+68651.15
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+3824.62
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.92",
+8471212.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"4.4.50.92",
+1550000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"4.4.90.92",
+67399.8
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"4.4.90.92",
+4076.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"4.4.90.92",
+6371.29
+],
+[
+"Rh",
+"Serviço Laboratorial",
+"3.1.90.16",
+20000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+68651.15
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+3824.62
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.43",
+8471212.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"4.4.50.42",
+1550000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"4.4.90.52",
+67399.8
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"4.4.90.52",
+4076.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"4.4.90.52",
+6371.29
+],
+[
+"Rh",
+"Serviço Laboratorial",
+"3.1.90.94",
+20000.0
+]
+],
+"id": 140141,
+"data": "2026-03-12"
+},
+"140205": {
+"num": "143",
+"valor": 1665318.31,
+"para": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.39",
+1665318.31
+]
+],
+"de": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+1665318.31
+]
+],
+"id": 140205,
+"data": "2026-03-14"
+},
+"140297": {
+"num": "144",
+"valor": 1817589.04,
+"para": [
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+25609.5
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.92",
+172771.55
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+1410132.11
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+102844.36
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+2848.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+23960.9
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+19863.28
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+180.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+41956.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+90.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.92",
+17333.34
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+25609.5
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+172771.55
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1410132.11
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+102844.36
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+2848.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+23960.9
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+19863.28
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+180.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.30",
+40241.54
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.32",
+1714.46
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.30",
+90.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.39",
+17333.34
+]
+],
+"id": 140297,
+"data": "2026-03-18"
+},
+"140352": {
+"num": "145",
+"valor": 753785.0,
+"para": [
+[
+"Secretaria da Fazenda",
+"Sentenças Judiciais de Pequeno Valor",
+"3.1.90.92",
+300000.0
+],
+[
+"Secretaria da Fazenda",
+"Sentenças Judiciais de Pequeno Valor",
+"3.3.90.92",
+300000.0
+],
+[
+"Secretaria de Educação",
+"Atividades Administrativas",
+"3.3.90.92",
+5595.0
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.39",
+130000.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Gestão dos Equipamentos Públicos",
+"3.3.90.39",
+18190.0
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Sentenças Judiciais de Pequeno Valor",
+"3.1.90.91",
+300000.0
+],
+[
+"Secretaria da Fazenda",
+"Sentenças Judiciais de Pequeno Valor",
+"3.3.90.91",
+300000.0
+],
+[
+"Secretaria de Educação",
+"Atividades Administrativas",
+"3.3.90.37",
+5595.0
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.37",
+130000.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Gestão dos Equipamentos Públicos",
+"3.3.90.30",
+18190.0
+]
+],
+"id": 140352,
+"data": "2026-03-19"
+},
+"140374": {
+"num": "146",
+"valor": 17539.43,
+"para": [
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.1.90.92",
+6000.0
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.37",
+11539.43
+]
+],
+"de": [
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.1.90.04",
+6000.0
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.14",
+2000.0
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.33",
+2000.0
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.39",
+7214.05
+],
+[
+"Fundação Museu Mariano Procópio",
+"Atividades Administrativas",
+"3.3.90.92",
+325.38
+]
+],
+"id": 140374,
+"data": "2026-03-19"
+},
+"140535": {
+"num": "147",
+"valor": 12928141.79,
+"para": [
+[
+"Secretaria de Governo",
+"Atividades Administrativas",
+"3.3.90.39",
+5090.0
+],
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.39",
+200358.35
+],
+[
+"Secretaria da Fazenda",
+"Precatórios - Art. 100 CF",
+"3.1.90.92",
+10000000.0
+],
+[
+"Secretaria da Fazenda",
+"Precatórios - Art. 100 CF",
+"3.3.90.92",
+2432162.41
+],
+[
+"Secretaria de Obras",
+"Atividades Administrativas",
+"3.3.90.92",
+1850.57
+],
+[
+"Secretaria de Obras",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.92",
+11211.51
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Educação de Trânsito",
+"3.3.90.30",
+51840.0
+],
+[
+"Secretaria de Meio Ambiente e Mudanças Climaticas",
+"Gestão das Unidades de Conservação Municipais",
+"4.4.90.92",
+129600.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.90.39",
+96028.95
+]
+],
+"de": [
+[
+"Secretaria de Governo",
+"Atividades Administrativas",
+"3.3.90.14",
+5090.0
+],
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.36",
+104591.5
+],
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.37",
+40000.0
+],
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.92",
+55766.85
+],
+[
+"Secretaria da Fazenda",
+"Precatórios - Art. 100 CF",
+"3.1.90.91",
+10000000.0
+],
+[
+"Secretaria da Fazenda",
+"Precatórios - Art. 100 CF",
+"3.3.90.91",
+2432162.41
+],
+[
+"Secretaria de Obras",
+"Atividades Administrativas",
+"3.3.90.40",
+1850.57
+],
+[
+"Secretaria de Obras",
+"Aquisição de Combustíveis e Óleos Lubrificantes",
+"3.3.90.30",
+11211.51
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Educação de Trânsito",
+"3.3.90.39",
+51840.0
+],
+[
+"Secretaria de Meio Ambiente e Mudanças Climaticas",
+"Gestão das Unidades de Conservação Municipais",
+"4.4.90.52",
+129600.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.90.30",
+96028.95
+]
+],
+"id": 140535,
+"data": "2026-03-25"
+},
+"140591": {
+"num": "148",
+"valor": 3292643.34,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+10000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+10000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+35000.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+46243.34
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+25000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+1700000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+30000.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.1.90.92",
+20000.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.92",
+20000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+270000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+110000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+10000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+9400.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+60000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.96",
+42000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+400000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+120000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+320000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+40000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+15000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+10000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+10000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+35000.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.40",
+46243.34
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+25000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+1700000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+30000.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.1.90.04",
+20000.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.11",
+20000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+270000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+110000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+10000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+9400.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+60000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+42000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+400000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+120000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+320000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+40000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+15000.0
+]
+],
+"id": 140591,
+"data": "2026-03-26"
+},
+"140644": {
+"num": "149",
+"valor": 188823.26,
+"para": [
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.39",
+8182.82
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.40",
+20000.0
+],
+[
+"Secretaria de Educação",
+"Formar Profissional em Rede",
+"3.3.90.92",
+250.0
+],
+[
+"Rh",
+"Serviços de Coleta de Resíduos",
+"3.1.90.16",
+158790.44
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+1600.0
+]
+],
+"de": [
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.30",
+8182.82
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.37",
+20000.0
+],
+[
+"Secretaria de Educação",
+"Formar Profissional em Rede",
+"3.3.90.40",
+250.0
+],
+[
+"Rh",
+"Serviços de Coleta de Resíduos",
+"3.1.90.11",
+158790.44
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+1600.0
+]
+],
+"id": 140644,
+"data": "2026-03-28"
+},
+"140729": {
+"num": "150",
+"valor": 63176.95,
+"para": [
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.40",
+550.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+55000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Ampliação da Coleta Seletiva e Educação Ambiental",
+"3.3.90.92",
+7626.95
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.30",
+550.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.40",
+55000.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Ampliação da Coleta Seletiva e Educação Ambiental",
+"3.3.90.39",
+7626.95
+]
+],
+"id": 140729,
+"data": "2026-03-31"
+},
+"140780": {
+"num": "151",
+"valor": 409831.72,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.39",
+409831.72
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+409831.72
+]
+],
+"id": 140780,
+"data": "2026-04-01"
+},
+"140787": {
+"num": "152",
+"valor": 8017483.93,
+"para": [
+[
+"Secretaria da Fazenda",
+"Dívida Contratada - Município",
+"3.2.90.22",
+1000000.0
+],
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.39",
+151718.4
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+73.2
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.92",
+1957.3
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+1920.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+18000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+936.0
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.92",
+27507.06
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+225556.88
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+4029889.76
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+16323.3
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+142625.24
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+2400582.1
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.92",
+394.69
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Dívida Contratada - Município",
+"3.2.90.21",
+1000000.0
+],
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.30",
+151718.4
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+73.2
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.39",
+1957.3
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.32",
+1920.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+18000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.30",
+936.0
+],
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.30",
+27507.06
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+225556.88
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+4029889.76
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+16323.3
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.30",
+142625.24
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+2400582.1
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.30",
+394.69
+]
+],
+"id": 140787,
+"data": "2026-04-02"
+},
+"140925": {
+"num": "153",
+"valor": 114563.66,
+"para": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Básica (PSB)",
+"3.3.90.93",
+2563.66
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Eventos e ações culturais",
+"3.3.90.39",
+50000.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.39",
+50000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Atividades Administrativas",
+"3.3.90.14",
+6000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Atividades Administrativas",
+"3.3.90.30",
+6000.0
+]
+],
+"de": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Básica (PSB)",
+"3.3.90.92",
+2563.66
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Eventos e ações culturais",
+"3.3.90.99",
+50000.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.99",
+50000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Atividades Administrativas",
+"3.3.90.39",
+6000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Atividades Administrativas",
+"3.3.90.39",
+6000.0
+]
+],
+"id": 140925,
+"data": "2026-04-09"
+},
+"140929": {
+"num": "154",
+"valor": 4620212.0,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+1800012.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+248130.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+500000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+372000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+500000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+1000000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+200070.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1800012.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+248130.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+500000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+372000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+500000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1000000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+200070.0
+]
+],
+"id": 140929,
+"data": "2026-04-09"
+},
+"141057": {
+"num": "155",
+"valor": 60000.0,
+"para": [
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.40",
+60000.0
+]
+],
+"de": [
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.39",
+60000.0
+]
+],
+"id": 141057,
+"data": "2026-04-13"
+},
+"141143": {
+"num": "157",
+"valor": 280628.94,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+15178.96
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+12436.8
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+72375.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+5200.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.92",
+148415.73
+],
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Guarda Municipal",
+"4.4.90.93",
+27022.45
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+15178.96
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+12436.8
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+72375.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.32",
+5200.0
+],
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+148415.73
+],
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Guarda Municipal",
+"4.4.90.52",
+27022.45
+]
+],
+"id": 141143,
+"data": "2026-04-15"
+},
+"141144": {
+"num": "156",
+"valor": 51949.37,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+49679.45
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.91.92",
+2269.92
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+49679.45
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.92",
+2269.92
+]
+],
+"id": 141144,
+"data": "2026-04-15"
+},
+"141242": {
+"num": "160",
+"valor": 1900000.0,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+500000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+1000000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+400000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+500000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1000000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+400000.0
+]
+],
+"id": 141242,
+"data": "2026-04-17"
+},
+"141243": {
+"num": "161",
+"valor": 197157.5,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+75157.5
+],
+[
+"Secretaria de Recursos Humanos",
+"Projeto \"Viver Bem no Trabalho\"",
+"3.3.90.92",
+100000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+22000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+75157.5
+],
+[
+"Secretaria de Recursos Humanos",
+"Projeto \"Viver Bem no Trabalho\"",
+"3.3.90.39",
+100000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.14",
+22000.0
+]
+],
+"id": 141243,
+"data": "2026-04-17"
+},
+"141355": {
+"num": "163",
+"valor": 815238.01,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+197776.4
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.92",
+121506.9
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+20440.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+1691.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.93",
+65392.0
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Atividades Administrativas",
+"3.3.90.36",
+60000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.40",
+348431.71
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+197776.4
+],
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+121506.9
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+20440.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.32",
+1691.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.36",
+65392.0
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Atividades Administrativas",
+"3.3.90.39",
+60000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.14",
+19000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.92",
+21212.52
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.39",
+308219.19
+]
+],
+"id": 141355,
+"data": "2026-04-24"
+},
+"141465": {
+"num": "164",
+"valor": 846824.01,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+2000.0
+],
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.39",
+784.41
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+2000.0
+],
+[
+"Secretaria da Fazenda",
+"Dívida Contratada - Município",
+"3.2.90.22",
+427000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+40000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.30",
+10000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+97189.6
+],
+[
+"Secretaria de Saúde",
+"Fortalecimento da Participação e do Controle Social no SUS",
+"3.3.90.30",
+350.0
+],
+[
+"Secretaria de Saúde",
+"Fortalecimento da Participação e do Controle Social no SUS",
+"3.3.90.39",
+3000.0
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.30",
+2500.0
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.40",
+13000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+230000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+19000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+2000.0
+],
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.30",
+784.41
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+2000.0
+],
+[
+"Secretaria da Fazenda",
+"Dívida Contratada - Município",
+"3.2.90.21",
+427000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+40000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+10000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+97189.6
+],
+[
+"Secretaria de Saúde",
+"Fortalecimento da Participação e do Controle Social no SUS",
+"3.3.90.37",
+350.0
+],
+[
+"Secretaria de Saúde",
+"Fortalecimento da Participação e do Controle Social no SUS",
+"3.3.90.37",
+3000.0
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.39",
+2500.0
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.37",
+13000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+230000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+19000.0
+]
+],
+"id": 141465,
+"data": "2026-04-25"
+},
+"141523": {
+"num": "165",
+"valor": 95166.0,
+"para": [
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.40",
+30000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+6000.0
+],
+[
+"Secretaria Especial da Igualdade Racial",
+"Atividades Administrativas",
+"3.3.90.40",
+5166.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+54000.0
+]
+],
+"de": [],
+"id": 141523,
+"data": "2026-04-28"
+},
+"141621": {
+"num": "166",
+"valor": 1896831.38,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+10500.0
+],
+[
+"Secretaria da Fazenda",
+"Nota Fiscal Premiada JF / Nota Legal JF",
+"3.3.90.92",
+72343.29
+],
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.92",
+10000.0
+],
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.30",
+16000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+38000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.92",
+657000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.92",
+867240.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+8500.0
+],
+[
+"Rh",
+"Proteção Social Especial (PSE)",
+"3.1.90.16",
+4500.0
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.92",
+39708.09
+],
+[
+"JFPREV",
+"Estrutura de Governança",
+"3.3.90.36",
+3000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+170000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Atividades Administrativas",
+"3.3.90.40",
+40.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+10500.0
+],
+[
+"Secretaria da Fazenda",
+"Nota Fiscal Premiada JF / Nota Legal JF",
+"3.3.90.31",
+72343.29
+],
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.39",
+10000.0
+],
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.39",
+16000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+38000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+657000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Especializada",
+"3.3.90.39",
+867240.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+8500.0
+],
+[
+"Rh",
+"Proteção Social Especial (PSE)",
+"3.1.90.11",
+4500.0
+],
+[
+"Procon-jf",
+"Atividades Administrativas",
+"3.3.90.40",
+39708.09
+],
+[
+"JFPREV",
+"Estrutura de Governança",
+"3.3.90.35",
+3000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+170000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Atividades Administrativas",
+"3.3.90.30",
+40.0
+]
+],
+"id": 141621,
+"data": "2026-04-30"
+},
+"141906": {
+"num": "167",
+"valor": 496307.57,
+"para": [
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+474875.96
+],
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+21431.61
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+474875.96
+],
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+21431.61
+]
+],
+"id": 141906,
+"data": "2026-05-07"
+},
+"142210": {
+"num": "168",
+"valor": 50119.21,
+"para": [
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+15048.77
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+70.44
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+35000.0
+]
+],
+"de": [
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.39",
+15048.77
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.39",
+70.44
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+35000.0
+]
+],
+"id": 142210,
+"data": "2026-05-18"
+},
+"142252": {
+"num": "169",
+"valor": 1295000.0,
+"para": [
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.1.90.94",
+60000.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Educação Especial",
+"3.1.90.04",
+1120000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+115000.0
+]
+],
+"de": [
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.1.90.04",
+60000.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Educação Especial",
+"3.1.90.11",
+1120000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+115000.0
+]
+],
+"id": 142252,
+"data": "2026-05-18"
+},
+"142347": {
+"num": "170",
+"valor": 101359.2,
+"para": [
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.39",
+101359.2
+]
+],
+"de": [
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.30",
+101359.2
+]
+],
+"id": 142347,
+"data": "2026-05-21"
+},
+"142419": {
+"num": "171",
+"valor": 40000.0,
+"para": [
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.14",
+10000.0
+],
+[
+"Câmara Municipal de Juiz de Fora",
+"Atividades Administrativas",
+"3.3.90.35",
+30000.0
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.39",
+10000.0
+],
+[
+"Câmara Municipal de Juiz de Fora",
+"Atividades Administrativas",
+"3.3.90.30",
+30000.0
+]
+],
+"id": 142419,
+"data": "2026-05-23"
+},
+"142608": {
+"num": "172",
+"valor": 712905.72,
+"para": [
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.39",
+226401.83
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.40",
+16851.88
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.40",
+21808.64
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+32260.38
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+36812.99
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.40",
+88809.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.90.39",
+289961.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Gestão de Demandas Especiais",
+"3.3.90.32",
+226401.83
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+16851.88
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+21808.64
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+32260.38
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.33",
+36812.99
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.92",
+88809.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.90.30",
+240000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.90.92",
+49961.0
+]
+],
+"id": 142608,
+"data": "2026-05-28"
+},
+"142635": {
+"num": "173",
+"valor": 446700.0,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+176000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+20000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+110000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+40000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+8500.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+19100.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+19100.0
+],
+[
+"Secretaria Especial da Igualdade Racial/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+15000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+39000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+86000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+90000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+20000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+110000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+40000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+8500.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+19100.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.96",
+19100.0
+],
+[
+"Secretaria Especial da Igualdade Racial/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+15000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+39000.0
+]
+],
+"id": 142635,
+"data": "2026-05-29"
+},
+"142695": {
+"num": "174",
+"valor": 911.8,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.40",
+911.8
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+911.8
+]
+],
+"id": 142695,
+"data": "2026-05-30"
+},
+"142773": {
+"num": "175",
+"valor": 420000.0,
+"para": [
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"4.4.90.61",
+270000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+150000.0
+]
+],
+"de": [
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"4.4.90.51",
+270000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+150000.0
+]
+],
+"id": 142773,
+"data": "2026-06-03"
+},
+"142778": {
+"num": "176",
+"valor": 2408510.2,
+"para": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+2408510.2
+]
+],
+"de": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.39",
+2408510.2
+]
+],
+"id": 142778,
+"data": "2026-06-03"
+},
+"142811": {
+"num": "177",
+"valor": 5291.56,
+"para": [
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.30",
+5000.0
+],
+[
+"Secretaria de Assistência Social",
+"Atividades Administrativas",
+"3.3.90.39",
+291.56
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+5000.0
+],
+[
+"Secretaria de Assistência Social",
+"Atividades Administrativas",
+"3.3.90.92",
+291.56
+]
+],
+"id": 142811,
+"data": "2026-06-03"
+},
+"142962": {
+"num": "178",
+"valor": 218383.29,
+"para": [
+[
+"Secretaria de Meio Ambiente e Mudanças Climaticas",
+"Gestão das Unidades de Conservação Municipais",
+"3.3.90.37",
+218383.29
+]
+],
+"de": [
+[
+"Secretaria de Meio Ambiente e Mudanças Climaticas",
+"Gestão das Unidades de Conservação Municipais",
+"3.3.90.39",
+218383.29
+]
+],
+"id": 142962,
+"data": "2026-06-11"
+},
+"143006": {
+"num": "179",
+"valor": 388606.94,
+"para": [],
+"de": [],
+"id": 143006,
+"data": "2026-06-12"
+},
+"143114": {
+"num": "180",
+"valor": 72000.0,
+"para": [
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Gestão dos Equipamentos Públicos",
+"4.4.90.52",
+2000.0
+],
+[
+"Fundo Municipal Especial de Calamidade Publica",
+"Programa de Intervenções Emergenciais",
+"3.3.90.30",
+70000.0
+]
+],
+"de": [
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Gestão dos Equipamentos Públicos",
+"4.4.90.51",
+2000.0
+],
+[
+"Fundo Municipal Especial de Calamidade Publica",
+"Programa de Intervenções Emergenciais",
+"3.3.90.39",
+70000.0
+]
+],
+"id": 143114,
+"data": "2026-06-18"
+},
+"143165": {
+"num": "181",
+"valor": 2548100.0,
+"para": [
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.04",
+67400.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.04",
+433000.0
+],
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.04",
+28400.0
+],
+[
+"Rh",
+"Saúde do Trabalhador",
+"3.1.90.04",
+4300.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.04",
+1100000.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.13",
+680000.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.04",
+71000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentadorias/Pensões Especiais",
+"3.1.90.92",
+50000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+114000.0
+]
+],
+"de": [
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+67400.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.11",
+130000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+100000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.11",
+203000.0
+],
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.11",
+28400.0
+],
+[
+"Rh",
+"Saúde do Trabalhador",
+"3.1.90.94",
+4300.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.94",
+1100000.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.11",
+680000.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.94",
+71000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentadorias/Pensões Especiais",
+"3.1.90.01",
+50000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+114000.0
+]
+],
+"id": 143165,
+"data": "2026-06-18"
+},
+"143395": {
+"num": "182",
+"valor": 269234.9,
+"para": [
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.30",
+16734.68
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.37",
+252500.22
+]
+],
+"de": [
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.14",
+8500.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.36",
+4499.7
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.40",
+3734.98
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+252500.22
+]
+],
+"id": 143395,
+"data": "2026-06-25"
+},
+"143487": {
+"num": "183",
+"valor": 460000.0,
+"para": [
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.39",
+160000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.37",
+300000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.30",
+160000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+295102.17
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.30",
+4897.83
+]
+],
+"id": 143487,
+"data": "2026-06-26"
+},
+"143522": {
+"num": "184",
+"valor": 403500.0,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.08",
+500.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+9000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+5200.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+111000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+225000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+16500.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+29000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+4500.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+2800.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+500.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+9000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+5200.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+111000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+225000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+16500.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+29000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+4500.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+2800.0
+]
+],
+"id": 143522,
+"data": "2026-06-29"
+},
+"143579": {
+"num": "185",
+"valor": 743000.0,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+743000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+743000.0
+]
+],
+"id": 143579,
+"data": "2026-06-30"
+},
+"143580": {
+"num": "186",
+"valor": 166983.53,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+8000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+20000.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.37",
+66983.53
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+60000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+12000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+8000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+20000.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.39",
+66983.53
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+60000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+12000.0
+]
+],
+"id": 143580,
+"data": "2026-06-30"
+},
+"143703": {
+"num": "187",
+"valor": 50309.89,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+50309.89
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+50309.89
+]
+],
+"id": 143703,
+"data": "2026-07-03"
+},
+"143765": {
+"num": "188",
+"valor": 1385.25,
+"para": [
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.47",
+108.39
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Assistência Técnica e Extensão Rural",
+"3.3.90.93",
+1276.86
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.39",
+108.39
+],
+[
+"Secretaria de Desenvolvimento Agrário",
+"Assistência Técnica e Extensão Rural",
+"3.3.90.39",
+1276.86
+]
+],
+"id": 143765,
+"data": "2026-07-07"
+},
+"143889": {
+"num": "189",
+"valor": 451080.35,
+"para": [
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.37",
+52540.22
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.37",
+398540.13
+]
+],
+"de": [
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.39",
+52540.22
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.40",
+56919.66
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.39",
+224647.5
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.39",
+46200.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.30",
+40000.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.14",
+7382.16
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.33",
+5000.0
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.92",
+18390.81
+]
+],
+"id": 143889,
+"data": "2026-07-10"
+},
+"143890": {
+"num": "190",
+"valor": 174.38,
+"para": [
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Atividades Administrativas",
+"3.3.90.47",
+174.38
+]
+],
+"de": [
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Atividades Administrativas",
+"3.3.91.47",
+174.38
+]
+],
+"id": 143890,
+"data": "2026-07-10"
+},
+"144087": {
+"num": "191",
+"valor": 132600.0,
+"para": [
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.94",
+6000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.04",
+120000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.96",
+6000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Atividades Administrativas",
+"3.3.90.40",
+600.0
+]
+],
+"de": [
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.11",
+6000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.11",
+120000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.11",
+6000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Atividades Administrativas",
+"3.3.90.30",
+600.0
+]
+],
+"id": 144087,
+"data": "2026-07-16"
+},
+"144157": {
+"num": "192",
+"valor": 748038.35,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+2000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+8000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+5000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+116553.5
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.04",
+81000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.16",
+26400.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Policiamento e Fiscalização do Trânsito e Transporte",
+"3.3.90.39",
+263084.85
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+126000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+120000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+2000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+8000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+5000.0
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+116553.5
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+81000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+26400.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Policiamento e Fiscalização do Trânsito e Transporte",
+"3.3.90.40",
+263084.85
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+126000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+120000.0
+]
+],
+"id": 144157,
+"data": "2026-07-17"
+},
+"144309": {
+"num": "193",
+"valor": 203294.65,
+"para": [
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.39",
+2894.65
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.13",
+200000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.90.92",
+400.0
+]
+],
+"de": [
+[
+"Secretaria de Esporte e Lazer",
+"Gerenciamento dos espaços esportivos",
+"3.3.90.37",
+2894.65
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.04",
+200000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.90.30",
+400.0
+]
+],
+"id": 144309,
+"data": "2026-07-23"
+},
+"144367": {
+"num": "194",
+"valor": 711184.0,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+511114.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+200070.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+511114.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+200070.0
+]
+],
+"id": 144367,
+"data": "2026-07-25"
+},
+"144374": {
+"num": "195",
+"valor": 85374.68,
+"para": [
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.47",
+108.39
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Gestão de Terminais",
+"3.3.90.39",
+85266.22
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+0.07
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Atividades Administrativas",
+"3.3.90.39",
+108.39
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Gestão de Terminais",
+"3.3.90.30",
+85266.22
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.39",
+0.07
+]
+],
+"id": 144374,
+"data": "2026-07-25"
+},
+"144535": {
+"num": "196",
+"valor": 317000.0,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+37000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+100000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+4000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+30000.0
+],
+[
+"Secretaria de Turismo",
+"Promoção, Posicionamento e Visibilidade do Destino",
+"3.3.90.93",
+143000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+3000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+37000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+100000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+4000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+30000.0
+],
+[
+"Secretaria de Turismo",
+"Promoção, Posicionamento e Visibilidade do Destino",
+"3.3.90.39",
+143000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+3000.0
+]
+],
+"id": 144535,
+"data": "2026-07-30"
+},
+"144581": {
+"num": "197",
+"valor": 2718031.62,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+20000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.04",
+47600.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.16",
+43000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Policiamento e Fiscalização do Trânsito e Transporte",
+"3.3.90.37",
+45210.03
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+160000.0
+],
+[
+"Secretaria Especial das Muheres",
+"Casa da Mulher brasileira",
+"4.4.90.52",
+2402221.59
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+20000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+47600.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+43000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Policiamento e Fiscalização do Trânsito e Transporte",
+"3.3.90.40",
+45210.03
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+160000.0
+],
+[
+"Secretaria Especial das Muheres",
+"Casa da Mulher brasileira",
+"4.4.90.51",
+2402221.59
+]
+],
+"id": 144581,
+"data": "2026-07-31"
+},
+"144768": {
+"num": "198",
+"valor": 649139.23,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+241745.93
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+135655.8
+],
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Guarda Municipal",
+"3.3.90.30",
+1737.5
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.37",
+270000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.92",
+241745.93
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.37",
+135655.8
+],
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Guarda Municipal",
+"3.3.90.39",
+1737.5
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+270000.0
+]
+],
+"id": 144768,
+"data": "2026-08-06"
+},
+"144824": {
+"num": "199",
+"valor": 20000.0,
+"para": [
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Política de segurança cidadã",
+"3.3.90.30",
+20000.0
+]
+],
+"de": [
+[
+"Secretaria de Segurança Urbana e Cidadania",
+"Política de segurança cidadã",
+"3.3.90.39",
+20000.0
+]
+],
+"id": 144824,
+"data": "2026-08-07"
+},
+"144898": {
+"num": "201",
+"valor": 4633.36,
+"para": [
+[
+"Procuradoria Geral do Município",
+"Atividades Administrativas",
+"3.3.90.40",
+4633.36
+]
+],
+"de": [
+[
+"Procuradoria Geral do Município",
+"Atividades Administrativas",
+"3.3.90.33",
+4633.36
+]
+],
+"id": 144898,
+"data": "2026-08-11"
+},
+"144938": {
+"num": "202",
+"valor": 2339000.0,
+"para": [
+[
+"Rh",
+"Operacionalização da Atenção Especializada",
+"3.1.90.11",
+10000.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Especializada",
+"3.1.90.94",
+49000.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.11",
+1100000.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.16",
+1170000.0
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Atividades Administrativas",
+"3.3.90.39",
+10000.0
+]
+],
+"de": [
+[
+"Rh",
+"Operacionalização da Atenção Especializada",
+"3.1.90.13",
+10000.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Especializada",
+"3.1.90.13",
+49000.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.04",
+1100000.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.04",
+500000.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.11",
+670000.0
+],
+[
+"Secretaria Especial de Direitos Humanos",
+"Atividades Administrativas",
+"3.3.90.99",
+10000.0
+]
+],
+"id": 144938,
+"data": "2026-08-12"
+},
+"145010": {
+"num": "203",
+"valor": 71935.08,
+"para": [],
+"de": [
+[
+"Plano de Assistência À Saude do Servidor",
+"Plano de Saúde para o Servidor Municipal : solidário e resolutivo",
+"3.3.90.39",
+71935.08
+]
+],
+"id": 145010,
+"data": "2026-08-14"
+},
+"145056": {
+"num": "204",
+"valor": 190700.0,
+"para": [
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.13",
+178000.0
+],
+[
+"Secretaria de Educação",
+"Atividades Administrativas",
+"3.3.90.39",
+8000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+4700.0
+]
+],
+"de": [
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.16",
+178000.0
+],
+[
+"Secretaria de Educação",
+"Atividades Administrativas",
+"3.3.90.30",
+8000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+4700.0
+]
+],
+"id": 145056,
+"data": "2026-08-15"
+},
+"145175": {
+"num": "205",
+"valor": 827965.0,
+"para": [
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.04",
+41510.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.04",
+13310.0
+],
+[
+"Rh",
+"Enfrentamento às ISTs",
+"3.1.90.04",
+17900.0
+],
+[
+"Rh",
+"Vigilância Sanitária",
+"3.1.90.04",
+16770.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.13",
+346000.0
+],
+[
+"Rh",
+"Saúde do Trabalhador",
+"3.1.90.04",
+2370.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.04",
+32810.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.04",
+126880.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.04",
+2060.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.04",
+81760.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+1295.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+1300.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+4000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+105000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+35000.0
+]
+],
+"de": [
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.94",
+41510.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.96",
+13310.0
+],
+[
+"Rh",
+"Enfrentamento às ISTs",
+"3.1.90.96",
+17900.0
+],
+[
+"Rh",
+"Vigilância Sanitária",
+"3.1.90.11",
+16770.0
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.11",
+154031.94
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.16",
+1721.25
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.94",
+831.32
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.04",
+43162.84
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.11",
+990.65
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.16",
+35195.2
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.94",
+2.06
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.11",
+92064.74
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.16",
+16963.99
+],
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.92",
+1036.01
+],
+[
+"Rh",
+"Saúde do Trabalhador",
+"3.1.90.94",
+2370.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+32810.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.11",
+126880.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+2060.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+81760.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+1295.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+1300.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+4000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+105000.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+35000.0
+]
+],
+"id": 145175,
+"data": "2026-08-19"
+},
+"145199": {
+"num": "206",
+"valor": 880686.53,
+"para": [
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.39",
+150000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Policiamento e Fiscalização do Trânsito e Transporte",
+"3.3.90.40",
+730686.53
+]
+],
+"de": [
+[
+"Secretaria de Obras",
+"Conservação da Frota de Veículos",
+"3.3.90.30",
+150000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Policiamento e Fiscalização do Trânsito e Transporte",
+"3.3.90.30",
+730686.53
+]
+],
+"id": 145199,
+"data": "2026-08-20"
+},
+"145213": {
+"num": "207",
+"valor": 527421.96,
+"para": [
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+507421.96
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+20000.0
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+507421.96
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.96",
+20000.0
+]
+],
+"id": 145213,
+"data": "2026-08-21"
+},
+"145473": {
+"num": "208",
+"valor": 722000.0,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+40000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+7000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+14000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+43000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+16000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+43000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+15000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+35000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+80000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+85000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+130000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+4000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+99000.0
+],
+[
+"Secretaria Especial da Igualdade Racial/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+111000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+20000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+20000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+7000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+14000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+43000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+16000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+43000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+15000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+35000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+80000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+50000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+35000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+130000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+4000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+79000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+20000.0
+],
+[
+"Secretaria Especial da Igualdade Racial/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+90000.0
+],
+[
+"Secretaria Especial da Igualdade Racial/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+21000.0
+]
+],
+"id": 145473,
+"data": "2026-08-28"
+},
+"145523": {
+"num": "209",
+"valor": 395268.0,
+"para": [
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.04",
+30000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.11",
+50000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.16",
+20000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.96",
+2000.0
+],
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.04",
+100000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.3.90.08",
+600.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.96",
+200.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+11000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Infraestrutura de Tecnologia",
+"3.3.90.40",
+51500.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.40",
+68968.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+14000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+14000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+33000.0
+]
+],
+"de": [
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+30000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.04",
+50000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.04",
+20000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.04",
+2000.0
+],
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.11",
+100000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.3.90.36",
+600.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+200.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+11000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Infraestrutura de Tecnologia",
+"3.3.90.39",
+51500.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.93",
+20000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.14",
+42745.29
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+6222.71
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+14000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+14000.0
+],
+[
+"Secretaria do Bem-estar Animal/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+33000.0
+]
+],
+"id": 145523,
+"data": "2026-08-31"
+},
+"145537": {
+"num": "210",
+"valor": 6193300.0,
+"para": [
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+421900.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+430900.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.1.90.04",
+5340500.0
+]
+],
+"de": [
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.11",
+421900.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.11",
+430900.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.1.90.11",
+5340500.0
+]
+],
+"id": 145537,
+"data": "2026-08-31"
+},
+"145635": {
+"num": "211",
+"valor": 753088.04,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.96",
+12000.0
+],
+[
+"Câmara Municipal de Juiz de Fora",
+"Atividades Administrativas",
+"3.3.90.37",
+530000.0
+],
+[
+"Secretaria de Recursos Humanos",
+"Implantação do sistema informatizado de gestão integrada de pessoas",
+"3.3.90.92",
+200000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+11088.04
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+12000.0
+],
+[
+"Câmara Municipal de Juiz de Fora",
+"Atividades Administrativas",
+"3.3.90.30",
+110000.0
+],
+[
+"Câmara Municipal de Juiz de Fora",
+"Atividades Administrativas",
+"3.3.90.39",
+420000.0
+],
+[
+"Secretaria de Recursos Humanos",
+"Implantação do sistema informatizado de gestão integrada de pessoas",
+"3.3.90.39",
+200000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+11088.04
+]
+],
+"id": 145635,
+"data": "2026-09-02"
+},
+"145779": {
+"num": "212",
+"valor": 4680.0,
+"para": [
+[
+"Secretaria de Desenvolvimento Sustentável e Inclusivo, da Inovação e Competitividade",
+"Atividades Administrativas",
+"3.3.90.39",
+4680.0
+]
+],
+"de": [
+[
+"Secretaria de Desenvolvimento Sustentável e Inclusivo, da Inovação e Competitividade",
+"Atividades Administrativas",
+"3.3.90.30",
+1000.0
+],
+[
+"Secretaria de Desenvolvimento Sustentável e Inclusivo, da Inovação e Competitividade",
+"Atividades Administrativas",
+"3.3.90.14",
+3680.0
+]
+],
+"id": 145779,
+"data": "2026-09-08"
+},
+"145821": {
+"num": "213",
+"valor": 1896991.62,
+"para": [
+[
+"Fundo Municipal Especial de Calamidade Publica",
+"Programa Juiz de Fora de Mãos Dadas",
+"3.3.90.32",
+1882991.62
+],
+[
+"Fundo Municipal Especial de Calamidade Publica",
+"Programa de Intervenções Emergenciais",
+"3.3.90.36",
+14000.0
+]
+],
+"de": [
+[
+"Fundo Municipal Especial de Calamidade Publica",
+"Programa Juiz de Fora de Mãos Dadas",
+"3.3.90.30",
+1882991.62
+],
+[
+"Fundo Municipal Especial de Calamidade Publica",
+"Programa de Intervenções Emergenciais",
+"3.3.90.39",
+14000.0
+]
+],
+"id": 145821,
+"data": "2026-09-10"
+},
+"145971": {
+"num": "214",
+"valor": 22601.0,
+"para": [
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.93",
+5001.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.93",
+17600.0
+]
+],
+"de": [
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.36",
+5001.0
+],
+[
+"Secretaria de Educação",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.3.90.36",
+17600.0
+]
+],
+"id": 145971,
+"data": "2026-09-16"
+},
+"146007": {
+"num": "215",
+"valor": 485474.82,
+"para": [
+[
+"Fundo Municipal Especial de Calamidade Publica",
+"Programa de Intervenções Emergenciais",
+"3.3.50.39",
+485474.82
+]
+],
+"de": [
+[
+"Fundo Municipal Especial de Calamidade Publica",
+"Programa de Intervenções Emergenciais",
+"3.3.90.39",
+485474.82
+]
+],
+"id": 146007,
+"data": "2026-09-16"
+},
+"146008": {
+"num": "216",
+"valor": 648083.47,
+"para": [
+[
+"Rh",
+"Serviços de Coleta de Resíduos",
+"3.1.90.92",
+40217.48
+],
+[
+"Rh",
+"Limpeza Urbana",
+"3.1.90.92",
+13570.64
+],
+[
+"Rh",
+"Limpeza Urbana",
+"3.1.90.92",
+38250.63
+],
+[
+"Rh",
+"Conservação da Frota de Veículos",
+"3.1.90.92",
+6845.86
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.92",
+14082.32
+],
+[
+"Fundo Municipal Especial de Calamidade Publica",
+"Programa de Intervenções Emergenciais",
+"3.3.90.30",
+535116.54
+]
+],
+"de": [
+[
+"Rh",
+"Serviços de Coleta de Resíduos",
+"3.1.90.11",
+40217.48
+],
+[
+"Rh",
+"Limpeza Urbana",
+"3.1.90.11",
+13570.64
+],
+[
+"Rh",
+"Limpeza Urbana",
+"3.1.90.04",
+38250.63
+],
+[
+"Rh",
+"Conservação da Frota de Veículos",
+"3.1.90.11",
+6845.86
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.39",
+14082.32
+],
+[
+"Fundo Municipal Especial de Calamidade Publica",
+"Programa de Intervenções Emergenciais",
+"3.3.90.39",
+535116.54
+]
+],
+"id": 146008,
+"data": "2026-09-16"
+},
+"146092": {
+"num": "217",
+"valor": 494549.96,
+"para": [
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.30",
+357106.14
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Distribuição de Vales Transportes",
+"3.3.90.39",
+125116.88
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.92",
+12326.94
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Programa de Saúde Bucal - Odontologia",
+"3.3.90.39",
+357106.14
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Distribuição de Vales Transportes",
+"3.3.90.92",
+125116.88
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+12326.94
+]
+],
+"id": 146092,
+"data": "2026-09-18"
+},
+"146124": {
+"num": "218",
+"valor": 7000.0,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+7000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+7000.0
+]
+],
+"id": 146124,
+"data": "2026-09-18"
+},
+"146170": {
+"num": "220",
+"valor": 404046.41,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.39",
+318612.06
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.92",
+84236.6
+],
+[
+"Secretaria do Bem-estar Animal",
+"Atividades Administrativas",
+"3.3.90.40",
+1197.75
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Atenção Básica",
+"3.3.90.92",
+318612.06
+],
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Medicamentos",
+"3.3.90.30",
+84236.6
+],
+[
+"Secretaria do Bem-estar Animal",
+"Atividades Administrativas",
+"3.3.90.30",
+1197.75
+]
+],
+"id": 146170,
+"data": "2026-09-22"
+},
+"146280": {
+"num": "221",
+"valor": 4381.73,
+"para": [
+[
+"Fundação Museu Mariano Procópio",
+"Gestão do Parque Mariano Procópio",
+"3.3.90.37",
+4381.73
+]
+],
+"de": [
+[
+"Fundação Museu Mariano Procópio",
+"Gestão do Parque Mariano Procópio",
+"3.3.90.30",
+4381.73
+]
+],
+"id": 146280,
+"data": "2026-09-24"
+},
+"146388": {
+"num": "222",
+"valor": 5439530.0,
+"para": [
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.11",
+1510000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+1349000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.04",
+52000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.16",
+60000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.04",
+40000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.04",
+980000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+1348530.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.96",
+100000.0
+]
+],
+"de": [
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.13",
+1510000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.11",
+1349000.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.11",
+52000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+60000.0
+],
+[
+"Rh",
+"Rede de Saúde Mental",
+"3.1.90.11",
+40000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.11",
+500000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+480000.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.94",
+1348530.0
+],
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.11",
+100000.0
+]
+],
+"id": 146388,
+"data": "2026-09-28"
+},
+"146447": {
+"num": "223",
+"valor": 767626.0,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+225000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+4000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+50018.0
+],
+[
+"Rh",
+"Saúde do Trabalhador",
+"3.1.90.16",
+1000.0
+],
+[
+"Rh",
+"Serviços de Coleta de Resíduos",
+"3.1.90.16",
+220000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+122608.0
+],
+[
+"Secretaria Especial das Muheres/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+40000.0
+],
+[
+"Secretaria Especial da Igualdade Racial/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+100000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+5000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+200000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+25000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+4000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+50018.0
+],
+[
+"Rh",
+"Saúde do Trabalhador",
+"3.1.90.11",
+1000.0
+],
+[
+"Rh",
+"Serviços de Coleta de Resíduos",
+"3.1.90.11",
+220000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+116908.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+5700.0
+],
+[
+"Secretaria Especial das Muheres/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+40000.0
+],
+[
+"Secretaria Especial da Igualdade Racial/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+100000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+5000.0
+]
+],
+"id": 146447,
+"data": "2026-09-30"
+},
+"146486": {
+"num": "224",
+"valor": 146440.0,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+1400.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+34700.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+9500.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+37340.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+23000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+1500.0
+],
+[
+"Secretaria de Meio Ambiente e Mudanças Climaticas/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+12000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+20000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+7000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+1400.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+34700.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+9500.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+37340.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+23000.0
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+1500.0
+],
+[
+"Secretaria de Meio Ambiente e Mudanças Climaticas/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+12000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+20000.0
+],
+[
+"Secretaria de Desenvolvimento Agrário/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+7000.0
+]
+],
+"id": 146486,
+"data": "2026-09-30"
+},
+"146564": {
+"num": "226",
+"valor": 138438.9,
+"para": [
+[
+"Secretaria de Recursos Humanos",
+"Vale Alimentação para Servidores",
+"3.3.90.46",
+138438.9
+]
+],
+"de": [
+[
+"Secretaria de Recursos Humanos",
+"Vale Alimentação para Servidores",
+"3.3.90.92",
+138438.9
+]
+],
+"id": 146564,
+"data": "2026-10-02"
+},
+"146660": {
+"num": "227",
+"valor": 750471.86,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+500000.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.30",
+156240.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+94231.86
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+500000.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.37",
+156240.0
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+35710.4
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular/rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+58521.46
+]
+],
+"id": 146660,
+"data": "2026-10-06"
+},
+"146709": {
+"num": "228",
+"valor": 4000.0,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+4000.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+4000.0
+]
+],
+"id": 146709,
+"data": "2026-10-07"
+},
+"146763": {
+"num": "229",
+"valor": 199044.72,
+"para": [
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.37",
+199044.72
+]
+],
+"de": [
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+150000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+24237.33
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.92",
+24807.39
+]
+],
+"id": 146763,
+"data": "2026-10-09"
+},
+"146798": {
+"num": "230",
+"valor": 4017969.54,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+3250000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.39",
+767969.54
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+3250000.0
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+767969.54
+]
+],
+"id": 146798,
+"data": "2026-10-09"
+},
+"146859": {
+"num": "231",
+"valor": 2144.2,
+"para": [
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.92",
+2144.2
+]
+],
+"de": [
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+"Atividades Administrativas",
+"3.3.90.39",
+2144.2
+]
+],
+"id": 146859,
+"data": "2026-10-14"
+},
+"147175": {
+"num": "232",
+"valor": 141086.3,
+"para": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.90.39",
+141086.3
+]
+],
+"de": [
+[
+"Secretaria de Assistência Social",
+"Proteção Social Especial (PSE)",
+"3.3.50.39",
+141086.3
+]
+],
+"id": 147175,
+"data": "2026-10-23"
+},
+"147236": {
+"num": "233",
+"valor": 34659.44,
+"para": [
+[
+"Fundo Municipal de Saneamento",
+"Gestão Sustentável da Drenagem Urbana",
+"4.4.90.52",
+32594.04
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+2065.4
+]
+],
+"de": [
+[
+"Fundo Municipal de Saneamento",
+"Gestão Sustentável da Drenagem Urbana",
+"4.4.90.51",
+32594.04
+],
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.92",
+2065.4
+]
+],
+"id": 147236,
+"data": "2026-10-24"
+},
+"147290": {
+"num": "234",
+"valor": 97671.08,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.92",
+96822.08
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+58.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.92",
+791.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Farmacêutica - Insumos e Materiais Médico-Hospitalares",
+"3.3.90.32",
+96822.08
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.30",
+58.0
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+"Atividades Administrativas",
+"3.3.90.33",
+791.0
+]
+],
+"id": 147290,
+"data": "2026-10-27"
+},
+"147404": {
+"num": "236",
+"valor": 146532.09,
+"para": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+45106.09
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.39",
+101426.0
+]
+],
+"de": [
+[
+"Rh",
+"Gastos com Pessoal e Encargos",
+"3.1.90.16",
+45106.09
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.30",
+101426.0
+]
+],
+"id": 147404,
+"data": "2026-10-28"
+},
+"147435": {
+"num": "237",
+"valor": 917584.78,
+"para": [
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.40",
+53321.78
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.30",
+35860.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+828403.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.39",
+53321.78
+],
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.37",
+35860.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.11",
+828403.0
+]
+],
+"id": 147435,
+"data": "2026-10-29"
+},
+"147577": {
+"num": "238",
+"valor": 45763.74,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+10763.74
+],
+[
+"Rh",
+"Conservação da Frota de Veículos",
+"3.1.90.16",
+10000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentadorias/Pensões Especiais",
+"3.1.90.92",
+25000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.37",
+10763.74
+],
+[
+"Rh",
+"Conservação da Frota de Veículos",
+"3.1.90.11",
+10000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentadorias/Pensões Especiais",
+"3.1.90.91",
+25000.0
+]
+],
+"id": 147577,
+"data": "2026-11-05"
+},
+"147657": {
+"num": "239",
+"valor": 416012.61,
+"para": [
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.40",
+248.83
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.40",
+203.88
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.39",
+15559.9
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.43",
+400000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.37",
+248.83
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.37",
+203.88
+],
+[
+"Secretaria de Saúde",
+"Atividades Administrativas",
+"3.3.90.40",
+15559.9
+],
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.41",
+400000.0
+]
+],
+"id": 147657,
+"data": "2026-11-06"
+},
+"147757": {
+"num": "240",
+"valor": 150093.0,
+"para": [
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.30",
+70000.0
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.30",
+58918.26
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.30",
+2156.0
+],
+[
+"Rh",
+"Enfrentamento às ISTs",
+"3.1.90.96",
+30.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.11",
+18988.74
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Rede de Saúde Mental",
+"3.3.90.39",
+70000.0
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.39",
+58918.26
+],
+[
+"Secretaria de Saúde",
+"Serviço Laboratorial",
+"3.3.90.39",
+2156.0
+],
+[
+"Rh",
+"Enfrentamento às ISTs",
+"3.1.90.04",
+30.0
+],
+[
+"Rh",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.04",
+18988.74
+]
+],
+"id": 147757,
+"data": "2026-11-10"
+},
+"147818": {
+"num": "241",
+"valor": 205290.3,
+"para": [
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.94",
+267.28
+],
+[
+"Rh",
+"Saúde do Trabalhador",
+"3.1.90.94",
+8221.08
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.04",
+178452.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.16",
+2854.82
+],
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.94",
+15495.12
+]
+],
+"de": [
+[
+"Rh",
+"Vigilância Epidemiológica e Ambiental",
+"3.1.90.96",
+267.28
+],
+[
+"Rh",
+"Saúde do Trabalhador",
+"3.1.90.04",
+8221.08
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.92",
+178452.0
+],
+[
+"Rh",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.92",
+2854.82
+],
+[
+"Rh",
+"Assistência Ambulatorial e Hospitalar",
+"3.1.90.04",
+15495.12
+]
+],
+"id": 147818,
+"data": "2026-11-10"
+},
+"148099": {
+"num": "242",
+"valor": 389642.94,
+"para": [
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.13",
+36758.0
+],
+[
+"Câmara Municipal de Juiz de Fora",
+"Atividades Administrativas",
+"3.3.90.37",
+100000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.37",
+252884.94
+]
+],
+"de": [
+[
+"Rh",
+"Operacionalização da Atenção Básica",
+"3.1.90.04",
+36758.0
+],
+[
+"Câmara Municipal de Juiz de Fora",
+"Atividades Administrativas",
+"3.3.90.39",
+100000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.30",
+2884.94
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.33",
+20000.0
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+"Atividades Administrativas",
+"3.3.90.39",
+230000.0
+]
+],
+"id": 148099,
+"data": "2026-11-18"
+},
+"148126": {
+"num": "243",
+"valor": 177604.76,
+"para": [
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.37",
+173604.76
+],
+[
+"Secretaria de Desenvolvimento Sustentável e Inclusivo, da Inovação e Competitividade",
+"Atividades Administrativas",
+"3.3.90.39",
+4000.0
+]
+],
+"de": [
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.14",
+50000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.30",
+100000.0
+],
+[
+"Secretaria de Mobilidade Urbana",
+"Atividades Administrativas",
+"3.3.90.40",
+23604.76
+],
+[
+"Secretaria de Desenvolvimento Sustentável e Inclusivo, da Inovação e Competitividade",
+"Atividades Administrativas",
+"3.3.90.14",
+4000.0
+]
+],
+"id": 148126,
+"data": "2026-11-19"
+},
+"148447": {
+"num": "245",
+"valor": 356099.16,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.50.39",
+356099.16
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+356099.16
+]
+],
+"id": 148447,
+"data": "2026-11-30"
+}
+}

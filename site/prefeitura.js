@@ -1196,7 +1196,7 @@ async function pgHospitais(ano) {
 const QUADRO_FOLHA = {
   ano: "2026",
   situacao: "Na noite de 1º de dezembro, nas três reuniões extraordinárias, a Câmara aprovou a Mensagem 4740/2026 em 1ª, 2ª e 3ª discussão, com uma emenda, e a Mensagem 4742/2026 nas três discussões, segundo as pautas oficiais (reuniões 5197, 5194 e 5195). O texto da emenda e o placar ainda não foram publicados. Pelo rito, os projetos seguem para a redação final e a sanção da prefeita. Antes da votação, a Câmara negou em nota ser responsável pelo atraso: disse que o projeto amplia o limite de suplementação de 20% para 30% (cerca de R$ 476 milhões a mais), não trata da folha e chegou sem pedido de urgência (Acessa.com, 01/12). Até a noite de 1º/12, a Prefeitura não tinha informado a nova data de pagamento dos salários",
-  ultimo_decreto: ["18.088", "2026-11-19"],
+  ultimo_decreto: ["18.091", "2026-11-30"],
   pauta30: "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5192",
   pauta01: "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5195",
   fontes: [["https://www.pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=90093", "nota da Prefeitura, 01/12"], ["https://www.acessa.com/cidade/2026/12/345284-camara-nega-relacao-entre-projeto-orcamentario-e-atraso-nos-salarios-dos-servidores-de-juiz-de-fora.html", "resposta da Câmara (Acessa.com, 01/12)"], ["https://tribunademinas.com.br/noticias/cidade/01-12-2026/prefeitura-de-juiz-de-fora-diz-que-salarios-de-servidores-nao-serao-pagos-nesta-terca.html", "Tribuna de Minas, 01/12"], ["https://folhajf.com.br/prefeitura-juiz-de-fora-atraso-salario-servidores/", "Folha JF, 01/12"]],
@@ -1216,6 +1216,41 @@ function quadroFolha(A, O, ano) {
       <p><b>O alerta já tinha sido feito.</b> Em 22 de outubro e 17 de novembro, pedidos de informação da vereadora <a href="#/v/42">Roberta Lopes (PL)</a>, aprovados na Câmara, perguntaram à Prefeitura se havia dinheiro para a folha até dezembro e para o 13º, por causa dos decretos que, em pouco mais de um mês, retiraram R$ 88,4 milhões das dotações que pagam os salários da Saúde. Em 28 de outubro, o Decreto nº 18.051 proibiu novas despesas não obrigatórias para ajustar os gastos ao dinheiro em caixa.</p>
       <p class="sub" style="margin-bottom:0">Fontes: pautas oficiais da Câmara, decretos do Diário Oficial do Município lidos pelo Radar e ${Q.fontes.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(", ")}.</p>
     </div>`;
+}
+
+// Realocações por portaria do secretário da Fazenda (art. 23 da LDO): mudam o orçamento sem decreto e fora do limite.
+function blocoRealocacoes(D, ano) {
+  const R = D.realocacoes, A = R && R.anos && R.anos[ano];
+  if (!A || !A.n) return "";
+  const el = A.por_tipo.elemento || [0, 0], mod = A.por_tipo.modalidade || [0, 0];
+  const saldoE = (A.elementos || []).map(e => ({...e, s: e.ganhou - e.perdeu}));
+  const mxE = Math.max(...saldoE.map(e => Math.abs(e.s)), 1);
+  const dea = saldoE.find(e => e.cod === "92");
+  const linhaE = e => `<div class="tp-linha"><div class="tp-tit"><b>${esc(e.nome)}</b><span>${e.s > 0 ? "+" : "−"}${reais(Math.abs(e.s))}</span></div><span class="tp-barra${e.s < 0 ? " neg" : ""}"><i style="width:${100 * Math.abs(e.s) / mxE}%"></i></span></div>`;
+  const cartao = x => `<div class="alerta-card"><div class="ac-topo"><span class="ac-tipo">Portaria ${esc(x.num || "")}-SF · ${dataBR(x.d)}${x.orgaos && x.orgaos.length ? ` · ${esc(x.orgaos.join(", "))}` : ""}</span><span class="ac-valor">${reais(x.v)}</span></div>
+      ${x.de && x.de.length ? `<p><b>Saiu de:</b> ${x.de.map(([n, v]) => `${esc(n)} (${reais(v)})`).join("; ")}</p>` : ""}
+      ${x.para && x.para.length ? `<p><b>Foi para:</b> ${x.para.map(([n, v]) => `${esc(n)} (${reais(v)})`).join("; ")}</p>` : ""}
+      ${x.acoes && x.acoes.length ? `<small class="sub">Ações: ${esc(x.acoes.join("; "))}</small>` : ""}
+      <div class="ag-bt"><a href="${D.link_ato}${x.id}" target="_blank" rel="noopener">ver no Diário Oficial</a></div></div>`;
+  return `
+    <h2>Mudanças por portaria, fora do limite</h2>
+    <div class="info">Além dos decretos da prefeita, o secretário da Fazenda também muda o orçamento por <b>portaria</b>, com base no art. 23 da Lei de Diretrizes Orçamentárias. Essas mudanças não contam como crédito adicional: não precisam de decreto e <b>não entram no limite de suplementação</b> aprovado pela Câmara. Elas trocam o tipo de gasto dentro da mesma ação, sem mudar o valor total. Na lei de 2026, o artigo fala só em trocar a modalidade de aplicação. Em 1º de dezembro de 2026, a Câmara aprovou a Mensagem 4742/2026, que mudou esse artigo; a proposta da LDO de 2027 inclui também a troca de elemento de despesa (por exemplo, de serviços para salários) e de função e subfunção.</div>
+    <div class="faixa-nums">
+      <div><b>${reais(A.valor)}</b><span>mudados por ${fmt(A.n)} portarias em ${ano}</span></div>
+      <div><b>${reais(el[1])}</b><span>em ${fmt(el[0])} portarias que trocaram o elemento de despesa</span></div>
+      ${mod[0] ? `<div><b>${reais(mod[1])}</b><span>em ${fmt(mod[0])} que trocaram só a modalidade</span></div>` : ""}
+    </div>
+    ${dea && dea.s > 1e6 ? `<p><b>Contas de anos anteriores.</b> Em ${ano}, ${reais(dea.s)} foram realocados por portaria para pagar <b>despesas de exercícios anteriores</b>: gastos de anos passados que não foram registrados (empenhados) no ano em que aconteceram e acabam pagos com o orçamento do ano seguinte. A lei permite, mas um volume alto mostra contas que ficaram para trás.</p>` : ""}
+    <h3>Que tipo de gasto ganhou e perdeu</h3>
+    <p class="sub">Saldo por elemento de despesa: o que entrou menos o que saiu nas portarias de ${ano}.</p>
+    ${saldoE.slice(0, 12).map(linhaE).join("")}
+    <details class="tp-det"><summary>As maiores portarias de ${ano}</summary>
+      ${R.maiores.filter(x => x.d.startsWith(ano)).slice(0, 15).map(cartao).join("")}
+    </details>
+    <details class="tp-det"><summary>As mais recentes</summary>
+      ${R.recentes.filter(x => x.d.startsWith(ano)).slice(0, 10).map(cartao).join("")}
+    </details>
+    <p class="sub">O Radar leu ${fmt(R.lidas)} de ${fmt(R.total)} portarias de realocação publicadas no Diário Oficial; ${fmt(A.conferidas)} de ${fmt(A.n)} de ${ano} têm as contas conferidas (a soma do que saiu bate com a do que entrou). Os nomes dos tipos de gasto foram simplificados a partir da classificação oficial da despesa.</p>`;
 }
 
 async function pgCreditos(ano) {
@@ -1255,6 +1290,7 @@ async function pgCreditos(ano) {
     <h2>Órgãos que mais perderam</h2>${perdeu.map(linhaS).join("") || '<p class="sub">Nenhum.</p>'}
     <p class="sub">Baseado em ${fmt(A.conferidos)} de ${fmt(A.n)} decretos de ${ano}, os que o Radar já leu por inteiro e cujas contas batem com o valor do decreto. A fonte do dinheiro vem de ${fmt(A.lidos)} decretos lidos.</p>` :
     `<div class="info">O Radar está lendo o texto completo de cada decreto (${fmt(A.lidos || 0)} de ${fmt(A.n)} de ${ano} lidos até agora) para mostrar de onde o dinheiro saiu e para qual órgão foi. Essa parte aparece aqui quando a maioria estiver conferida.</div>`}
+    ${blocoRealocacoes(D, ano)}
     <h2>Mês a mês</h2>
     <div class="tp-meses">${A.meses.map(([m, v]) => `<div class="tp-mes"><span class="tp-col" title="${reais(v)}"><i class="p" style="height:${100 * v / mx}%;left:15%;right:15%"></i></span><small>${NOMES_MES[+m - 1]}</small></div>`).join("")}</div>
     <h2>Os maiores decretos</h2>

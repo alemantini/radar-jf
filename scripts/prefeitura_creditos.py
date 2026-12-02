@@ -53,7 +53,7 @@ def num(s):
 def bonito(s):
     s = re.sub(r"\s+", " ", s).strip(" -–")
     pequenas = {"de", "da", "do", "das", "dos", "e", "a", "o", "para", "com", "em"}
-    siglas = {"jf", "ctr", "sus", "amac", "emcasa", "demlurb", "funalfa", "procon", "settra", "cesama", "jfprev", "pjf", "ug"}
+    siglas = {"jf", "ctr", "sus", "amac", "emcasa", "demlurb", "funalfa", "procon", "settra", "cesama", "jfprev", "pjf", "ug", "rh"}
     out = []
     for i, w in enumerate(s.lower().split()):
         out.append(w.upper() if w.strip("()-/") in siglas else w if (i and w in pequenas) else w[:1].upper() + w[1:])
@@ -165,6 +165,149 @@ def coletar(minutos, amostra=None):
     return cache, lista
 
 
+# ---------------- realocações por portaria da Secretaria da Fazenda ----------------
+# O art. 23 da LDO diz que algumas mudanças no orçamento "não serão consideradas créditos adicionais":
+# são feitas por portaria do secretário da Fazenda, sem decreto da prefeita e fora do limite de
+# suplementação. Na LDO 2026 o artigo cita só a modalidade de aplicação; a Mensagem 4742/2026, aprovada
+# em 01/12/2026, mudou esse artigo. O Radar lê as portarias para mostrar esse dinheiro também.
+CACHE_REAL = RAIZ / "data" / "cache" / "realocacoes.json"
+ELEMENTOS = {
+    "01": "Aposentadorias e reformas", "03": "Pensões", "04": "Contratação por tempo determinado", "08": "Benefícios assistenciais e previdenciários",
+    "11": "Salários dos servidores (vencimentos)", "13": "Encargos patronais", "14": "Diárias", "16": "Outras despesas variáveis de pessoal",
+    "21": "Juros da dívida", "22": "Outros encargos da dívida", "30": "Material de consumo", "31": "Premiações e prêmios",
+    "32": "Material para distribuição gratuita", "33": "Passagens e locomoção", "35": "Serviços de consultoria",
+    "36": "Serviços de pessoas físicas", "37": "Terceirização de mão de obra", "39": "Serviços de empresas (terceiros)",
+    "40": "Serviços de tecnologia da informação", "41": "Contribuições", "42": "Auxílios", "43": "Subvenções sociais",
+    "45": "Subvenções econômicas", "46": "Auxílio-alimentação", "47": "Tributos e contribuições", "48": "Auxílio financeiro a pessoas",
+    "51": "Obras e instalações", "52": "Equipamentos e material permanente", "61": "Compra de imóveis",
+    "91": "Sentenças judiciais", "92": "Contas de anos anteriores (despesas de exercícios anteriores)", "93": "Indenizações e restituições",
+    "94": "Indenizações trabalhistas", "96": "Ressarcimento de pessoal requisitado", "97": "Aporte para o regime de previdência", "99": "Outras",
+}
+MODALIDADES = {"90": "aplicação direta", "91": "entre órgãos da própria Prefeitura", "50": "repasse a entidades sem fins lucrativos",
+               "60": "repasse a empresas privadas", "71": "consórcios públicos", "94": "aplicação direta (entre órgãos)", "30": "repasse ao Estado"}
+UGR = re.compile(r"((?:[A-ZÀ-Ú][A-ZÀ-Ú0-9ºª/\-\.,()?]*\s){1,16}?)R\$\s(.*?)Total Unidade\s([\d\.]+,\d{2})")
+LINHA_R = re.compile(r"(\d{6})\s(\d{2}\.\d{3}\.\d{4}\.\d{4})\s(.*?)\s(\d{7})\s(\d\.\d\.\d{2}\.\d{2})\s([\d\.]+,\d{2})")
+
+
+def linhas_realoc(trecho):
+    """[[órgão, ação, natureza, valor]] de um artigo da portaria."""
+    out = []
+    for m in UGR.finditer(trecho):
+        nome = re.sub(r"^(?:Art\. \d+º?|.*?(?:Município|dotação\(ões\)):)\s*", "", m.group(1).strip())
+        for l in LINHA_R.finditer(m.group(2)):
+            out.append([bonito(nome), l.group(3).strip(), l.group(5), num(l.group(6))])
+    return out
+
+
+def interpretar_portaria(texto):
+    t = texto[texto.find("PORTARIA"):] if "PORTARIA" in texto else texto
+    m_valor = re.search(r"no valor de R\$\s?([\d\.]+,\d{2})", t)
+    a1, a2, a3 = (re.search(r"Art\. %d" % i, t) for i in (1, 2, 3))
+    para = linhas_realoc(t[a1.start():a2.start()]) if a1 and a2 else []
+    de = linhas_realoc(t[a2.start():a3.start() if a3 else a2.start() + 8000]) if a2 else []
+    n = re.search(r"PORTARIA N[º°o]\s*([\d\.]+)\s*-\s*SF", t)
+    return {"num": n.group(1) if n else "", "valor": num(m_valor.group(1)) if m_valor else None, "para": para, "de": de}
+
+
+def portarias_de_realocacao():
+    atos = []
+    for f in sorted(ATOS.glob("20*.json")):
+        for a in json.loads(f.read_text(encoding="utf-8")).values():
+            t = sa(a.get("texto"))
+            if str(a.get("tipo", "")).startswith("Portaria") and "realocac" in t and "art. 23" in t and "diretrizes orcamentarias" in t:
+                atos.append(a)
+    return sorted(atos, key=lambda a: (a["data"], a["id"]))
+
+
+def coletar_realocacoes(minutos):
+    cache = json.loads(CACHE_REAL.read_text(encoding="utf-8")) if CACHE_REAL.exists() else {}
+    lista = portarias_de_realocacao()
+    faltam = [a for a in lista if str(a["id"]) not in cache]
+    print(f"Realocações: {len(lista)} portarias no Diário Oficial, {len(cache)} já lidas, {len(faltam)} a ler")
+    sessao, ini, erros = requests.Session(), time.time(), 0
+    for a in faltam:
+        if (time.time() - ini) / 60 > minutos:
+            print("Realocações: tempo desta rodada acabou; o resto fica para a próxima")
+            break
+        try:
+            texto = texto_do_ato(sessao, a["id"])
+        except Exception as e:
+            erros += 1
+            print("  erro", a["id"], e, file=sys.stderr)
+            if "403" in str(e) or erros >= 10:
+                break
+            time.sleep(10)
+            continue
+        erros = 0
+        d = interpretar_portaria(texto)
+        d.update({"id": a["id"], "data": a["data"]})
+        cache[str(a["id"])] = d
+        time.sleep(PAUSA)
+    CACHE_REAL.parent.mkdir(parents=True, exist_ok=True)
+    CACHE_REAL.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
+    return cache, lista
+
+
+def resumo_realocacoes(cache, lista):
+    anos = defaultdict(lambda: {"n": 0, "lidas": 0, "conferidas": 0, "valor": 0.0, "por_tipo": defaultdict(lambda: [0, 0.0]),
+                                "meses": defaultdict(float), "elem": defaultdict(lambda: [0.0, 0.0]), "orgaos": defaultdict(lambda: [0.0, 0.0])})
+    itens = []
+    for a in lista:
+        d = cache.get(str(a["id"]))
+        if not d or not d.get("valor"):
+            continue
+        A = anos[a["data"][:4]]
+        A["n"] += 1
+        A["lidas"] += 1
+        A["valor"] += d["valor"]
+        A["meses"][a["data"][5:7]] += d["valor"]
+        ok = d["para"] and d["de"] and abs(sum(x[3] for x in d["para"]) - d["valor"]) < 1 and abs(sum(x[3] for x in d["de"]) - d["valor"]) < 1
+        if not ok:
+            itens.append({"id": a["id"], "d": a["data"], "num": d["num"], "v": round(d["valor"], 2), "tipo": "nao_conferida", "mov": []})
+            continue
+        A["conferidas"] += 1
+
+        def soma(ls, chave):
+            r = defaultdict(float)
+            for x in ls:
+                r[chave(x)] += x[3]
+            return {k: round(v, 2) for k, v in r.items()}
+        muda_elem = soma(d["para"], lambda x: x[2][:4] + x[2][7:]) != soma(d["de"], lambda x: x[2][:4] + x[2][7:])
+        muda_mod = soma(d["para"], lambda x: x[2][4:6]) != soma(d["de"], lambda x: x[2][4:6])
+        tipo = "elemento" if muda_elem else "modalidade" if muda_mod else "outro"
+        A["por_tipo"][tipo][0] += 1
+        A["por_tipo"][tipo][1] += d["valor"]
+        for x in d["para"]:
+            A["elem"][x[2][7:]][0] += x[3]
+            A["orgaos"][x[0]][0] += x[3]
+        for x in d["de"]:
+            A["elem"][x[2][7:]][1] += x[3]
+            A["orgaos"][x[0]][1] += x[3]
+        # o que mudou, em linguagem simples: "de" e "para" pelo elemento (ou modalidade) de despesa
+        def rotulo(x):
+            e = ELEMENTOS.get(x[2][7:], "elemento " + x[2][7:])
+            return e if tipo != "modalidade" else f"{e} ({MODALIDADES.get(x[2][4:6], 'modalidade ' + x[2][4:6])})"
+        mov_de, mov_para = soma(d["de"], rotulo), soma(d["para"], rotulo)
+        itens.append({"id": a["id"], "d": a["data"], "num": d["num"], "v": round(d["valor"], 2), "tipo": tipo,
+                      "orgaos": sorted({x[0] for x in d["para"] + d["de"]})[:4],
+                      "acoes": sorted({x[1] for x in d["para"]})[:3],
+                      "de": sorted(([k, v] for k, v in mov_de.items() if mov_para.get(k, 0) < v - 0.5), key=lambda x: -x[1])[:4],
+                      "para": sorted(([k, v] for k, v in mov_para.items() if mov_de.get(k, 0) < v - 0.5), key=lambda x: -x[1])[:4]})
+    saida = {}
+    for ano, A in sorted(anos.items()):
+        elem = [{"cod": k, "nome": ELEMENTOS.get(k, "Elemento " + k), "ganhou": round(g, 2), "perdeu": round(p, 2)}
+                for k, (g, p) in A["elem"].items() if abs(g - p) > 1]
+        elem.sort(key=lambda e: -abs(e["ganhou"] - e["perdeu"]))
+        org = [{"orgao": k, "ganhou": round(g, 2), "perdeu": round(p, 2)} for k, (g, p) in A["orgaos"].items() if abs(g - p) > 1]
+        org.sort(key=lambda e: -abs(e["ganhou"] - e["perdeu"]))
+        saida[ano] = {"n": A["n"], "conferidas": A["conferidas"], "valor": round(A["valor"], 2),
+                      "por_tipo": {k: [v[0], round(v[1], 2)] for k, v in A["por_tipo"].items()},
+                      "meses": [[m, round(v, 2)] for m, v in sorted(A["meses"].items())],
+                      "elementos": elem[:16], "orgaos": org[:16]}
+    return {"total": len(lista), "lidas": sum(1 for a in lista if str(a["id"]) in cache), "anos": saida,
+            "maiores": sorted(itens, key=lambda x: -x["v"])[:60], "recentes": sorted(itens, key=lambda x: (x["d"], x["id"]), reverse=True)[:30]}
+
+
 # ---------------- orçamento por área (Siconfi) ----------------
 def orcamento_por_funcao(ano):
     for bim in range(6, 0, -1):
@@ -200,7 +343,7 @@ def orcamento_por_funcao(ano):
 
 
 # ---------------- resumo para o site ----------------
-def gerar(cache, lista):
+def gerar(cache, lista, realoc=None):
     anos = defaultdict(lambda: {"n": 0, "lidos": 0, "conferidos": 0, "valor": 0.0, "por_tipo": defaultdict(lambda: [0, 0.0]), "fontes": defaultdict(float),
                                 "ganhou": defaultdict(float), "perdeu": defaultdict(float), "meses": defaultdict(float)})
     decretos = []
@@ -257,6 +400,10 @@ def gerar(cache, lista):
              "anos": saida_anos, "orcamento": orc,
              "maiores": sorted(decretos, key=lambda x: -x["v"])[:60],
              "recentes": sorted(decretos, key=lambda x: x["d"], reverse=True)[:30]}
+    if realoc:
+        saida["realocacoes"] = resumo_realocacoes(*realoc)
+        for ano, R in saida["realocacoes"]["anos"].items():
+            print(f"Realocações {ano}: {R['n']} portarias, R$ {R['valor'] / 1e6:.1f} mi; por tipo {R['por_tipo']}")
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for ano, A in saida_anos.items():
@@ -268,8 +415,14 @@ def main():
     ap.add_argument("--minutos", type=float, default=12)
     ap.add_argument("--amostra", type=int)
     args = ap.parse_args()
+    ini = time.time()
     cache, lista = coletar(args.minutos, args.amostra)
-    gerar(cache, lista)
+    try:
+        realoc = coletar_realocacoes(max(1.0, args.minutos - (time.time() - ini) / 60))
+    except Exception as e:  # as portarias são um extra: se falharem, os decretos saem do mesmo jeito
+        print("Realocações: erro", e, file=sys.stderr)
+        realoc = None
+    gerar(cache, lista, realoc)
 
 
 if __name__ == "__main__":
