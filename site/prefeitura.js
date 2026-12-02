@@ -573,6 +573,7 @@ async function rotaPrefeitura(p) {
   if (sub === "pac") return pgPac();
   if (sub === "polemicos") return pgPolemicos();
   if (sub === "tablets") return pgTablets();
+  if (sub === "saude") return pgSaude();
   return pgPrefInicio();
 }
 
@@ -1887,4 +1888,149 @@ function pgTablets() {
       <a href="#/prefeitura/polemicos">outros gastos que deram o que falar</a>
     </div>
     <p class="sub fonte-linha">Fontes: documentos do Pregão Eletrônico 110/2025 publicados pela Prefeitura no Portal Nacional de Contratações Públicas e no Portal de Compras Públicas; arquivo de despesas de 2026 do ${fonteLink("Portal da Transparência")} (até 19/11/2026); cadastro de CNPJ da Receita Federal; Diário Oficial do Ministério Público de Minas Gerais; Acessa.com. Os pontos acima são o que os documentos mostram; a Prefeitura pode ter explicações que não foram publicadas.</p>`;
+}
+
+
+// Saúde de JF: siga o dinheiro (prévia). Números fixos conferidos em 01/12/2026.
+// Fontes: SIOPS (RREO Anexo 12), Fundo Nacional de Saúde, arquivos de despesas da PJF, atas do CMS, MPMG e imprensa.
+const SAUDE = {
+  anos: ["2023", "2024", "2025", "2026*"],
+  proprio: [323.5, 259.1, 298.2, 275.7], uniao: [467.7, 540.3, 607.6, 596.7], estado: [140.6, 199.4, 198.4, 156.6],
+  pct: [25.35, 18.47, 19.19, 20.41],
+  total: [871.9, 1107.1, 1159.0, 1315.7],
+  sub: [["Hospitais, especialidades e urgência", 1003.9], ["Atenção básica (postos de saúde)", 160.0], ["Administração e outras", 103.7], ["Vigilância epidemiológica", 32.6], ["Remédios e insumos (suporte terapêutico)", 11.4], ["Vigilância sanitária", 4.1]],
+  dea: [["2023", 43.7, 8.4], ["2024", 87.6, 14.1], ["2025", 97.5, 8.4], ["2026*", 129.3, null]],
+  hosp: [["Hospital e Maternidade Therezinha de Jesus (HMTJ)", 138778283, 1111048, 16722994], ["Santa Casa de Misericórdia", 99474912, 1853959, 21533487], ["Hospital São Vicente de Paulo (HSVP)", 60485225, 3684762, 8631844], ["IBG Saúde (Hospital João Felício)", 53744923, 6430617, 10038112], ["HU/UFJF (Ebserh)", 53199281, 4987588, 1508791], ["Ascomcer", 53005394, 2980765, 13132116], ["Hospital Ana Nery", 30296927, 890248, 2447949], ["Instituto Oncológico", 27327215, 2176491, 5603654], ["Hospital Evandro Ribeiro", 24771175, 299382, 4271595], ["Hospital Regional João Penido (Fhemig)", 8339718, 2496511, 4444310], ["DaVita (hemodiálise)", 7828938, 1743478, 2212603]],
+};
+
+function pgSaude() {
+  const S = SAUDE;
+  const lk = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const ofi = `<span class="sd-selo of">documento oficial</span>`, imp = `<span class="sd-selo im">imprensa</span>`;
+  const auditor = (txt) => `<details class="sd-aud"><summary>${ic("lupa")} Olhar de auditor</summary>${txt}</details>`;
+  const cap = (n, t) => `<h2 class="sd-cap"><span>${n}</span>${t}</h2>`;
+  const ATA = (a, f) => `https://www.pjf.mg.gov.br/conselhos/cms/reunioes/atas/${a}/arquivos/${f}`;
+  const mxT = Math.max(...S.total);
+  const barras = S.anos.map((a, i) => { const tot = S.proprio[i] + S.uniao[i] + S.estado[i];
+    return `<div class="sd-ano"><div class="sd-pilha" style="height:${100 * tot / mxT}%">
+      <i class="es" style="flex:${S.estado[i]}" title="Estado: R$ ${S.estado[i]} mi"></i><i class="un" style="flex:${S.uniao[i]}" title="União: R$ ${S.uniao[i]} mi"></i><i class="pr" style="flex:${S.proprio[i]}" title="Prefeitura: R$ ${S.proprio[i]} mi"></i></div>
+      <small><b>${a}</b><br>R$ ${Math.round(tot)} mi</small></div>`; }).join("");
+  const subTot = S.sub.reduce((x, y) => x + y[1], 0);
+  const mxD = Math.max(...S.dea.map(d => d[1]));
+  const mxH = S.hosp[0][1];
+  app.innerHTML = `
+  <style>
+    .sd-cap{display:flex;gap:10px;align-items:center;margin-top:28px}.sd-cap span{background:var(--verde);color:#fff;border-radius:50%;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+    .sd-selo{font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;margin-left:6px;white-space:nowrap}.sd-selo.of{background:var(--verde-claro);color:var(--verde)}.sd-selo.im{background:#eee;color:#555}
+    .sd-aud{background:var(--azul-claro);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}.sd-aud summary{cursor:pointer;font-weight:700;color:var(--azul)}.sd-aud svg{width:16px;height:16px;vertical-align:-3px}
+    .sd-big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.sd-big div{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 2px rgba(11,37,69,.1)}.sd-big b{display:block;font-size:24px;color:var(--verde)}.sd-big .alerta b{color:#c0392b}
+    .sd-graf{display:flex;gap:12px;align-items:flex-end;height:220px;margin:12px 0}.sd-ano{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}.sd-pilha{width:70%;max-width:60px;display:flex;flex-direction:column;border-radius:8px 8px 0 0;overflow:hidden}.sd-pilha i{display:block}
+    .sd-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.sd-leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+    .pr{background:#0f6b4b}.un{background:#3b7dd8}.es{background:#f2b705}
+    .sd-termo{display:flex;gap:8px;margin:10px 0}.sd-termo div{flex:1;text-align:center;font-size:13px}.sd-termo .tb{height:120px;background:#eee;border-radius:20px;position:relative;width:28px;margin:0 auto 4px;overflow:hidden}.sd-termo .tb i{position:absolute;left:0;right:0;bottom:0;background:#0f6b4b}.sd-termo .tb em{position:absolute;left:0;right:0;bottom:${100 * 15 / 30}%;border-top:2px dashed #c0392b}
+    .sd-fluxo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;font-size:14px}.sd-fluxo div{background:#fff;border:2px solid var(--verde);border-radius:12px;padding:8px 10px;text-align:center;flex:1;min-width:110px}.sd-fluxo div.trava{border-color:#c0392b;background:#fdecea}.sd-fluxo span{font-size:20px;color:#888}
+    .sd-placar td,.sd-placar th{padding:6px;border-bottom:1px solid var(--linha);font-size:14px;text-align:left}.sd-placar .ok{color:var(--verde);font-weight:700}.sd-placar .no{color:#c0392b;font-weight:700}.sd-placar .meio{color:#a06c00;font-weight:700}
+    .sd-pares{display:flex;gap:10px;align-items:flex-end;height:180px;margin:12px 0}.sd-pares>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;text-align:center}.sd-pares .dup{display:flex;gap:3px;align-items:flex-end;height:100%;width:100%;justify-content:center}.sd-pares .dup i{width:40%;max-width:26px;border-radius:5px 5px 0 0}
+  </style>
+  <h1>Saúde de JF: siga o dinheiro</h1>
+  <p class="sub">De onde vem, para onde vai e onde trava o dinheiro da saúde pública de Juiz de Fora. Cada número tem fonte; abra "Olhar de auditor" para ver a regra da lei e o que ainda precisa ser explicado.</p>
+  <div class="aviso-forte"><b>Prévia</b> em revisão. Números conferidos em 01/12/2026; 2026 vai até outubro (SIOPS) ou 19/11 (despesas da Prefeitura).</div>
+
+  ${cap(1, "Em 30 segundos")}
+  <div class="sd-big">
+    <div><b>R$ 1,32 bi</b>gasto com saúde em 2026 (empenhado até outubro) ${ofi}</div>
+    <div><b>21%</b>desse gasto saiu do caixa da Prefeitura; o resto veio da União e do Estado ${ofi}</div>
+    <div><b>R$ 673 mi</b>repassados pelo Fundo Nacional de Saúde de janeiro a novembro de 2026, mais que em 2025 inteiro ${ofi}</div>
+    <div class="alerta"><b>R$ 43,4 mi</b>em repasses atrasados aos hospitais reconhecidos pela Prefeitura em outubro, segundo o Ministério Público ${ofi}</div>
+  </div>
+
+  ${cap(2, "De onde vem o dinheiro")}
+  <p>Quase quatro de cada cinco reais da saúde de Juiz de Fora vêm de fora: do Ministério da Saúde (União) e do Governo de Minas (Estado). O dinheiro do Estado entra sempre bem abaixo do previsto no orçamento: de 60% a 76% do esperado.</p>
+  <div class="sd-graf">${barras}</div>
+  <div class="sd-leg"><span style="--c:#0f6b4b">Prefeitura (recursos próprios)</span><span style="--c:#3b7dd8">União (SUS federal)</span><span style="--c:#f2b705">Estado (SUS estadual)</span></div>
+  <p class="sub">As barras somam o dinheiro próprio e os repasses do SUS. O gasto total é maior porque inclui outras fontes, como emendas, convênios e saldos de anos anteriores. 2026 vai até outubro. ${ofi}</p>
+  <h3>O mínimo da lei: 15%</h3>
+  <p>A Constituição obriga a Prefeitura a aplicar pelo menos 15% dos impostos e transferências que recebe em saúde. Juiz de Fora cumpre, mas caiu de 25% para 18% em 2024.</p>
+  <div class="sd-termo">${S.anos.map((a, i) => `<div><div class="tb"><i style="height:${100 * S.pct[i] / 30}%"></i><em></em></div><b>${S.pct[i].toLocaleString("pt-BR")}%</b><br>${a}</div>`).join("")}</div>
+  <p class="sub">Linha vermelha tracejada: o mínimo de 15%. Em 2023 a Prefeitura aplicou R$ 321 milhões próprios; em 2024, R$ 257 milhões (20% a menos), mesmo com a receita maior.</p>
+  ${auditor(`<p><b>Regra:</b> Constituição, art. 198, e Lei Complementar 141/2012, art. 7º (municípios: mínimo de 15% da receita de impostos e transferências constitucionais).</p><p><b>O que olhar:</b> a queda de 2024 não é ilegal, mas mostra a Prefeitura dependendo mais do dinheiro de fora. Nas atas do Conselho de Saúde, o orçamento de 2025 previa aplicar só 15,82%, quase no mínimo, e foi reprovado pelo Conselho.</p><p>Fontes: ${lk("http://siops.datasus.gov.br/consleirespfiscal.php", "SIOPS, RREO Anexo 12")} · ${lk("https://consultafns.saude.gov.br/recursos/consulta-consolidada/repasse-bloco?page=1&count=50&ano=2025&sgUf=MG&coMunicipioIbge=313670", "Fundo Nacional de Saúde")}</p>`)}
+
+  ${cap(3, "Para onde vai")}
+  <p>Três de cada quatro reais vão para hospitais, especialistas, exames e urgência. Os postos de saúde (atenção básica) ficam com 12%.</p>
+  ${S.sub.map(([t, v]) => `<div class="tp-linha"><div class="tp-tit"><b>${t}</b><span>R$ ${v.toLocaleString("pt-BR")} mi · ${Math.round(100 * v / subTot)}%</span></div><span class="tp-barra"><i style="width:${100 * v / S.sub[0][1]}%"></i></span></div>`).join("")}
+  <p class="sub">Despesa empenhada com saúde em 2026, até outubro, por área (SIOPS). ${ofi}</p>
+
+  ${cap(4, "O caminho até o hospital (e onde trava)")}
+  <div class="sd-fluxo"><div>Ministério da Saúde e Governo de Minas</div><span>→</span><div>Fundo Municipal de Saúde</div><span>→</span><div class="trava">Liberação do pagamento pela Fazenda</div><span>→</span><div>Hospitais e clínicas</div></div>
+  <p>O dinheiro do SUS chega ao Fundo Municipal de Saúde, mas o pagamento aos hospitais depende da programação financeira da Prefeitura. Desde 2024 os hospitais reclamam de atraso.</p>
+  ${[["04/12/2024", "Hospitais avisam no Conselho de Saúde que os pagamentos \"poderão ocorrer em até 60 dias\"; a regra municipal manda pagar no dia 20. O Conselho aprova representações ao MP, TCE, TCU e auditoria do SUS.", lk(ATA(2024, "ext_19_11.pdf").replace("ext_19_11", "ext_04_12"), "ata") + ofi],
+     ["abr/2026", "Decreto 17.761 passa o controle financeiro da Saúde para a Secretaria da Fazenda. O MP recomenda revogar; o decreto é revogado em junho.", lk("https://www.acessa.com/cidade/2026/06/330828-juiz-de-fora-revoga-decreto-que-transferia-gestao-financeira-da-saude-para-a-fazenda.html", "Acessa.com") + imp],
+     ["jul a set/2026", "Santa Casa chega a R$ 15 milhões em repasses pendentes; o HMTJ, a R$ 16,5 milhões, e restringe hemodiálise e UTI.", lk("https://www.acessa.com/cidade/2026/09/340692-sindisaude-aciona-mpmg-por-atrasos-da-prefeitura-em-repasses-do-sus-a-hospitais-de-juiz-de-fora.html", "Acessa (Santa Casa)") + " · " + lk("https://www.acessa.com/cidade/2026/10/341800-hospital-maternidade-therezinha-de-jesus-restringe-atendimentos-por-falta-de-repasses-de-rs164-milhoes-em-juiz-de-fora.html", "Acessa (HMTJ)") + imp],
+     ["08/10/2026", "Mediação do Ministério Público: a Prefeitura reconhece R$ 43,4 milhões em atraso e promete pagar, incluindo R$ 17,2 milhões de emendas que já estavam disponíveis.", lk("https://www.mpmg.mp.br/portal/menu/comunicacao/noticias/apos-intermediacao-do-mpmg-municipio-de-juiz-de-fora-apresenta-plano-para-regularizar-repasses-financeiros-a-servicos-de-saude-2C9F8AA6A113ED0F01A11D75D8667BF0-00.shtml", "MPMG") + ofi],
+     ["02/10 e 10/11/2026", "Hospitais fazem paralisações parciais por falta de repasse.", lk("https://tribunademinas.com.br/noticias/politica/10-11-2026/prefeitura-anuncia-pagamento-de-r-17-milhoes-apos-paralisacao-parcial-de-hospitais-em-jf.html", "Tribuna") + imp],
+     ["23/11/2026", "O Ministério Público entra na Justiça (ação civil pública) para garantir os repasses e proibir que o pagamento dependa da programação financeira.", lk("https://www.mpmg.mp.br/portal/menu/comunicacao/noticias/mpmg-ajuiza-acao-para-garantir-repasses-a-hospitais-do-sus-em-juiz-de-fora.shtml", "MPMG") + ofi],
+     ["out e nov/2026", "A Câmara abre duas CPIs da Saúde: uma das emendas e outra dos repasses aos hospitais desde 2023.", lk("https://tribunademinas.com.br/noticias/politica/01-12-2026/camara-de-jf-instaura-segunda-cpi-da-saude-para-investigar-repasses-a-hospitais.html", "Tribuna") + imp]
+    ].map(([d, t, f]) => `<div class="ag-item"><div class="ag-tx"><small class="sub">${d}</small><p>${t}</p><small>${f}</small></div></div>`).join("")}
+  ${auditor(`<p><b>Regra:</b> Lei Complementar 141/2012 (o dinheiro do SUS deve ser movimentado pelo Fundo de Saúde e usado na finalidade) e Lei 8.080/1990. A Lei 14.133/2021, art. 141, exige pagar na ordem cronológica.</p><p><b>O que pedir:</b> a data em que cada repasse federal entrou no Fundo e a data em que cada hospital foi pago, mês a mês. Se o dinheiro fica parado no caixa enquanto o hospital espera, isso precisa de explicação.</p>`)}
+
+  ${cap(5, "Contas do ano passado")}
+  <p>Quando um serviço é feito num ano e só registrado e pago no ano seguinte, ele aparece como "despesa de exercícios anteriores". No Fundo Municipal de Saúde, esse valor triplicou desde 2023. Já as dívidas registradas formalmente para o ano seguinte (restos a pagar) ficaram pequenas.</p>
+  <div class="sd-pares">${S.dea.map(([a, v, rp]) => `<div><div class="dup"><i style="height:${100 * v / mxD}%;background:#c0392b" title="R$ ${v} mi"></i>${rp != null ? `<i style="height:${100 * rp / mxD}%;background:#999" title="R$ ${rp} mi"></i>` : ""}</div><b>${a}</b>R$ ${v.toLocaleString("pt-BR")} mi${rp != null ? `<br><span class="sub">restos a pagar: R$ ${rp.toLocaleString("pt-BR")} mi</span>` : ""}</div>`).join("")}</div>
+  <div class="sd-leg"><span style="--c:#c0392b">Contas de anos anteriores pagas no ano</span><span style="--c:#999">Restos a pagar inscritos no ano anterior (dinheiro próprio na saúde)</span></div>
+  <p class="sub">Em 2026 (até 19/11), as maiores: Santa Casa R$ 21,5 mi, HMTJ R$ 16,7 mi, Ascomcer R$ 13,1 mi, IBG Saúde R$ 10,0 mi. Fontes: arquivos de despesas da Prefeitura e SIOPS. ${ofi}</p>
+  ${auditor(`<p><b>Regra:</b> a Lei 4.320/1964 (art. 60) proíbe despesa sem empenho prévio; o art. 37 permite pagar contas de anos anteriores só em casos específicos. A LC 141, art. 24, controla os restos a pagar da saúde.</p><p><b>Por que importa:</b> se o serviço é prestado sem empenho e pago no ano seguinte, a dívida não aparece nas contas do ano em que existiu. <b>Isto é um sinal, não uma prova:</b> é preciso ver os processos de reconhecimento de dívida.</p>`)}
+
+  ${cap(6, "Quem recebe e quem está esperando")}
+  <p>Quanto a Prefeitura pagou em 2026 a cada hospital e quanto ainda deve de serviço que ela mesma já conferiu (liquidado e não pago), até 19/11.</p>
+  ${S.hosp.map(([n, p, g, d]) => `<div class="tp-linha"><div class="tp-tit"><b>${n}</b><span>${reais(p)} pagos</span></div><span class="tp-barra"><i style="width:${100 * p / mxH}%"></i></span><small class="sub">${g > 0 ? `<b style="color:#c0392b">${reais(g)}</b> conferidos e não pagos · ` : ""}${reais(d)} eram contas de anos anteriores</small></div>`).join("")}
+  <p class="sub">Atenção: a dívida que os hospitais cobram é maior, porque inclui serviços que a Prefeitura ainda nem registrou. Em outubro, o HMTJ dizia ter R$ 16,5 milhões em aberto. Mais detalhes em <a href="#/prefeitura/hospitais">Hospitais</a>. ${ofi}</p>
+
+  ${cap(7, "Quem fiscaliza: o Conselho Municipal de Saúde")}
+  <p>O Conselho reúne usuários, trabalhadores e governo e deve aprovar o orçamento e as prestações de contas da Saúde. As atas mostram votações atrasadas, documentos entregues em cima da hora e um orçamento reprovado.</p>
+  <table class="sd-placar"><thead><tr><th>Data</th><th>O que foi votado</th><th>Resultado</th></tr></thead><tbody>
+  ${[["28/09/2022", "Orçamento 2023", "ok", "Aprovado com material \"finalizado hoje no final da tarde\"", ATA(2022, "ord_28092022.pdf")],
+     ["14/12/2022", "Prestação de contas (RAG) de 2021", "meio", "Aprovada com ressalvas, um ano depois", ATA(2022, "ord14122022.pdf")],
+     ["22/11/2023", "Orçamento 2024", "meio", "Aprovado depois de pedido de vista, com R$ 48 milhões a menos do caixa da Prefeitura", ATA(2023, "ord22-11-23.pdf")],
+     ["19/11/2024", "Orçamento 2025", "no", "Reprovado: 14 contra, 10 a favor (previa aplicar 15,82%)", ATA(2024, "ext_19_11.pdf")],
+     ["11/12/2024", "Relatórios quadrimestrais de 2023 e 2024", "meio", "Aprovados em bloco, com atraso", ATA(2024, "ord_11_12.pdf")],
+     ["27/02/2025", "Prestação de contas (RAG) de 2023", "meio", "Aprovada mais de um ano depois", ATA(2025, "ord-27-02.pdf")],
+     ["11/12/2025", "Orçamento 2026", "meio", "Aprovado com ressalvas, depois de já enviado à Câmara", ATA(2025, "ata-extraordinaria-do-dia-11-12-2025-cms.pdf")],
+     ["28/05/2026", "Prestação de contas (RAG) de 2025", "ok", "Aprovada por unanimidade, sem o parecer da Comissão de Recursos", ATA(2026, "ATA_28-05-2026.pdf")]
+    ].map(([d, t, c, r, u]) => `<tr><td>${d}</td><td>${t}</td><td class="${c}">${r} <a href="${u}" target="_blank" rel="noopener">ata</a></td></tr>`).join("")}
+  </tbody></table>
+  <p><b>O que os gestores disseram:</b></p>
+  <ul>
+    <li>Secretário de Saúde, ao defender o orçamento de 2025: o Conselho "precisa começar a aprender a rosnar. E se rosnar não resolver, precisa aprender a latir" (${lk(ATA(2024, "ext_19_11.pdf"), "ata de 19/11/2024")}).</li>
+    <li>Presidente do Conselho, sobre conversa com a prefeita: "ela falou assim, 'nós temos que aprovar o RAG'" (${lk(ATA(2025, "ord-27-02.pdf"), "ata de 27/02/2025")}).</li>
+    <li>Equipe de planejamento da Saúde, sobre o percentual do orçamento de 2026: "Eu assumo que não é 19,55%, é 16" (${lk(ATA(2025, "ata-extraordinaria-do-dia-11-12-2025-cms.pdf"), "ata de 11/12/2025")}).</li>
+  </ul>
+  ${auditor(`<p><b>Regra:</b> Lei 8.142/1990 (controle social) e LC 141/2012, arts. 36 e 41: o Relatório Anual de Gestão vai ao Conselho até 30 de março do ano seguinte, e o Conselho emite parecer.</p><p><b>O que pedir:</b> as resoluções do Conselho sobre cada relatório e orçamento, e a ata de 29/05/2025 (relatório de 2024), que não está publicada.</p>`)}
+
+  ${cap(8, "Fila e atendimento")}
+  <ul>
+    <li>As reclamações à Ouvidoria por consulta com especialista passaram de 4.269 em 2024 para cerca de 9.250 em 2025, com esperas de até dois anos. A lista de espera de cirurgias fica com os hospitais: "essa listagem não passa pela Prefeitura" (${lk(ATA(2026, "ATA_26-03-26.pdf"), "ata do Conselho, 26/03/2026")}) ${ofi}</li>
+    <li>Fila de 6 a 8 mil cirurgias eletivas no início de 2026 (${lk("https://tribunademinas.com.br/noticias/cidade/05-04-2026/juiz-foranos-relatam-falta-de-medicos-escassez-de-insumos-e-longas-esperas-nas-ubss.html", "Tribuna")}) ${imp}</li>
+    <li>Médicos de UPAs com salário atrasado e habilitações federais vencidas em dezembro de 2026 (${lk("https://tribunademinas.com.br/noticias/cidade/01-12-2026/atraso-no-pagamento-de-medicos-restringe-atendimentos-na-upa-sao-pedro.html", "Tribuna")}) ${imp}</li>
+  </ul>
+
+  ${cap(9, "Dicionário do auditor")}
+  <dl class="sd-dic">
+    <dt>Empenho, liquidação e pagamento</dt><dd>Empenho é reservar o dinheiro; liquidação é conferir que o serviço foi feito; pagamento é o dinheiro sair. "Liquidado e não pago" é dívida já reconhecida.</dd>
+    <dt>MAC</dt><dd>Média e Alta Complexidade: dinheiro federal para hospitais, cirurgias, exames e especialistas.</dd>
+    <dt>FAEC</dt><dd>Dinheiro federal separado para procedimentos específicos, como hemodiálise, transplantes e mutirões de cirurgia.</dd>
+    <dt>ASPS</dt><dd>Ações e Serviços Públicos de Saúde: o que conta para o mínimo de 15%.</dd>
+    <dt>RAG e RDQA</dt><dd>Relatório Anual de Gestão e Relatório Detalhado do Quadrimestre Anterior: as prestações de contas da Saúde ao Conselho e à Câmara.</dd>
+    <dt>Restos a pagar</dt><dd>Despesas de um ano que ficam registradas para pagar no ano seguinte.</dd>
+    <dt>Despesa de exercícios anteriores</dt><dd>Conta de um ano que não foi registrada na época e é paga num ano seguinte.</dd>
+  </dl>
+
+  ${cap(10, "Perguntas sem resposta")}
+  <ul>
+    <li>Em que data cada repasse federal entrou e em que data cada hospital foi pago?</li>
+    <li>Por que as contas de anos anteriores triplicaram, e quais serviços foram prestados sem empenho?</li>
+    <li>Por que cerca de 20% do dinheiro federal para hospitais fica retido em empréstimos e cessão de crédito (R$ 103 milhões em 2026)?</li>
+    <li>Quanto Juiz de Fora recebe para atender pacientes de 94 cidades da região?</li>
+    <li>Onde estão as resoluções do Conselho de Saúde e a ata de 29/05/2025?</li>
+  </ul>
+  <p class="sub fonte-linha">Fontes: ${lk("http://siops.datasus.gov.br/consleirespfiscal.php", "SIOPS (Ministério da Saúde)")}, ${lk("https://consultafns.saude.gov.br/", "Fundo Nacional de Saúde")}, arquivos de despesas do ${fonteLink("Portal da Transparência da Prefeitura")} (2023 a 19/11/2026), ${lk("https://www.pjf.mg.gov.br/conselhos/cms/reunioes/atas/index.php", "atas do Conselho Municipal de Saúde")}, ${lk("https://www.pjf.mg.gov.br/secretarias/ss/instrumento-planejamento/arquivos/rag2025.pdf", "Relatório Anual de Gestão 2025")}, Ministério Público de Minas Gerais e imprensa local (marcada como "imprensa"). Os pontos de atenção são o que os documentos mostram; a Prefeitura pode ter explicações que não foram publicadas.</p>`;
 }
