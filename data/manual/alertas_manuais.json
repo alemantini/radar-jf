@@ -1,5 +1,5 @@
 {
-  "obs": "Sinais apurados à mão a partir da lista de Contratação Direta 2026 do Portal da Transparência (exportada em 28/11/2026), cruzada com os empenhos, o cadastro da Receita e as doações de 2024. Sem nome de pessoa física. Conferir antes de cada mudança. Os sinais do tipo pac foram apurados em 30/11/2026 nos empenhos de 2026 (dados até 19/11/2026).",
+  "obs": "Sinais apurados à mão a partir da lista de Contratação Direta 2026 do Portal da Transparência (exportada em 28/11/2026), cruzada com os empenhos, o cadastro da Receita e as doações de 2024. Sem nome de pessoa física. Conferir antes de cada mudança. Os sinais do tipo pac foram apurados em 30/11/2026 nos empenhos de 2026 (dados até 19/11/2026). O sinal do tipo contrato (Geasa, Plano de Drenagem) foi conferido em 02/12/2026 nos extratos do Diário Oficial e nos empenhos de 2026 (dados até 23/11/2026).",
   "sinais": [
     {"tipo": "apuracao", "cnpj": "60480301000191", "nome": "Bella Vista Engenharia e Geotecnia Ltda",
      "titulo": "Inexigibilidade para empresa com um ano de vida",
@@ -28,6 +28,10 @@
     {"tipo": "pac", "cnpj": "66123540000170", "nome": "Consórcio Córrego São Pedro",
      "titulo": "R$ 36,7 milhões reservados sem licitação e depois cancelados",
      "detalhe": "Em abril de 2026 a Prefeitura reservou R$ 36.702.690,58 para este consórcio, em contratação emergencial sem licitação, para o projeto e a 2ª fase da macrodrenagem do Córrego São Pedro (Democrata, Vale do Ipê e Borboleta). No mesmo ano o empenho foi anulado por inteiro, e nada foi pago. O arquivo oficial não diz o motivo do cancelamento nem se a obra será contratada de outro jeito. Veja a página PAC em Juiz de Fora.",
-     "valor": 36702690.58, "secretaria": "Secretaria de Obras", "refs": ["2026NE00161"]}
+     "valor": 36702690.58, "secretaria": "Secretaria de Obras", "refs": ["2026NE00161"]},
+    {"tipo": "contrato", "cnpj": "29291685000154", "nome": "Geasa Engenharia Ltda",
+     "titulo": "Plano de Drenagem contratado em 2024 ainda não terminou e ficou mais caro",
+     "detalhe": "Contrato n.º 01.2024.166 da Secretaria de Obras (Tomada de Preços n.º 003/2023, processo 1.598/23), pago pelo Fundo Municipal de Saneamento, para os estudos do Plano Municipal de Drenagem e Manejo de Águas Pluviais Urbanas, o plano que orienta as obras contra enchentes. O Diário Oficial já publicou quatro termos aditivos: prorrogação por 180 dias (27/09/2025); nova prorrogação com acréscimo de 18,45% do valor global, R$ 210.647,40 (24/03/2026); vigência estendida até 21/12/2026 (23/09/2026); e inclusão de cláusula de reajuste pelo INCC, com reajuste de 17,09% (02/10/2026). Em 2026, até 23/11, foram reservados R$ 414.787,06 e pagos R$ 298.032,44. A lei permite prorrogar, acrescentar até 25% e reajustar preços; vale perguntar por que um plano contratado em 2024 ainda não foi concluído, mesmo depois das chuvas de fevereiro de 2026, e quanto o contrato custa hoje no total. Diário Oficial, atos n.º 134790, 140480, 146184 e 146489.",
+     "valor": 414787.06, "secretaria": "Secretaria de Obras", "refs": ["2026NE00003", "2026NE00009", "2026NE00015"]}
   ]
 }
