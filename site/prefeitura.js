@@ -1195,10 +1195,10 @@ async function pgHospitais(ano) {
 // Quadro do salário de novembro/2026 (PL 4740/2026). Atualizar "situacao" com o resultado da votação; null esconde o quadro.
 const QUADRO_FOLHA = {
   ano: "2026",
-  situacao: "A Câmara marcou três reuniões extraordinárias para a terça, 1º de dezembro, às 17h30, para votar os dois projetos em 1ª, 2ª e 3ª discussão. O resultado entra aqui assim que sair. Em nota, a Câmara negou ser responsável pelo atraso: disse que o projeto amplia o limite de suplementação de 20% para 30% (cerca de R$ 476 milhões a mais), não trata da folha, chegou sem pedido de urgência, e que a Prefeitura já tem autorização para suplementar até 20% (Acessa.com, 01/12). A Prefeitura não informou nova data de pagamento, só que pagará \"no mais breve prazo\".",
+  situacao: "Na noite de 1º de dezembro, nas três reuniões extraordinárias, a Câmara aprovou a Mensagem 4740/2026 em 1ª, 2ª e 3ª discussão, com uma emenda, e a Mensagem 4742/2026 nas três discussões, segundo as pautas oficiais (reuniões 5197, 5194 e 5195). O texto da emenda e o placar ainda não foram publicados. Pelo rito, os projetos seguem para a redação final e a sanção da prefeita. Antes da votação, a Câmara negou em nota ser responsável pelo atraso: disse que o projeto amplia o limite de suplementação de 20% para 30% (cerca de R$ 476 milhões a mais), não trata da folha e chegou sem pedido de urgência (Acessa.com, 01/12). Até a noite de 1º/12, a Prefeitura não tinha informado a nova data de pagamento dos salários",
   ultimo_decreto: ["18.088", "2026-11-19"],
   pauta30: "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5192",
-  pauta01: "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5197",
+  pauta01: "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5195",
   fontes: [["https://www.pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=90093", "nota da Prefeitura, 01/12"], ["https://www.acessa.com/cidade/2026/12/345284-camara-nega-relacao-entre-projeto-orcamentario-e-atraso-nos-salarios-dos-servidores-de-juiz-de-fora.html", "resposta da Câmara (Acessa.com, 01/12)"], ["https://tribunademinas.com.br/noticias/cidade/01-12-2026/prefeitura-de-juiz-de-fora-diz-que-salarios-de-servidores-nao-serao-pagos-nesta-terca.html", "Tribuna de Minas, 01/12"], ["https://folhajf.com.br/prefeitura-juiz-de-fora-atraso-salario-servidores/", "Folha JF, 01/12"]],
 };
 
