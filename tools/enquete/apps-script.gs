@@ -3,7 +3,7 @@
 // e publique como App da Web (Executar como: eu; Quem pode acessar: Qualquer pessoa).
 // A planilha guarda as respostas (anônimas). O site só recebe a contagem, nunca as linhas.
 
-var PROBLEMAS = ['transito','onibus','buracos','saude','seguranca','escola','chuva','lixo','luz','agua','calcada','outro'];
+var PROBLEMAS = ['transito','onibus','buracos','saude','seguranca','escola','chuva','lixo','luz','agua','calcada','rua','outro'];
 var FREQ = ['diario','semana','mes','raro'];
 var EFEITOS = ['atraso_trab','atraso_esc','dinheiro','saude','compromisso','estresse'];
 var REGIOES = ['Centro','Norte','Nordeste','Leste','Sudeste','Sul','Oeste','Zona rural','Não moro em JF'];
