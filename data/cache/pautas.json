@@ -2329,6 +2329,70 @@
 "itens": [
 {
 "n": 1,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 227/2026",
+"ementa": "Dispõe sobre a atualização monetária anual do valor do aporte das entidades mantenedoras ao Plano de Assistência à Saúde (PAS-JF) dos servidores da Administração Direta e Indireta do Município de Juiz de Fora.",
+"autoria": "Vereador Sargento Mello Casal",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Saúde",
+"Trabalho"
+]
+},
+{
+"n": 2,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 237/2026",
+"ementa": "Institui o Programa Municipal de Incentivo ao Reaproveitamento e Doação de Tecnologias Assistivas para Idosos em Situação de Vulnerabilidade, denominado Assistência Solidária, e dá outras providências.",
+"autoria": "Vereador Julinho Rossignoli",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Pessoas idosas"
+]
+},
+{
+"n": 3,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 239/2026",
+"ementa": "Institui no Município de Juiz de Fora o \"Dia Municipal de Conscientização sobre a Ataxia\", a ser celebrado anualmente em 25 de setembro, e dá outras providências.",
+"autoria": "Vereador Fiote",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 4,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 221/2026",
+"ementa": "Denominação de Logradouro Publico (Sr. Salim Calil Estefem).",
+"autoria": "Vereador Maurício Delgado",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Homenagens"
+]
+},
+{
+"n": 5,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 230/2026",
+"ementa": "Dispõe sobre Denominação de Logradouro Público (Rua Maria de Lourdes Pinto Netto).",
+"autoria": "Vereadora Laiz Perrut",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Homenagens"
+]
+},
+{
+"n": 6,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 238/2026",
 "ementa": "Estabelece diretrizes para incentivo à implantação de condomínios residenciais 60+, destinados à promoção de moradia acessível, do envelhecimento ativo e da inclusão social da pessoa idosa.",
@@ -2342,7 +2406,7 @@
 ]
 },
 {
-"n": 2,
+"n": 7,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 217/2026",
 "ementa": "Institui as Diretrizes para a Política Municipal de Assistência Integral às Mulheres Vítimas de Violência Sexual no âmbito do Município, e dá outras providências.",
