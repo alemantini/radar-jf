@@ -575,6 +575,7 @@ async function rotaPrefeitura(p) {
   if (sub === "tablets") return pgTablets();
   if (sub === "saude") return pgSaude();
   if (sub === "empregos") return pgEmpregos(a);
+  if (sub === "onibus") return pgOnibus();
   return pgPrefInicio();
 }
 
@@ -1313,6 +1314,61 @@ async function pgEmpregos(anoSet) {
     ${(() => { const mxC = Math.max(...D.cidades.map(c => Math.abs(c.pct)), 1); return D.cidades.map(c => `<div class="tp-linha"><div class="tp-tit"><b>${c.cod === D.municipio.slice(0, 6) ? `<u>${esc(c.nome)}</u>` : esc(c.nome)}</b><span>${c.pct >= 0 ? "+" : "−"}${Math.abs(c.pct).toLocaleString("pt-BR", {maximumFractionDigits: 1})}% · ${sn(c.saldo)} vagas</span></div><span class="tp-barra${c.pct < 0 ? " neg" : ""}"><i style="width:${100 * Math.abs(c.pct) / mxC}%"></i></span></div>`).join(""); })()}` : ""}
     <div class="info" style="margin-top:16px">O emprego depende da economia do país e da região, não só da Prefeitura. Mas a Prefeitura pesa: contrata serviços terceirizados (limpeza, vigilância, apoio), paga obras e mantém a rede de saúde. Por isso vale olhar os setores de serviços administrativos, construção e saúde junto com os gastos da Prefeitura (veja <a href="#/prefeitura/creditos">Orçamento que muda</a>).</div>
     <p class="sub fonte-linha">Fonte: Novo CAGED, Ministério do Trabalho e Emprego. Mês a mês, ano a ano e comparação entre cidades: tabelas oficiais do ministério (série por município sem ajustes), com dados até ${MX[um - 1]} de ${ua}. Setores e salário de entrada: microdados organizados pela <a href="https://basedosdados.org" target="_blank" rel="noopener">Base dos Dados</a>, até ${MX[sm - 1]} de ${sa}. O ministério também divulga o acumulado "com ajustes", que inclui declarações entregues fora do prazo e por isso fica um pouco diferente. <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged" target="_blank" rel="noopener">Página do Novo CAGED</a>.</p>`;
+}
+
+// ---------- Subsídio dos ônibus ----------
+async function pgOnibus() {
+  const D = await temaPref("onibus");
+  if (!D || !D.anos) { app.innerHTML = "<h1>Subsídio dos ônibus</h1><p>Os dados ainda não foram publicados. Volte mais tarde.</p>"; return; }
+  const MX = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const mi = v => (v / 1e6).toLocaleString("pt-BR", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const anos = Object.keys(D.anos).sort();
+  const tot = a => D.anos[a].subsidio + D.anos[a].atrasado;
+  const ua = anos[anos.length - 1], prim = anos[0];
+  const cheio = anos.filter(a => a < ua), ultCheio = cheio[cheio.length - 1];
+  const [, mAte] = (D.dados_ate || "").split("-").map(Number);
+  const vezes = tot(ultCheio) / tot(prim);
+  const mxA = Math.max(...anos.map(tot), 1);
+  // barras por ano: subsídio do ano (azul) + atrasados de anos anteriores (vermelho)
+  const W = 680 / anos.length, H = 200, y0 = 40;
+  const barras = `<svg viewBox="0 0 760 290" style="width:100%;display:block" role="img" aria-label="Subsídio dos ônibus por ano">
+    <line x1="40" y1="${y0 + H}" x2="740" y2="${y0 + H}" stroke="#c9ced6"/>
+    ${anos.map((a, i) => { const s = D.anos[a].subsidio, t = D.anos[a].atrasado, x = 60 + i * W, hs = H * s / mxA, ht = H * t / mxA;
+      return `<g><rect x="${x}" y="${y0 + H - hs}" width="${W * .55}" height="${hs}" fill="#12407a"><title>${a}: subsídio do ano R$ ${mi(s)} mi</title></rect>
+      ${t > 0 ? `<rect x="${x}" y="${y0 + H - hs - ht}" width="${W * .55}" height="${ht}" fill="#c0392b"><title>${a}: atrasados de anos anteriores R$ ${mi(t)} mi</title></rect>` : ""}
+      <text x="${x + W * .275}" y="${y0 + H - hs - ht - 8}" text-anchor="middle" font-size="15" font-weight="700" fill="#16202c">${mi(s + t)}</text>
+      <text x="${x + W * .275}" y="${y0 + H + 20}" text-anchor="middle" font-size="14" fill="#5a6472">${a}${a === ua && mAte ? "*" : ""}</text></g>`; }).join("")}
+    <rect x="60" y="272" width="12" height="12" fill="#12407a"/><text x="78" y="282" font-size="13" fill="#5a6472">Subsídio do ano</text>
+    <rect x="230" y="272" width="12" height="12" fill="#c0392b"/><text x="248" y="282" font-size="13" fill="#5a6472">Subsídio atrasado de anos anteriores, pago no ano</text>
+  </svg>`;
+  const M = D.meses || {}, mAnos = Object.keys(M).sort();
+  const mxM = Math.max(...mAnos.flatMap(a => M[a].map(m => m[1])), 1);
+  const linhaMes = a => `<div class="tp-meses" style="gap:3px;overflow:visible">${Array.from({length: 12}, (_, i) => { const r = M[a].find(m => +m[0] === i + 1), v = r ? r[1] : 0;
+    return `<div class="tp-mes" style="min-width:0"><span class="tp-col" title="${MX[i]} de ${a}: R$ ${mi(v)} mi"><i class="p" style="height:${100 * v / mxM}%;left:15%;right:15%"></i></span><small>${NOMES_MES[i]}</small></div>`; }).join("")}</div>`;
+  app.innerHTML = `
+    <h1>Subsídio dos ônibus: quanto a Prefeitura paga às empresas</h1>
+    <p class="sub">A passagem que o passageiro paga não cobre todo o custo dos ônibus. A diferença é paga pela Prefeitura com dinheiro dos impostos: é o <b>subsídio</b>. O dinheiro vai todo mês para a associação das empresas de ônibus de Juiz de Fora (Astransp, conhecida como Cinturb), que repassa às empresas.</p>
+    <div class="faixa-nums">
+      <div><b>R$ ${mi(tot(ultCheio))} mi</b><span>em subsídio em ${ultCheio}${D.anos[ultCheio].atrasado ? `, contando R$ ${mi(D.anos[ultCheio].atrasado)} mi atrasados de anos anteriores` : ""}</span></div>
+      <div><b>${vezes.toLocaleString("pt-BR", {maximumFractionDigits: 1})} vezes</b><span>o que foi pago em ${prim} (R$ ${mi(tot(prim))} mi)</span></div>
+      <div><b>R$ ${mi(tot(ua))} mi</b><span>em ${ua}${mAte ? `, até ${MX[mAte - 1]}` : ""}</span></div>
+    </div>
+    <h2>Ano a ano</h2>
+    <p class="sub">Em milhões de reais.${mAte ? ` * ${ua} vai até ${MX[mAte - 1]}.` : ""}</p>
+    ${barras}
+    <ul>
+      <li><b>O subsídio cresceu muito a partir de 2024.</b> Foi de R$ ${mi(tot(prim))} milhões em ${prim} para R$ ${mi(tot(ultCheio))} milhões em ${ultCheio}.</li>
+      ${anos.filter(a => D.anos[a].atrasado > 0).map(a => `<li><b>Contas atrasadas em ${a}:</b> R$ ${mi(D.anos[a].atrasado)} milhões pagos em ${a} eram subsídio de anos anteriores, que não tinha sido pago no ano certo.</li>`).join("")}
+    </ul>
+    ${mAnos.length ? `<h2>Mês a mês</h2>
+    <p class="sub">Valor reservado para o subsídio em cada mês. Em 2025, na maioria dos meses, foram R$ 10 milhões.</p>
+    ${mAnos.map(a => `<p style="margin:12px 0 4px"><b>${a}</b> · R$ ${mi(M[a].reduce((t, m) => t + m[1], 0))} mi</p>${linhaMes(a)}`).join("")}` : ""}
+    <h2>Os pagamentos mais recentes</h2>
+    ${(D.recentes || []).slice(0, 8).map(r => `<div class="linha"><span class="nm">${dataBR(r.d)} · empenho ${esc(r.num)}${r.tipo === "atrasado" ? " · atrasado" : ""}<br><small class="sub">${esc(r.hist.toLowerCase())}</small></span><span class="vl">${reais(r.v)}</span></div>`).join("")}
+    <div class="info" style="margin-top:16px"><b>Não confundir com vale-transporte.</b> A Prefeitura também compra passagens da mesma associação para o vale-transporte dos servidores: R$ ${mi(D.anos[ultCheio].vale)} milhões em ${ultCheio}. Isso é benefício dos funcionários, não subsídio, e não entra nos números acima.</div>
+    <h2>O que vem por aí</h2>
+    <p>A Prefeitura abriu uma licitação para escolher as empresas que vão operar os ônibus por 15 anos, num contrato estimado em R$ 7,36 bilhões. Em março de 2026, o Tribunal de Contas do Estado mandou suspender a licitação, e em julho negou, por unanimidade, o recurso da Prefeitura (Diário Oficial de Contas de 27/03/2026 e de 07/07/2026).</p>
+    <p class="sub fonte-linha">Fonte: arquivos de despesas do Portal da Transparência da Prefeitura (empenhos ao CNPJ ${esc(D.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5"))}), de 2022 a ${ua}${D.dados_ate ? `, com dados até ${dataBR(D.dados_ate)}` : ""}. O valor é o empenhado (o que a Prefeitura se comprometeu a pagar, já descontados os cancelamentos). Os números de 2022 a 2024 foram somados dos arquivos oficiais desses anos. Jornais publicaram valores diferentes para alguns anos; o Radar usa só os arquivos oficiais.</p>`;
 }
 
 // Realocações por portaria do secretário da Fazenda (art. 23 da LDO): mudam o orçamento sem decreto e fora do limite.

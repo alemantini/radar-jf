@@ -77,6 +77,10 @@ jobs:
           mkdir -p site/dados/prefeitura
           cp /tmp/anterior/dados/prefeitura/resumo.json /tmp/anterior/dados/prefeitura/empenhos_*.json site/dados/prefeitura/ || echo "sem versão anterior"
 
+      - name: Prefeitura, subsídio dos ônibus (a partir dos empenhos)
+        continue-on-error: true
+        run: python scripts/prefeitura_onibus.py || cp /tmp/anterior/dados/prefeitura/onibus.json site/dados/prefeitura/ || true
+
       - name: Prefeitura, receitas para o impostômetro (Siconfi, Tesouro Nacional)
         id: receitas
         continue-on-error: true
