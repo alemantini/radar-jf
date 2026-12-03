@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enquete: o que mais atrapalha o seu dia a dia em Juiz de Fora? | Radar JFlândia</title>
+<meta name="description" content="Trânsito, ônibus, saúde, buracos: diga o que mais pesa na sua rotina em Juiz de Fora. Anônimo, leva 1 minuto.">
+<link rel="canonical" href="https://jflandia.com.br/enquete/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Radar JFlândia">
+<meta property="og:title" content="O que mais atrapalha o seu dia a dia em Juiz de Fora?">
+<meta property="og:description" content="Enquete do Radar JFlândia. Anônima, leva 1 minuto.">
+<meta property="og:url" content="https://jflandia.com.br/enquete/"><meta property="og:image" content="https://jflandia.com.br/compartilhar.jpg">
+<meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b2545"><link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Barlow,system-ui,sans-serif;color:#1c2430;background:#f6f7f9;line-height:1.5;font-size:17px}
+a{color:#0b6b4f}
+.top{background:#0b2545;color:#fff;padding:12px 18px}.top a{color:#fff;text-decoration:none;font-family:'Barlow Condensed';font-weight:800;font-size:24px}.top a b{color:#ff5a5f}
+main{max-width:760px;margin:0 auto;padding:18px}
+.trilha{font-size:13px;color:#5b6573;margin:2px 0 6px}.trilha a{color:#5b6573}
+h1{font-family:'Barlow Condensed';font-weight:800;font-size:clamp(30px,6vw,40px);line-height:1.05;margin:8px 0 6px;color:#0b2545;text-wrap:balance}
+h2{font-family:'Barlow Condensed';font-weight:700;font-size:24px;margin:26px 0 8px;color:#0b2545;border-bottom:3px solid #f2b705;padding-bottom:2px}
+.sub{color:#5b6573;font-size:15px;margin:0 0 10px}
+.prog{display:flex;gap:6px;margin:16px 0 4px}.prog i{flex:1;height:6px;border-radius:3px;background:#e3e6ea}.prog i.on{background:#f2b705}
+fieldset{border:0;padding:0;margin:0 0 8px}
+legend{font-family:'Barlow Condensed';font-weight:700;font-size:24px;color:#0b2545;margin:22px 0 2px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{position:relative;display:flex;gap:10px;align-items:flex-start;min-height:54px;padding:11px 13px;border:2px solid #e3e6ea;border-radius:12px;background:#fff;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt b{display:block;font-weight:600;line-height:1.25}
+.opt small{display:block;font-size:13px;color:#5b6573;line-height:1.3;margin-top:2px}
+.opt .n{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #c9ced6;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:1px}
+.opt:has(input:checked){border-color:#0b2545;background:#eef2f8}
+.opt:has(input:checked) .n{background:#0b2545;border-color:#0b2545;color:#fff}
+.opt:has(input:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
+.opt.off{opacity:.45;cursor:not-allowed}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid #e3e6ea;border-radius:12px;background:#fff;color:#1c2430}
+input[type=text]:focus,textarea:focus,select:focus{outline:3px solid #f2b705;border-color:#0b2545}
+textarea{min-height:80px;resize:vertical}
+.cnt{font-size:13px;color:#5b6573}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+button,.btn{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 20px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.pri{background:#0b2545;color:#fff}.zap{background:#1f9d55;color:#fff}.sec{background:#e3e6ea;color:#1c2430}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,.btn:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.err{color:#b3261e;font-weight:600;font-size:15px;min-height:22px}
+.alerta{background:#fff6d6;border-left:5px solid #f2b705;border-radius:8px;padding:10px 13px;margin:14px 0;font-size:15px}
+#res{display:none}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:10px 0}
+.bar .l{font-weight:600}.bar .v{font-weight:700;text-align:right;white-space:nowrap}
+.bar .t{grid-column:1/-1;height:14px;background:#e3e6ea;border-radius:7px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:#5b6573;border-radius:7px;transition:width .8s ease}
+.bar.me .t i{background:#0b2545}.bar.me .l::after{content:" (sua escolha)";font-weight:400;font-size:14px;color:#5b6573}
+.me-box{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(11,37,69,.08);font-size:15px}
+.me-box p{margin:3px 0}
+footer{max-width:760px;margin:30px auto;padding:0 18px 40px;color:#5b6573;font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jflandia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head><body>
+<div class="top"><a href="/">RADAR <b>JF</b>LÂNDIA</a></div>
+<main>
+<nav class="trilha" aria-label="Você está em"><a href="/">Início</a> › <span>Enquete</span></nav>
+<h1>O que mais atrapalha o seu dia a dia em Juiz de Fora?</h1>
+<p class="sub">Leva 1 minuto e é anônimo: não pedimos nome, telefone nem e-mail.</p>
+
+<form id="f" novalidate>
+<div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+<fieldset>
+<legend>1. Escolha até 3 problemas</legend>
+<p class="sub">Marque na ordem: o primeiro é o que mais pesa na sua rotina.</p>
+<div class="opts" id="probs"></div>
+<div id="outroBox" hidden style="margin-top:10px"><input type="text" id="outro" maxlength="60" placeholder="Qual outro problema?" aria-label="Qual outro problema"></div>
+</fieldset>
+
+<fieldset>
+<legend>2. Com que frequência o problema nº 1 te afeta?</legend>
+<p class="sub" id="s2hint">Escolha primeiro um problema acima.</p>
+<div class="opts" id="freq"></div>
+</fieldset>
+
+<fieldset>
+<legend>3. O que isso causa na sua vida?</legend>
+<p class="sub">Pode marcar mais de um.</p>
+<div class="opts" id="efeitos"></div>
+</fieldset>
+
+<fieldset>
+<legend>4. Onde você mora?</legend>
+<p class="sub">Só a região, para sabermos onde o problema aperta mais.</p>
+<select id="regiao" aria-label="Região onde mora"></select>
+<p class="sub" style="margin-top:16px">Opcional: onde exatamente acontece? (rua, cruzamento, bairro, unidade de saúde)</p>
+<textarea id="onde" maxlength="140" aria-label="Onde exatamente acontece" placeholder="Ex.: Av. Rio Branco com Independência, 7h às 8h"></textarea>
+<div class="cnt"><span id="cc">0</span>/140 · Não escreva nomes de pessoas nem telefones.</div>
+</fieldset>
+
+<div class="btns"><button type="submit" class="pri" id="go">Enviar minha resposta</button></div>
+<div class="err" id="err" role="alert"></div>
+<p class="alerta"><b>Como funciona:</b> um voto por aparelho. A enquete mostra a opinião de quem respondeu e não é pesquisa científica com amostra da cidade. O placar mostra só a contagem; o que cada pessoa escreveu não é publicado.</p>
+</form>
+
+<section id="res" aria-live="polite">
+<h2 id="resTit">Obrigado! Sua resposta foi registrada.</h2>
+<div class="me-box" id="me"></div>
+<h2>Placar: o que mais incomoda (problema nº 1)</h2>
+<p class="sub" id="tot"></p>
+<div id="bars"></div>
+<div class="btns">
+<a class="btn zap" id="zap" target="_blank" rel="noopener">Chamar mais gente no WhatsApp</a>
+<a class="btn sec" href="/">Voltar ao Radar</a>
+</div>
+</section>
+</main>
+<footer><p>Radar JFlândia. Achou um erro? Escreva para radarjflandia@gmail.com</p></footer>
+
+<script>
+{
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxrwAeYOYUJTpcnM7iqeEc2lbyKWOqZdfgA2OBYxY67g5F2YXXga9W1w2Ch9krzbWGJ1g/exec';
+const P=[
+['transito','Trânsito parado','Engarrafamento, cruzamento travado, falta de agente orientando'],
+['onibus','Ônibus','Atraso, lotação, preço, linha que não passa'],
+['buracos','Buracos nas ruas','Asfalto ruim, quebra-molas sem sinalização'],
+['saude','Demora na saúde','Fila na UPA, consulta e exame que não saem'],
+['seguranca','Falta de segurança','Assaltos, medo de andar a pé'],
+['escola','Escola e creche','Falta de vaga, de professor, de merenda'],
+['chuva','Chuva','Alagamento, deslizamento, rua interditada'],
+['lixo','Lixo e limpeza','Coleta que falha, entulho, mato alto'],
+['luz','Iluminação apagada','Poste queimado, rua escura'],
+['agua','Falta d\'água','Torneira seca, água de má qualidade'],
+['calcada','Calçadas e acessibilidade','Calçada quebrada, sem rampa'],
+['outro','Outro','Escreva qual']
+];
+const F=[['diario','Todo dia'],['semana','Algumas vezes por semana'],['mes','Algumas vezes por mês'],['raro','De vez em quando']];
+const E=[['atraso_trab','Chego atrasado ao trabalho'],['atraso_esc','Criança chega atrasada à escola'],['dinheiro','Perco dinheiro'],['saude','Risco à saúde ou à segurança'],['compromisso','Perco consulta ou compromisso'],['estresse','Estresse e cansaço']];
+const R=['Centro','Norte','Nordeste','Leste','Sudeste','Sul','Oeste','Zona rural','Não moro em JF'];
+const KEY='jfl_enquete_v1';
+const $=s=>document.getElementById(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const name=k=>(P.find(p=>p[0]===k)||[,k])[1];
+let order=[];
+const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+let id=ls.get('jfl_id');
+if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/-/g,'');ls.set('jfl_id',id)}
+
+$('probs').innerHTML=P.map(([k,t,d])=>`<label class="opt" data-k="${k}"><input type="checkbox" value="${k}"><span class="n"></span><span><b>${t}</b><small>${d}</small></span></label>`).join('');
+$('freq').innerHTML=F.map(([k,t])=>`<label class="opt"><input type="radio" name="freq" value="${k}"><span class="n"></span><span><b>${t}</b></span></label>`).join('');
+$('efeitos').innerHTML=E.map(([k,t])=>`<label class="opt"><input type="checkbox" name="ef" value="${k}"><span class="n"></span><span><b>${t}</b></span></label>`).join('');
+$('regiao').innerHTML='<option value="">Escolha a região</option>'+R.map(r=>`<option>${r}</option>`).join('');
+
+function paint(){
+  document.querySelectorAll('#probs .opt').forEach(l=>{
+    const k=l.dataset.k,i=order.indexOf(k);
+    l.querySelector('input').checked=i>-1;l.querySelector('.n').textContent=i>-1?i+1:'';
+    l.classList.toggle('off',i<0&&order.length>=3);
+  });
+  $('outroBox').hidden=!order.includes('outro');
+  $('s2hint').textContent=order.length?'Problema nº 1: '+name(order[0]):'Escolha primeiro um problema acima.';
+  const st=[order.length>0,!!document.querySelector('[name=freq]:checked'),!!document.querySelector('[name=ef]:checked'),!!$('regiao').value];
+  document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i===0||st[i-1]));
+}
+$('probs').addEventListener('change',e=>{
+  const k=e.target.value;
+  if(e.target.checked){if(order.length>=3){e.target.checked=false;$('err').textContent='Você já escolheu 3. Desmarque um para trocar.';return}order.push(k)}
+  else order=order.filter(x=>x!==k);
+  $('err').textContent='';paint();
+});
+document.querySelectorAll('#freq input,#efeitos input,#regiao').forEach(x=>x.addEventListener('change',paint));
+$('onde').addEventListener('input',()=>{$('cc').textContent=$('onde').value.length});
+
+function show(voto,placar,repetido){
+  $('f').style.display='none';$('res').style.display='block';
+  if(repetido)$('resTit').textContent='Você já tinha votado neste aparelho. Seu voto continua valendo.';
+  $('me').innerHTML=voto?`<p><b>Sua resposta:</b> ${voto.problemas.map((k,i)=>(i+1)+'. '+esc(k==='outro'&&voto.outro?voto.outro:name(k))).join(' · ')}</p><p><b>Região:</b> ${esc(voto.regiao)}</p>`:'';
+  const msg=encodeURIComponent('O que mais atrapalha o seu dia a dia em Juiz de Fora? Responda a enquete do Radar JFlândia (anônima, 1 minuto): https://jflandia.com.br/enquete/');
+  $('zap').href='https://wa.me/?text='+msg;
+  if(!placar||!placar.total){$('tot').textContent='O placar aparece assim que as primeiras respostas forem contadas.';$('bars').innerHTML='';window.scrollTo({top:0});return}
+  const rows=Object.entries(placar.problema_1).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
+  const max=rows.length?rows[0][1]:1;
+  $('tot').textContent=`${placar.total.toLocaleString('pt-BR')} ${placar.total===1?'resposta':'respostas'} até agora. Contagem atualizada a cada minuto.`;
+  $('bars').innerHTML=rows.map(([k,n])=>`<div class="bar${voto&&k===voto.problemas[0]?' me':''}"><span class="l">${esc(name(k))}</span><span class="v">${Math.round(n/placar.total*100)}% (${Number(n)})</span><div class="t"><i data-w="${(n/max*100).toFixed(1)}"></i></div></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#bars i').forEach(i=>i.style.width=i.dataset.w+'%')));
+  window.scrollTo({top:0});
+}
+async function placar(){
+  try{const r=await fetch(ENDPOINT);return await r.json()}catch(_){return null}
+}
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const fr=document.querySelector('[name=freq]:checked');
+  const ef=[...document.querySelectorAll('[name=ef]:checked')].map(x=>x.value);
+  const miss=!order.length?'Escolha pelo menos 1 problema.':!fr?'Diga com que frequência isso te afeta.':!ef.length?'Marque pelo menos um efeito na sua vida.':!$('regiao').value?'Escolha sua região.':'';
+  if(miss){$('err').textContent=miss;return}
+  const voto={problemas:order.slice(),outro:$('outro').value.trim(),frequencia:fr.value,efeitos:ef,regiao:$('regiao').value,onde:$('onde').value.trim(),id};
+  $('go').disabled=true;$('go').textContent='Enviando…';$('err').textContent='';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(voto)});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.erro||'falha');
+    ls.set(KEY,JSON.stringify({problemas:voto.problemas,outro:voto.outro,regiao:voto.regiao}));
+    show(voto,j.placar,j.repetido);
+  }catch(_){
+    $('err').textContent='Não conseguimos registrar agora. Confira sua internet e tente de novo.';
+    $('go').disabled=false;$('go').textContent='Enviar minha resposta';
+  }
+});
+
+const ja=ls.get(KEY);
+if(ja){let v=null;try{v=JSON.parse(ja)}catch(_){}placar().then(p=>show(v,p,true))}
+paint();
+}
+</script>
+</body></html>
