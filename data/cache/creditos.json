@@ -31228,5 +31228,117 @@
 "id": 148618,
 "data": "2026-12-03",
 "num": "18.096"
+},
+"148682": {
+"tipo": "suplementar",
+"valor": 1051000.0,
+"para": [
+[
+"RH",
+1051000.0,
+{
+"12": 1051000.0
+}
+]
+],
+"de": [
+[
+"RH",
+1051000.0,
+{
+"12": 1051000.0
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 148682,
+"data": "2026-12-04",
+"num": "18.097"
+},
+"148683": {
+"tipo": "suplementar",
+"valor": 952138.04,
+"para": [
+[
+"Secretaria de Educação",
+952138.04,
+{
+"12": 952138.04
+}
+]
+],
+"de": [],
+"fontes": [
+"Arrecadação acima do previsto"
+],
+"id": 148683,
+"data": "2026-12-04",
+"num": "18.098"
+},
+"148698": {
+"tipo": "suplementar",
+"valor": 8221253.92,
+"para": [
+[
+"Secretaria da Fazenda",
+3231102.89,
+{
+"15": 3231102.89
+}
+],
+[
+"Secretaria de Saúde",
+4990151.03,
+{
+"10": 4990151.03
+}
+]
+],
+"de": [
+[
+"Secretaria de Obras",
+3231102.89,
+{
+"11": 1663.2,
+"15": 3208946.01,
+"20": 20493.68
+}
+],
+[
+"Secretaria de Saúde",
+4990151.03,
+{
+"10": 4990151.03
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 148698,
+"data": "2026-12-04",
+"num": "18.099"
+},
+"148699": {
+"tipo": "suplementar",
+"valor": 666026.62,
+"para": [
+[
+"Secretaria da Fazenda",
+666026.62,
+{
+"11": 666026.62
+}
+]
+],
+"de": [],
+"fontes": [
+"Arrecadação acima do previsto"
+],
+"id": 148699,
+"data": "2026-12-04",
+"num": "18.100"
 }
 }
