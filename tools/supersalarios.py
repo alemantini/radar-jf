@@ -13,6 +13,11 @@ Regras (art. 37, XI, da Constituição):
   - como as parcelas da planilha nem sempre somam o bruto, usa-se o menor valor entre a soma
     das parcelas permanentes e o bruto sem 13º, férias, abono e verbas temporárias.
 Cada linha da planilha é uma matrícula; em acumulação lícita o teto vale para cada vínculo.
+
+Regra de certeza (Alessandra, 03/12/2026): só é publicado quem ficou acima do teto em dois
+meses seguidos. Caso de um mês só pode ser atrasado lançado no mês e é descartado. A lista
+completa do mês (antes do filtro) fica em "acima_mes" como chaves nome|cargo, para a
+comparação do mês seguinte.
 """
 import csv
 import json
@@ -63,6 +68,16 @@ def main(arq):
                                  round(perm - ret, 2), lim, round(perm - ret - lim, 2), round(bruto, 2)])
         maiores.append(base + [round(bruto, 2), round(max(perm - ret, 0), 2), round(valor(r["Remuneração Líquida(R$)"]), 2)])
     acima.sort(key=lambda x: -x[-2])
+    comp = f"{m.group(1)}/{m.group(2)}" if m else ""
+    chave = lambda a: a[0] + "|" + a[1]
+    acima_mes = [chave(a) for a in acima]
+    ant = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
+    if ant.get("competencia") == comp:  # rodando de novo o mesmo mês: usa a comparação já guardada
+        prev = set(ant.get("acima_anterior") or [])
+    else:
+        prev = set(ant.get("acima_mes") or [chave(a) for a in ant.get("acima") or []])
+    descartados = [a for a in acima if chave(a) not in prev]
+    acima = [a for a in acima if chave(a) in prev]
     cortes.sort(key=lambda x: -x[4])
 
     def grupo(c):
@@ -87,13 +102,14 @@ def main(arq):
     proc = [r for r in rows if r["Cargo"].strip().startswith("PROCURADOR MUNICIPAL")]
     maiores.sort(key=lambda x: -x[5])
     out = {
-        "competencia": f"{m.group(1)}/{m.group(2)}" if m else "",
+        "competencia": comp,
         "baixado_em": date.today().isoformat(),
         "teto": teto, "teto_procurador": TETO_PROCURADOR, "stf": STF,
         "servidores": len(rows), "com_retencao": com_ret,
         "acima_cols": ["nome", "cargo", "funcao", "vinculo", "lotacao", "cargo_emprego", "permanentes", "funcao_gratificada",
                        "honorarios", "retencao", "sujeito_ao_teto", "teto_aplicado", "excesso", "bruto"],
         "acima": acima,
+        "acima_mes": acima_mes, "acima_anterior": sorted(prev),
         "maiores_cols": ["nome", "cargo", "funcao", "vinculo", "lotacao", "bruto", "sujeito_ao_teto", "liquido"],
         "maiores": maiores[:50],
         "abate": {"total": round(sum(c[4] for c in cortes), 2), "n": len(cortes),
@@ -104,6 +120,8 @@ def main(arq):
     }
     SAIDA.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"teto R$ {teto:,.2f}; {len(acima)} acima do teto; {com_ret} com retenção; maior bruto R$ {maiores[0][5]:,.2f}")
+    for a in descartados:
+        print("  descartado (só neste mês):", a[1][:28], "|", a[4], "| excesso", a[12])
     for a in acima:
         print(" ", a[0][:30], "|", a[1][:28], "|", a[4], "| sujeito", a[10], "teto", a[11], "excesso", a[12])
 
