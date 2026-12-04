@@ -2420,7 +2420,7 @@
 "n": 8,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 293/2026",
-"ementa": "Dispõe sobre a concessão de Título de Cidadão Honorário de Juiz de Fora ao Exmo. Sr. Magistrado, Jurista e Professor Dr. Sílvio de Salvo Venosa.",
+"ementa": "Dispõe sobre a concessão de Título de Cidadão Honorário de Juiz de Fora ao Exmo. Sr. Magistrado, Jurista e Professor Dr. Sílvio de Salvo Venosa. Aprovado em 1ª Discussão",
 "autoria": "Vereador Juraci Scheffer",
 "quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
 "obs": "LEITURA DOS PARECERES",
@@ -2434,7 +2434,7 @@
 "n": 9,
 "fase": "Veto Total",
 "proposicao": "Projeto de Lei 256/2025",
-"ementa": "Institui a Política UBS Segura, determina a instalação de postos fixos da Guarda Municipal em Unidades Básicas de Saúde (UBS) e estabelece protocolos de segurança para o fechamento noturno das unidades, e dá outras providências.",
+"ementa": "Institui a Política UBS Segura, determina a instalação de postos fixos da Guarda Municipal em Unidades Básicas de Saúde (UBS) e estabelece protocolos de segurança para o fechamento noturno das unidades, e dá outras providências. Rejeitado o Veto Total",
 "autoria": "Vereador Vitinho",
 "quorum": "Maioria absoluta",
 "obs": "LEITURA DOS PARECERES",
@@ -2482,6 +2482,20 @@
 {
 "n": 3,
 "fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 293/2026",
+"ementa": "Dispõe sobre a concessão de Título de Cidadão Honorário de Juiz de Fora ao Exmo. Sr. Magistrado, Jurista e Professor Dr. Sílvio de Salvo Venosa.",
+"autoria": "Vereador Juraci Scheffer",
+"quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Educação",
+"Homenagens"
+]
+},
+{
+"n": 4,
+"fase": "2ª Discussão",
 "proposicao": "Mensagem do Executivo (Projeto de Lei Complementar) 4736/2026",
 "ementa": "Dispõe sobre normas para instituição de condomínios de lotes no âmbito do Município de Juiz de Fora, e dá outras providências.",
 "autoria": "Executivo",
@@ -2491,7 +2505,7 @@
 "temas": []
 },
 {
-"n": 4,
+"n": 5,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 80/2025",
 "ementa": "Institui o Programa Municipal de Avaliação Escolar - PROVA-JF e a Bonificação de Desempenho Profissional para os docentes da rede pública municipal de Juiz de Fora, e dá outras providências.",
@@ -2504,7 +2518,7 @@
 ]
 },
 {
-"n": 5,
+"n": 6,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 3/2026",
 "ementa": "Dispõe sobre a divulgação pública da agenda institucional dos compromissos oficiais do Chefe do Poder Executivo do Município de Juiz de Fora.",
@@ -2515,7 +2529,7 @@
 "temas": []
 },
 {
-"n": 6,
+"n": 7,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 219/2026",
 "ementa": "Institui a Semana Municipal de Conscientização sobre a Acessibilidade e a Inclusão da Pessoa com Deficiência no âmbito do Município de Juiz de Fora e dá outras providências.",
@@ -2526,7 +2540,7 @@
 "temas": []
 },
 {
-"n": 7,
+"n": 8,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 189/2026",
 "ementa": "Institui a \"Lei Rafaela Drumond\" que Dispõe sobre a prevenção, o combate e a responsabilização por práticas de assédio moral no âmbito da administração pública direta e indireta do Município de Juiz de Fora.",
@@ -2537,7 +2551,7 @@
 "temas": []
 },
 {
-"n": 8,
+"n": 9,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 238/2026",
 "ementa": "Estabelece diretrizes para incentivo à implantação de condomínios residenciais 60+, destinados à promoção de moradia acessível, do envelhecimento ativo e da inclusão social da pessoa idosa.",
@@ -2551,7 +2565,7 @@
 ]
 },
 {
-"n": 9,
+"n": 10,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 217/2026",
 "ementa": "Institui as Diretrizes para a Política Municipal de Assistência Integral às Mulheres Vítimas de Violência Sexual no âmbito do Município, e dá outras providências.",
@@ -2562,7 +2576,7 @@
 "temas": []
 },
 {
-"n": 10,
+"n": 11,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 247/2026",
 "ementa": "Torna obrigatória a divulgação de alerta de prevenção e enfrentamento ao racismo e à injúria racial em eventos abertos ao público realizados no Município de Juiz de Fora e dá outras providências.",
@@ -2573,7 +2587,7 @@
 "temas": []
 },
 {
-"n": 11,
+"n": 12,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei Complementar 19/2026",
 "ementa": "Altera a Lei 6.910 de 31 de maio de 1986 e suas alterações posteriores.",
@@ -2584,7 +2598,7 @@
 "temas": []
 },
 {
-"n": 12,
+"n": 13,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 251/2025",
 "ementa": "Revoga o artigo 8º, da Lei Municipal nº 14.865, de 18 de abril de 2024.",
@@ -2595,7 +2609,7 @@
 "temas": []
 },
 {
-"n": 13,
+"n": 14,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 95/2026",
 "ementa": "Dispõe sobre o mapeamento, organização e divulgação dos dados sobre os impactos da crise climática na vida de meninas e mulheres no âmbito do Município de Juiz de Fora.",
@@ -2606,7 +2620,7 @@
 "temas": []
 },
 {
-"n": 14,
+"n": 15,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 274/2026",
 "ementa": "Concede o Título de Cidadão Honorário de Juiz de Fora ao Sr. Marcelo Baptista de Oliveira.",
@@ -2619,12 +2633,23 @@
 ]
 },
 {
-"n": 15,
+"n": 16,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 272/2026",
 "ementa": "Outorga de Título Cidadão Honorário de Juiz de Fora ao Sr. Alexandre Maximilian Seitz.",
 "autoria": "Vereador Zé Márcio-Garotinho",
 "quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": []
+},
+{
+"n": 17,
+"fase": "1ª Discussão",
+"proposicao": "Mensagem do Executivo (Projeto de Lei) 4741/2026",
+"ementa": "Transmuda o regime de concessão de direito real de uso a Gleba A-2 em doação, à CODEME Engenharia S/A, e dá outras providências.",
+"autoria": "Executivo",
+"quorum": "Maioria absoluta com a presença de 2/3 dos Membros",
 "obs": "LEITURA DOS PARECERES",
 "vista": false,
 "temas": []

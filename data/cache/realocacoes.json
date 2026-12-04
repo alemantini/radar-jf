@@ -12500,5 +12500,39 @@
 ],
 "id": 148549,
 "data": "2026-12-01"
+},
+"148620": {
+"num": "247",
+"valor": 1482000.0,
+"para": [
+[
+"RH",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.1.90.11",
+1282000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentados/Pensionistas",
+"3.1.90.01",
+200000.0
+]
+],
+"de": [
+[
+"RH",
+"Manter o Sistema Educacional em Pleno Funcionamento - Ensino Fundamental",
+"3.1.90.94",
+1282000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentados/Pensionistas",
+"3.1.90.92",
+200000.0
+]
+],
+"id": 148620,
+"data": "2026-12-03"
 }
 }
