@@ -2970,5 +2970,260 @@
 "temas": []
 }
 ]
+},
+{
+"data": "2026-12-07",
+"cod": "5200",
+"nome": "5ª Reunião Ordinária - 12º Período",
+"hora": "17:30",
+"url": "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5200",
+"itens": [
+{
+"n": 1,
+"fase": "Veto Parcial",
+"proposicao": "Projeto de Lei 50/2025",
+"ementa": "Institui diretrizes de responsabilidade social nas contratações públicas municipais, com previsão de cláusula social para adoção da escala 5x2 nos contratos de prestação de serviços terceirizados com dedicação de mão de obra, e dá outras providências.",
+"autoria": "Vereadora Cida Oliveira",
+"quorum": "Maioria absoluta",
+"obs": "VISTA Vereadores Letícia Delgado, Juraci Scheffer, Laiz Perrut, André Mariano, Luiz Otávio Fernandes Coelho - Pardal, Marlon Siqueira e Kátia Franco",
+"vista": true,
+"temas": [
+"Trabalho"
+]
+},
+{
+"n": 2,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 238/2026",
+"ementa": "Estabelece diretrizes para incentivo à implantação de condomínios residenciais 60+, destinados à promoção de moradia acessível, do envelhecimento ativo e da inclusão social da pessoa idosa.",
+"autoria": "Vereador Julinho Rossignoli",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Pessoas idosas",
+"Homenagens"
+]
+},
+{
+"n": 3,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 219/2026",
+"ementa": "Institui a Semana Municipal de Conscientização sobre a Acessibilidade e a Inclusão da Pessoa com Deficiência no âmbito do Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Fiote",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 4,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 217/2026",
+"ementa": "Institui as Diretrizes para a Política Municipal de Assistência Integral às Mulheres Vítimas de Violência Sexual no âmbito do Município, e dá outras providências.",
+"autoria": "Vereador Fiote",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 5,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 274/2026",
+"ementa": "Concede o Título de Cidadão Honorário de Juiz de Fora ao Sr. Marcelo Baptista de Oliveira.",
+"autoria": "Vereador Marlon Siqueira",
+"quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Homenagens"
+]
+},
+{
+"n": 6,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 272/2026",
+"ementa": "Outorga de Título Cidadão Honorário de Juiz de Fora ao Sr. Alexandre Maximilian Seitz.",
+"autoria": "Vereador Zé Márcio-Garotinho",
+"quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 7,
+"fase": "2ª Discussão",
+"proposicao": "Mensagem do Executivo (Projeto de Lei Complementar) 4736/2026",
+"ementa": "Dispõe sobre normas para instituição de condomínios de lotes no âmbito do Município de Juiz de Fora, e dá outras providências.",
+"autoria": "Executivo",
+"quorum": "Maioria absoluta",
+"obs": "VISTA Vereadores Luiz Otávio Fernandes Coelho - Pardal, Roberta Lopes, Letícia Delgado, Juraci Scheffer, João Wagner Antoniol, Dr. Antônio Aguiar, Maurício Delgado e Vitinho. SOBRESTADO Vereador Luiz Otávio Fernandes Coelho - Pardal USARAM DA PALAVRA Vereadores Luiz Otávio Fernandes Coelho - Pardal e Juraci Scheffer. SUBSTITUTIVO APRESENTADO",
+"vista": true,
+"temas": []
+},
+{
+"n": 8,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 80/2025",
+"ementa": "Institui o Programa Municipal de Avaliação Escolar - PROVA-JF e a Bonificação de Desempenho Profissional para os docentes da rede pública municipal de Juiz de Fora, e dá outras providências.",
+"autoria": "Vereadora Roberta Lopes",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadores Juraci Scheffer e Cida Oliveira",
+"vista": true,
+"temas": [
+"Educação"
+]
+},
+{
+"n": 9,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 3/2026",
+"ementa": "Dispõe sobre a divulgação pública da agenda institucional dos compromissos oficiais do Chefe do Poder Executivo do Município de Juiz de Fora.",
+"autoria": "Vereadora Roberta Lopes",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadores Vitinho, Juraci Scheffer, Kátia Franco, Luiz Otávio Fernandes Coelho - Pardal e João Wagner Antoniol. SOBRESTADO Vereador Vitinho",
+"vista": true,
+"temas": []
+},
+{
+"n": 10,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 189/2026",
+"ementa": "Institui a \"Lei Rafaela Drumond\" que Dispõe sobre a prevenção, o combate e a responsabilização por práticas de assédio moral no âmbito da administração pública direta e indireta do Município de Juiz de Fora.",
+"autoria": "Vereador Sargento Mello Casal",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadores Laiz Perrut, Juraci Scheffer e Cida Oliveira",
+"vista": true,
+"temas": []
+},
+{
+"n": 11,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei Complementar 19/2026",
+"ementa": "Altera a Lei 6.910 de 31 de maio de 1986 e suas alterações posteriores.",
+"autoria": "Vereadora Roberta Lopes",
+"quorum": "Maioria absoluta",
+"obs": "-",
+"vista": false,
+"temas": []
+},
+{
+"n": 12,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 251/2025",
+"ementa": "Revoga o artigo 8º, da Lei Municipal nº 14.865, de 18 de abril de 2024.",
+"autoria": "Vereadora Laiz Perrut",
+"quorum": "Maioria simples",
+"obs": "-",
+"vista": false,
+"temas": []
+},
+{
+"n": 13,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 95/2026",
+"ementa": "Dispõe sobre o mapeamento, organização e divulgação dos dados sobre os impactos da crise climática na vida de meninas e mulheres no âmbito do Município de Juiz de Fora.",
+"autoria": "Vereadora Laiz Perrut",
+"quorum": "Maioria simples",
+"obs": "-",
+"vista": false,
+"temas": []
+},
+{
+"n": 14,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 446/2025",
+"ementa": "Institui o Programa Municipal de Incentivo e Valorização da Profissão de Gari no Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Sargento Mello Casal",
+"quorum": "Maioria simples",
+"obs": "-",
+"vista": false,
+"temas": []
+},
+{
+"n": 15,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 12/2024",
+"ementa": "Dispõe sobre as sanções administrativas aplicadas pelo Município de Juiz de Fora às pessoas que forem flagradas em áreas e logradouros públicos fazendo uso de drogas ilícitas em desacordo com determinação legal ou regulamentar, e dá outras providências.",
+"autoria": "Vereador Sargento Mello Casal",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadores Juraci Scheffer e Laiz Perrut. SOBRESTADO Vereadora Laiz Perrut",
+"vista": true,
+"temas": []
+},
+{
+"n": 16,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 247/2026",
+"ementa": "Torna obrigatória a divulgação de alerta de prevenção e enfrentamento ao racismo e à injúria racial em eventos abertos ao público realizados no Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereadoras Letícia Delgado e Cida Oliveira",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadores Kátia Franco, André Mariano, Laiz Perrut e Dr. Antônio Aguiar. USOU DA PALAVRA Vereador André Mariano",
+"vista": true,
+"temas": []
+},
+{
+"n": 17,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 116/2026",
+"ementa": "Dispõe sobre permissão para fechamento de loteamentos.",
+"autoria": "Vereadores Sargento Mello Casal e André Mariano",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadora Cida Oliveira",
+"vista": true,
+"temas": []
+},
+{
+"n": 18,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 20/2026",
+"ementa": "Dispõe sobre a transposição do regime jurídico celetista para o regime estatutário dos empregos públicos criados pela Lei nº 13.984, de 23 de dezembro de 2019, institui regras de opção, enquadramento e aproveitamento funcional, assegura direitos adquiridos, e dá outras providências.",
+"autoria": "Vereadores Sargento Mello Casal, André Mariano e João Wagner Antoniol",
+"quorum": "Maioria absoluta com a presença de 2/3 dos Membros",
+"obs": "VISTA Vereador Juraci Scheffer",
+"vista": true,
+"temas": [
+"Pessoas idosas"
+]
+},
+{
+"n": 19,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 84/2026",
+"ementa": "Dispõe sobre garantias aos trabalhadores vinculados a contratos de prestação de serviços terceirizados no âmbito do Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Sargento Mello Casal",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadores Sargento Mello Casal, Laiz Perrut, Juraci Scheffer, Vitinho, Letícia Delgado, Luiz Otávio Fernandes Coelho - Pardal e João Wagner Antoniol. SOBRESTADO Vereadora Laiz Perrut. USARAM DA PALAVRA Vereadores Sargento Mello Casal, Laiz Perrut e Juraci Scheffer",
+"vista": true,
+"temas": [
+"Trabalho"
+]
+},
+{
+"n": 20,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 210/2026",
+"ementa": "Dispõe sobre Denominação de Logradouro Público (Rua dos Ciganos).",
+"autoria": "Vereadora Cida Oliveira",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": [
+"Homenagens"
+]
+},
+{
+"n": 21,
+"fase": "1ª Discussão",
+"proposicao": "Mensagem do Executivo (Projeto de Lei) 4741/2026",
+"ementa": "Transmuda o regime de concessão de direito real de uso a Gleba A-2 em doação, à CODEME Engenharia S/A, e dá outras providências.",
+"autoria": "Executivo",
+"quorum": "Maioria absoluta com a presença de 2/3 dos Membros",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": []
+}
+]
 }
 ]
