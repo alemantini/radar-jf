@@ -12534,5 +12534,39 @@
 ],
 "id": 148620,
 "data": "2026-12-03"
+},
+"148707": {
+"num": "248",
+"valor": 840000.0,
+"para": [
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.30",
+840000.0
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.39",
+410000.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.92",
+210000.0
+],
+[
+"Secretaria de Saúde",
+"Qualificação da Atenção Hospitalar",
+"3.3.90.39",
+220000.0
+]
+],
+"id": 148707,
+"data": "2026-12-04"
 }
 }

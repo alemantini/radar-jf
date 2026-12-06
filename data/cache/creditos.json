@@ -31340,5 +31340,67 @@
 "id": 148699,
 "data": "2026-12-04",
 "num": "18.100"
+},
+"148729": {
+"tipo": "suplementar",
+"valor": 358240.21,
+"para": [
+[
+"Secretaria de Assistência Social",
+258240.21,
+{
+"08": 258240.21
+}
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+100000.0,
+{
+"13": 100000.0
+}
+]
+],
+"de": [
+[
+"Secretaria de Assistência Social",
+258240.21,
+{
+"08": 258240.21
+}
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+100000.0,
+{
+"13": 100000.0
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 148729,
+"data": "2026-12-04",
+"num": "18.101"
+},
+"148730": {
+"tipo": "suplementar",
+"valor": 35145.81,
+"para": [
+[
+"Secretaria de Assistência Social",
+35145.81,
+{
+"08": 35145.81
+}
+]
+],
+"de": [],
+"fontes": [
+"Saldo do ano anterior (superávit financeiro)"
+],
+"id": 148730,
+"data": "2026-12-05",
+"num": "18.102"
 }
 }
