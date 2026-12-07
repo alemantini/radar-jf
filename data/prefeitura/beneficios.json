@@ -1,0 +1,12 @@
+{
+  "apurado_em": "07/12/2026",
+  "competencia": "outubro de 2026",
+  "obs": "Contagem feita nos arquivos de pagamento do Portal da Transparência (CGU), filtrando o código SIAFI 4733 (Juiz de Fora). Só totais, sem nome nem NIS de ninguém. Conferido duas vezes: pelo nome do município e pelo código.",
+  "bolsa_familia": {"familias": 24613, "valor": 19260900.00, "medio": 782.55, "minimo": 346.00, "maximo": 3008.00},
+  "bpc": {"beneficios": 15475, "valor": 25085744.03, "menores_16": 3358, "judiciais": 2030},
+  "ranking_mg": [["Belo Horizonte", 122282], ["Contagem", 39244], ["Uberlândia", 30571], ["Ribeirão das Neves", 27912], ["Betim", 26303], ["Montes Claros", 25996], ["Juiz de Fora", 24613], ["Uberaba", 16390]],
+  "fontes": [
+    ["Portal da Transparência, Novo Bolsa Família, outubro de 2026", "https://portaldatransparencia.gov.br/download-de-dados/novo-bolsa-familia/202610"],
+    ["Portal da Transparência, BPC, outubro de 2026", "https://portaldatransparencia.gov.br/download-de-dados/bpc/202610"]
+  ]
+}

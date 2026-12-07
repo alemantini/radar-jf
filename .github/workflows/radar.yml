@@ -164,6 +164,7 @@ jobs:
           if [ -f data/prefeitura/emendas_eventos.json ]; then cp data/prefeitura/emendas_eventos.json site/dados/prefeitura/; fi
           if [ -f data/prefeitura/captacao.json ]; then cp data/prefeitura/captacao.json site/dados/prefeitura/; fi
           if [ -f data/prefeitura/educacao.json ]; then cp data/prefeitura/educacao.json site/dados/prefeitura/; fi
+          if [ -f data/prefeitura/beneficios.json ]; then cp data/prefeitura/beneficios.json site/dados/prefeitura/; fi
           if [ -f data/prefeitura/viagens.json ]; then cp data/prefeitura/viagens.json site/dados/prefeitura/; fi
           if [ -f data/prefeitura/empregos.json ]; then cp data/prefeitura/empregos.json site/dados/prefeitura/; fi
           if [ -f data/camara_comparada.json ]; then cp data/camara_comparada.json site/dados/; fi

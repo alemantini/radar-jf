@@ -477,6 +477,38 @@ async function pgEducacao() {
     <p class="sub fonte-linha">Fontes: ${D.fontes.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}. Apuração de ${esc(D.apurado_em)}.</p>`;
 }
 
+// ---------- Benefícios sociais ----------
+let BENEFICIOS = null;
+async function pgBeneficios() {
+  if (!BENEFICIOS) {
+    app.innerHTML = '<p class="carregando">Carregando…</p>';
+    try { BENEFICIOS = await fetch("dados/prefeitura/beneficios.json").then(r => r.json()); }
+    catch (e) { app.innerHTML = "<h1>Benefícios sociais</h1><p>Os dados ainda não estão disponíveis.</p>"; return; }
+  }
+  const D = BENEFICIOS, B = D.bolsa_familia, P = D.bpc;
+  const reaisC = x => "R$ " + x.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const maxR = D.ranking_mg[0][1];
+  app.innerHTML = `
+    <h1>Benefícios sociais em Juiz de Fora</h1>
+    <p class="sub">Quantas famílias e pessoas da cidade receberam o Bolsa Família e o BPC em ${esc(D.competencia)}, e quanto dinheiro isso trouxe para Juiz de Fora. Números contados nos arquivos oficiais de pagamento do Governo Federal.</p>
+    <div class="nums"><span><b>${fmt(B.familias)}</b>famílias receberam o Bolsa Família</span><span><b>${fmt(P.beneficios)}</b>pessoas receberam o BPC</span><span><b>${reaisCurto(B.valor + P.valor)}</b>pagos na cidade no mês, somando os dois</span></div>
+
+    <h2>Bolsa Família</h2>
+    <p>Em ${esc(D.competencia)}, <b>${fmt(B.familias)} famílias</b> de Juiz de Fora receberam o Bolsa Família. O programa pagou <b>${reaisC(B.valor)}</b> no mês, uma média de <b>${reaisC(B.medio)}</b> por família. O valor varia com o tamanho da família e a idade dos filhos: o menor pagamento na cidade foi de ${reaisC(B.minimo)} e o maior, de ${reaisC(B.maximo)}.</p>
+    <h3>As cidades de Minas com mais famílias no Bolsa Família</h3>
+    <p class="sub">Juiz de Fora é a 7ª do estado. Belo Horizonte, Contagem, Ribeirão das Neves e Betim ficam na região metropolitana da capital.</p>
+    ${D.ranking_mg.map(([n, x], i) => `<div class="barra-l ${n === "Juiz de Fora" ? "jf" : ""}"><span class="bl-t">${i + 1}º ${esc(n)}</span><span class="bl-b"><i style="width:${Math.round(100 * x / maxR)}%"></i></span><span class="bl-v">${fmt(x)}</span></div>`).join("")}
+
+    <h2>BPC (Benefício de Prestação Continuada)</h2>
+    <p>O BPC paga um salário mínimo por mês a idosos com 65 anos ou mais e a pessoas com deficiência de família de baixa renda. Não é aposentadoria e não exige contribuição ao INSS. Em ${esc(D.competencia)}, <b>${fmt(P.beneficios)} benefícios</b> foram pagos em Juiz de Fora, somando <b>${reaisC(P.valor)}</b>.</p>
+    <p>Desses, <b>${fmt(P.menores_16)}</b> são de crianças e adolescentes com menos de 16 anos, que recebem por meio de um responsável. Outros <b>${fmt(P.judiciais)}</b> foram concedidos por decisão judicial.</p>
+    <p class="sub">O BPC atende menos gente que o Bolsa Família, mas paga mais dinheiro na cidade, porque cada benefício vale um salário mínimo.</p>
+
+    <div class="aviso"><b>O que ainda não está aqui:</b> o número de famílias no Cadastro Único e o Auxílio Gás. Esses dados vêm dos sistemas do Ministério do Desenvolvimento Social, que estavam fora do ar para manutenção quando fizemos a apuração. Quando voltarem, conferimos e atualizamos.</div>
+    <div class="aviso"><b>Como foi feito.</b> Baixamos os arquivos completos de pagamento de ${esc(D.competencia)} do Portal da Transparência e contamos só as linhas de Juiz de Fora (código 4733). No Bolsa Família, cada linha é uma família, pelo NIS do responsável; não houve NIS repetido. No BPC, cada linha é um benefício, pelo número do benefício. Contamos duas vezes, pelo nome e pelo código do município, e os totais bateram. Nenhum nome ou dado pessoal é mostrado aqui. Achou um erro? <a href="mailto:radarjflandia@gmail.com?subject=Erro%20no%20Radar">Avise aqui</a>.</div>
+    <p class="sub fonte-linha">Fontes: ${D.fontes.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}. Apuração de ${esc(D.apurado_em)}.</p>`;
+}
+
 // ---------- Diário Oficial pesquisável ----------
 const DIARIO = {resumo: null, anos: {}};
 const ATALHOS = [
@@ -554,6 +586,7 @@ async function rotaPrefeitura(p) {
   if (sub === "eventos") return pgEventosEmendas(a);
   if (sub === "captacao") return pgCaptacao();
   if (sub === "educacao") return pgEducacao();
+  if (sub === "beneficios") return pgBeneficios();
   if (sub === "diario") return pgDiario(a, b);
   if (sub === "s") return pgPrefSecretaria(a, +b);
   if (sub === "fornecedores") return pgPrefFornecedores(a);
