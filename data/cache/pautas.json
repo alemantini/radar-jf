@@ -3440,7 +3440,7 @@
 "n": 13,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 195/2026",
-"ementa": "Dispõe sobre a concessão de Título de Cidadão Benemérito(Ilmo. Sr. Dr. Leonardo Augusto Alvim Soares)",
+"ementa": "Dispõe sobre a concessão de Título de Cidadão Benemérito (Ilmo. Sr. Dr. Leonardo Augusto Alvim Soares).",
 "autoria": "Vereador Juraci Scheffer",
 "quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
 "obs": "LEITURA DOS PARECERES",
@@ -3453,7 +3453,7 @@
 "n": 14,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 194/2026",
-"ementa": "Dispõe sobre a concessão de Título de Cidadão Honorário(Ilmo. Sr. Dr. Chamel José Akl)",
+"ementa": "Dispõe sobre a concessão de Título de Cidadão Honorário (Ilmo. Sr. Dr. Chamel José Akl).",
 "autoria": "Vereador Juraci Scheffer",
 "quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
 "obs": "LEITURA DOS PARECERES",
@@ -3466,7 +3466,7 @@
 "n": 15,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 71/2026",
-"ementa": "Dispõe sobre a concessão de Diploma de Honra ao Mérito.(José Armando Pinheiro da Silveira)",
+"ementa": "Dispõe sobre a concessão de Diploma de Honra ao Mérito (José Armando Pinheiro da Silveira).",
 "autoria": "Vereadora Letícia Delgado",
 "quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
 "obs": "LEITURA DOS PARECERES",
@@ -3488,7 +3488,7 @@
 "n": 17,
 "fase": "Veto Total",
 "proposicao": "Projeto de Lei 128/2026",
-"ementa": "Autoriza o Poder Executivo a conceder a isenção de pagamento da taxa de esgoto nas contas da Companhia de Saneamento Municipal - CESAMA, em áreas de inundação no Município de Juiz de Fora.",
+"ementa": "Autoriza o Poder Executivo a conceder a isenção de pagamento da taxa de esgoto nas contas da Companhia de Saneamento Municipal (Cesama) em propriedades localizadas em áreas de inundação no Município de Juiz de Fora.",
 "autoria": "Vereador André Mariano",
 "quorum": "Maioria absoluta",
 "obs": "LEITURA DOS PARECERES",
@@ -3548,7 +3548,7 @@
 "n": 4,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 195/2026",
-"ementa": "Dispõe sobre a concessão de Título de Cidadão Benemérito(Ilmo. Sr. Dr. Leonardo Augusto Alvim Soares)",
+"ementa": "Dispõe sobre a concessão de Título de Cidadão Benemérito (Ilmo. Sr. Dr. Leonardo Augusto Alvim Soares).",
 "autoria": "Vereador Juraci Scheffer",
 "quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
 "obs": "COMISSÃO DE REDAÇÃO",
@@ -3561,7 +3561,7 @@
 "n": 5,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 194/2026",
-"ementa": "Dispõe sobre a concessão de Título de Cidadão Honorário(Ilmo. Sr. Dr. Chamel José Akl)",
+"ementa": "Dispõe sobre a concessão de Título de Cidadão Honorário (Ilmo. Sr. Dr. Chamel José Akl).",
 "autoria": "Vereador Juraci Scheffer",
 "quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
 "obs": "COMISSÃO DE REDAÇÃO",
@@ -3574,7 +3574,7 @@
 "n": 6,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 71/2026",
-"ementa": "Dispõe sobre a concessão de Diploma de Honra ao Mérito.(José Armando Pinheiro da Silveira)",
+"ementa": "Dispõe sobre a concessão de Diploma de Honra ao Mérito (José Armando Pinheiro da Silveira).",
 "autoria": "Vereadora Letícia Delgado",
 "quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
 "obs": "COMISSÃO DE REDAÇÃO",
@@ -3659,6 +3659,109 @@
 "obs": "COMISSÃO DE REDAÇÃO",
 "vista": false,
 "temas": []
+}
+]
+},
+{
+"data": "2026-12-09",
+"cod": "5206",
+"nome": "7ª Reunião Ordinária - 12º Período",
+"hora": "17:30",
+"url": "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5206",
+"itens": [
+{
+"n": 1,
+"fase": "Veto Parcial",
+"proposicao": "Projeto de Lei 50/2025",
+"ementa": "Institui diretrizes de responsabilidade social nas contratações públicas municipais, com previsão de cláusula social para adoção da escala 5x2 nos contratos de prestação de serviços terceirizados com dedicação de mão de obra, e dá outras providências.",
+"autoria": "Vereadora Cida Oliveira",
+"quorum": "Maioria absoluta",
+"obs": "VISTA Vereadores Letícia Delgado, Juraci Scheffer, Laiz Perrut, André Mariano, Luiz Otávio Fernandes Coelho - Pardal, Marlon Siqueira, Kátia Franco e Sargento Mello Casal",
+"vista": true,
+"temas": [
+"Trabalho"
+]
+},
+{
+"n": 2,
+"fase": "2ª Discussão",
+"proposicao": "Mensagem do Executivo (Projeto de Lei Complementar) 4736/2026",
+"ementa": "Dispõe sobre normas para instituição de condomínios de lotes no âmbito do Município de Juiz de Fora, e dá outras providências.",
+"autoria": "Executivo",
+"quorum": "Maioria absoluta",
+"obs": "VISTA Vereadores Luiz Otávio Fernandes Coelho - Pardal, Roberta Lopes, Letícia Delgado, Juraci Scheffer, João Wagner Antoniol, Dr. Antônio Aguiar, Maurício Delgado, Vitinho e João do Joaninho. SOBRESTADO Vereador Luiz Otávio. Fernandes Coelho - Pardal USARAM DA PALAVRA Vereadores Luiz Otávio Fernandes Coelho - Pardal e Juraci Scheffer. SUBSTITUTIVO APRESENTADO",
+"vista": true,
+"temas": []
+},
+{
+"n": 3,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei Complementar 19/2026",
+"ementa": "Altera a Lei 6.910 de 31 de maio de 1986 e suas alterações posteriores.",
+"autoria": "Vereadora Roberta Lopes",
+"quorum": "Maioria absoluta",
+"obs": "VISTA Vereador Negro Bússola",
+"vista": true,
+"temas": []
+},
+{
+"n": 4,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 3/2026",
+"ementa": "Dispõe sobre a divulgação pública da agenda institucional dos compromissos oficiais do Chefe do Poder Executivo do Município de Juiz de Fora.",
+"autoria": "Vereadora Roberta Lopes",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadores Vitinho, Juraci Scheffer, Kátia Franco, Luiz Otávio Fernandes Coelho - Pardal, João Wagner Antoniol e André Mariano. SOBRESTADO Vereador Vitinho",
+"vista": true,
+"temas": []
+},
+{
+"n": 5,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 80/2025",
+"ementa": "Institui o Programa Municipal de Avaliação Escolar - PROVA-JF e a Bonificação de Desempenho Profissional para os docentes da rede pública municipal de Juiz de Fora, e dá outras providências.",
+"autoria": "Vereadora Roberta Lopes",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadores Juraci Scheffer, Cida Oliveira e Letícia Delgado",
+"vista": true,
+"temas": [
+"Educação"
+]
+},
+{
+"n": 6,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 165/2026",
+"ementa": "Dispõe sobre a instalação de parque infantil em todas as praças e áreas públicas de lazer do Município de Juiz de Fora, com a finalidade de atender ao Plano Municipal pela Primeira Infância, instituído pela Lei nº15.172, de 05 de agosto de 2025, e dá outras providências.",
+"autoria": "Vereador João Wagner Antoniol",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadora Roberta Lopes",
+"vista": true,
+"temas": []
+},
+{
+"n": 7,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 116/2026",
+"ementa": "Dispõe sobre permissão para fechamento de loteamentos.",
+"autoria": "Vereadores Sargento Mello Casal e André Mariano",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadoras Cida Oliveira e Laiz Perrut",
+"vista": true,
+"temas": []
+},
+{
+"n": 8,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 20/2026",
+"ementa": "Dispõe sobre a transposição do regime jurídico celetista para o regime estatutário dos empregos públicos criados pela Lei nº 13.984, de 23 de dezembro de 2019, institui regras de opção, enquadramento e aproveitamento funcional, assegura direitos adquiridos, e dá outras providências.",
+"autoria": "Vereadores Sargento Mello Casal, André Mariano e João Wagner Antoniol",
+"quorum": "Maioria absoluta com a presença de 2/3 dos Membros",
+"obs": "VISTA Vereadores Juraci Scheffer e Letícia Delgado",
+"vista": true,
+"temas": [
+"Pessoas idosas"
+]
 }
 ]
 }
