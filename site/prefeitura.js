@@ -609,6 +609,7 @@ async function rotaPrefeitura(p) {
   if (sub === "saude") return pgSaude();
   if (sub === "empregos") return pgEmpregos(a);
   if (sub === "onibus") return pgOnibus();
+  if (sub === "subsidio") return pgSubsidioPrevisto();
   return pgPrefInicio();
 }
 
@@ -1350,6 +1351,83 @@ async function pgEmpregos(anoSet) {
     <p class="sub fonte-linha">Fonte: Novo CAGED, Ministério do Trabalho e Emprego. Mês a mês, ano a ano e comparação entre cidades: tabelas oficiais do ministério (série por município sem ajustes), com dados até ${MX[um - 1]} de ${ua}. Setores e salário de entrada: microdados organizados pela <a href="https://basedosdados.org" target="_blank" rel="noopener">Base dos Dados</a>, até ${MX[sm - 1]} de ${sa}. O ministério também divulga o acumulado "com ajustes", que inclui declarações entregues fora do prazo e por isso fica um pouco diferente. <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged" target="_blank" rel="noopener">Página do Novo CAGED</a>.</p>`;
 }
 
+// ---------- Subsídio do transporte coletivo: pago x previsto na LOA 2027 (conferido em 08/12/2026) ----------
+function pgSubsidioPrevisto() {
+  const lk = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const R2512 = "https://www.pjf.mg.gov.br/transparencia/despesas_publicas/mensal_consolidada/arquivos/pdf/2512.pdf";
+  const R2611 = "https://www.pjf.mg.gov.br/transparencia/despesas_publicas/mensal_consolidada/arquivos/pdf/2611.pdf";
+  const LOA = "https://www.camarajf.mg.gov.br/sal/proposicao.php?num=163866";
+  const ANEXO = "https://www.camarajf.mg.gov.br/sal/textop.php?idt=308696";
+  const MESES = [["Janeiro", 15000000], ["Fevereiro", 15000000], ["Março", 10000000], ["Abril", 9278500], ["Maio", 10721500], ["Junho", 5000000], ["Julho", 5000000], ["Agosto", 7300000], ["Setembro", 10000000], ["Outubro", 14000000]];
+  const mxM = Math.max(...MESES.map(m => m[1]));
+  const ANOS = [["2025", 134500000, "pago no ano"], ["2026", 101300000, "pago até novembro"], ["2027", 100000000.03, "previsto na proposta de orçamento"]];
+  const mxA = Math.max(...ANOS.map(a => a[1]));
+  app.innerHTML = `
+    <h1>Subsídio ao transporte coletivo: quanto foi pago e quanto está previsto</h1>
+    <p class="sub">A Prefeitura paga todo mês um subsídio para cobrir a parte do custo dos ônibus que a passagem não cobre. Esta página compara o que já foi pago em 2025 e 2026 com o que a proposta de orçamento de 2027 reserva para isso. Dados oficiais conferidos em 08/12/2026.</p>
+    <div class="faixa-nums">
+      <div><b>R$ 134,5 mi</b><span>pagos em 2025</span></div>
+      <div><b>R$ 101,3 mi</b><span>pagos em 2026, até novembro</span></div>
+      <div><b>R$ 100,0 mi</b><span>previstos para 2027 na proposta de orçamento (LOA)</span></div>
+    </div>
+    <div class="aviso-forte"><b>O valor previsto para 2027 é menor do que o já pago em 2026 antes do fim do ano.</b> Até novembro de 2026 a Prefeitura já tinha pago R$ 101,3 milhões; para o ano inteiro de 2027, a proposta enviada à Câmara reserva R$ 100,0 milhões.</div>
+
+    <h2>Ano a ano</h2>
+    ${ANOS.map(([a, v, s]) => `<div class="tp-linha"><div class="tp-tit"><b>${a}</b><span>${reais(v)} · ${s}</span></div><span class="tp-barra"><i style="width:${100 * v / mxA}%"></i></span></div>`).join("")}
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>Ano</th><th>Valor</th><th>Situação</th><th>Fonte</th></tr></thead><tbody>
+      <tr><td>2025</td><td>R$ 134.500.000,00</td><td>pago no ano</td><td>${lk(R2512, "Relatório de despesas até dezembro/2025")}</td></tr>
+      <tr><td>2026</td><td>R$ 101.300.000,00</td><td>pago até novembro</td><td>${lk(R2611, "Relatório de despesas até novembro/2026")}</td></tr>
+      <tr><td>2027</td><td>R$ 100.000.000,03</td><td>previsto na LOA</td><td>${lk(ANEXO, "Mensagem nº 4738/2026, Anexo VI")}</td></tr>
+    </tbody></table></div>
+    <ul>
+      <li><b>2025:</b> R$ 128,0 milhões foram pagos pela ação de transporte coletivo, incluindo R$ 16,0 milhões pagos em janeiro como despesas de exercícios anteriores (DEA), isto é, subsídio de anos passados. Outros R$ 6,5 milhões foram pagos em novembro na ação "Segurança no Trânsito", lançados pela Secretaria de Mobilidade Urbana; desses, R$ 6.127.812,56 saíram da fonte "Recursos vinculados ao trânsito".</li>
+      <li><b>2026:</b> quase tudo foi pago pela ação de transporte coletivo, mas os R$ 5,0 milhões de junho foram lançados na ação "Gestão Institucional".</li>
+      <li><b>2027:</b> a proposta reserva os R$ 100,0 milhões em uma única ação, "Gestão de Transporte Coletivo".</li>
+    </ul>
+
+    <h2>Quem recebe</h2>
+    <p>Os pagamentos são feitos à <b>Associação Profissional das Empresas de Transporte de Passageiros de Juiz de Fora</b> (CNPJ 19.002.476/0001-90), que repassa às empresas de ônibus.</p>
+
+    <h2>Como o subsídio é classificado</h2>
+    <p>O subsídio é lançado como <b>subvenção econômica em despesa de capital</b> (natureza 4.4.60.45), no grupo de <b>investimentos</b>. Foi assim nos pagamentos de 2025 e 2026 (os R$ 16,0 milhões de anos anteriores, em janeiro de 2025, aparecem como 4.4.60.92, despesas de exercícios anteriores) e é assim na proposta para 2027.</p>
+    <p>Na LOA 2027, a despesa está na ação "Gestão de Transporte Coletivo" (código 26.453.0014.2156), do programa "Transporte para Todos", e os R$ 100,0 milhões vêm de recursos livres do Tesouro:</p>
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>Fonte</th><th>Valor previsto para 2027</th></tr></thead><tbody>
+      <tr><td>1.500 (recursos não vinculados de impostos)</td><td>R$ 46.838.485,92</td></tr>
+      <tr><td>1.501 (outros recursos não vinculados)</td><td>R$ 53.161.514,11</td></tr>
+      <tr><td><b>Total</b></td><td><b>R$ 100.000.000,03</b></td></tr>
+    </tbody></table></div>
+
+    <h2>Pagamento com recursos de operação de crédito</h2>
+    <p>Em 2026, um dos pagamentos foi feito com a fonte <b>"Recursos de Operações de Crédito"</b>, isto é, dinheiro de empréstimo:</p>
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>Empenho</th><th>Data do empenho</th><th>Pagamento</th><th>Valor</th><th>Fonte</th></tr></thead><tbody>
+      <tr><td>2026NE00650</td><td>30/04/2026</td><td>07/05/2026</td><td>R$ 3.478.500,00</td><td>2754000000, Recursos de Operações de Crédito</td></tr>
+    </tbody></table></div>
+    <p class="sub">Esse empenho substituiu o 2026NE00510, de 08/04/2026, que também estava na mesma fonte e ficou zerado.</p>
+
+    <h2>Pagamentos de 2026 por mês</h2>
+    <p class="sub">Valor pago, agrupado pelo mês do empenho. O empenho de outubro reservou R$ 14,7 milhões, dos quais R$ 14,0 milhões estavam pagos até 19/11/2026.</p>
+    ${MESES.map(([m, v]) => `<div class="tp-linha"><div class="tp-tit"><b>${m}</b><span>${reais(v, false)}</span></div><span class="tp-barra"><i style="width:${100 * v / mxM}%"></i></span></div>`).join("")}
+    <p><b>Total até novembro: R$ 101.300.000,00</b></p>
+
+    <h2>Perguntas em aberto</h2>
+    <ul>
+      <li>Como R$ 100 milhões serão suficientes em 2027, se em 2026 o valor pago já passou disso antes de dezembro?</li>
+      <li>Em 2025 e 2026, parte do subsídio saiu de outras ações (Segurança no Trânsito e Gestão Institucional). Isso vai se repetir em 2027, fora dos R$ 100 milhões previstos?</li>
+      <li>Por que um subsídio destinado à tarifa e às gratuidades é classificado como despesa de capital (investimento)?</li>
+      <li>Qual contrato de operação de crédito permitiu o pagamento de R$ 3,48 milhões de subsídio em maio de 2026?</li>
+    </ul>
+    <div class="info">Para ver o subsídio desde 2022 e os pagamentos mais recentes, veja a página <a href="#/prefeitura/onibus">Subsídio dos ônibus</a>.</div>
+
+    <h2>Fontes oficiais</h2>
+    <ul>
+      <li>${lk(R2512, "Despesas empenhadas, liquidadas e pagas até dezembro/2025 (Portal da Transparência PJF)")}</li>
+      <li>${lk(R2611, "Despesas empenhadas, liquidadas e pagas até novembro/2026 (Portal da Transparência PJF)")}</li>
+      <li>${lk(LOA, "LOA 2027, Mensagem nº 4738/2026 (Câmara Municipal)")}</li>
+      <li>${lk(ANEXO, "Anexo VI da LOA 2027, despesa por programa de trabalho")}</li>
+    </ul>
+    <p class="sub fonte-linha">Como foi feita a conta: somamos, nos relatórios oficiais de despesas da Prefeitura, todos os empenhos ao CNPJ 19.002.476/0001-90 com natureza de subvenção econômica (4.4.60.45 e, para anos anteriores, 4.4.60.92). Vale-transporte e bilhetes comprados para servidores não entram. O valor de 2027 é o da proposta de orçamento em tramitação na Câmara e ainda pode mudar até a aprovação.</p>`;
+}
+
 // ---------- Subsídio dos ônibus ----------
 async function pgOnibus() {
   const D = await temaPref("onibus");
@@ -1401,6 +1479,7 @@ async function pgOnibus() {
     ${(D.recentes || []).slice(0, 8).map(r => `<div class="linha"><span class="nm">${dataBR(r.d)} · empenho ${esc(r.num)}${r.tipo === "atrasado" ? " · atrasado" : ""}<br><small class="sub">${esc(r.hist.toLowerCase())}</small></span><span class="vl">${reais(r.v)}</span></div>`).join("")}
     <div class="info" style="margin-top:16px"><b>Não confundir com vale-transporte.</b> A Prefeitura também compra passagens da mesma associação para o vale-transporte dos servidores: R$ ${mi(D.anos[ultCheio].vale)} milhões em ${ultCheio}. Isso é benefício dos funcionários, não subsídio, e não entra nos números acima.</div>
     <h2>O que vem por aí</h2>
+    <p>Para 2027, a proposta de orçamento reserva R$ 100,0 milhões, menos do que o já pago em 2026 até novembro. Veja <a href="#/prefeitura/subsidio">Subsídio: pago x previsto para 2027</a>.</p>
     <p>A Prefeitura abriu uma licitação para escolher as empresas que vão operar os ônibus por 15 anos, num contrato estimado em R$ 7,36 bilhões. Em março de 2026, o Tribunal de Contas do Estado mandou suspender a licitação, e em julho negou, por unanimidade, o recurso da Prefeitura (Diário Oficial de Contas de 27/03/2026 e de 07/07/2026).</p>
     <p class="sub fonte-linha">Fonte: arquivos de despesas do Portal da Transparência da Prefeitura (empenhos ao CNPJ ${esc(D.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5"))}), de 2022 a ${ua}${D.dados_ate ? `, com dados até ${dataBR(D.dados_ate)}` : ""}. O valor é o empenhado (o que a Prefeitura se comprometeu a pagar, já descontados os cancelamentos). Os números de 2022 a 2024 foram somados dos arquivos oficiais desses anos. Jornais publicaram valores diferentes para alguns anos; o Radar usa só os arquivos oficiais.</p>`;
 }
