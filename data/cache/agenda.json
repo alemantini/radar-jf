@@ -20,5 +20,49 @@
 "requerimento": "nº 6.243/2026",
 "local": "Plenário da Câmara Municipal de Juiz de Fora",
 "fonte": "https://www.camarajf.mg.gov.br/www/audiencias-publicas"
+},
+{
+"id": "259100e5af22",
+"tipo": "Audiência pública (adiada)",
+"data": "2026-12-07",
+"hora": "15:00",
+"tema": "Discussão sobre o corredor de passagem que envolve as ruas Nossa Senhora de Lourdes, Francisco Cerqueira Cruzeiro e a Avenida Ilva Melo Reis",
+"autoria": "Vereador João Wagner Antoniol (MDB)",
+"requerimento": "nº 7.271/2026 e retoma a discussão apresentada nos Requerimentos nº 2.648/2025 e nº 3.307/2026",
+"local": "Plenário da Câmara Municipal de Juiz de Fora",
+"fonte": "https://www.camarajf.mg.gov.br/www/audiencias-publicas"
+},
+{
+"id": "b5a541750f3c",
+"tipo": "Audiência pública",
+"data": "2026-12-08",
+"hora": "15:00",
+"tema": "Discute Mensagem do Executivo nº 4.738/2026 sobre a Lei Orçamentária Anual (LOA) de 2027",
+"autoria": "vereador Juraci Scheffer (PT)",
+"requerimento": "",
+"local": "Plenário da Casa Legislativa",
+"fonte": "https://www.camarajf.mg.gov.br/www/audiencias-publicas"
+},
+{
+"id": "24e2ca7967ed",
+"tipo": "Audiência pública",
+"data": "2026-12-09",
+"hora": "09:30",
+"tema": "Situação do transporte público coletivo em Juiz de Fora",
+"autoria": "João do Joaninho (PSB)",
+"requerimento": "nº 4.905/2026",
+"local": "Plenário da Câmara Municipal",
+"fonte": "https://www.camarajf.mg.gov.br/www/audiencias-publicas"
+},
+{
+"id": "37fd5364f430",
+"tipo": "Audiência pública",
+"data": "2026-12-10",
+"hora": "15:00",
+"tema": "Possível mudança na forma de execução dos serviços do Projeto JF Esporte Cidadania",
+"autoria": "Vereadores Sargento Mello Casal (PL) e Fiote (PDT)",
+"requerimento": "nº 7.623/2026",
+"local": "Plenário da Câmara Municipal",
+"fonte": "https://www.camarajf.mg.gov.br/www/audiencias-publicas"
 }
 ]
