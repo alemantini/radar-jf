@@ -1412,18 +1412,40 @@ async function pgAgenda() {
       ${doDia.flatMap(p => p.itens).map(itemP).join("")}
       <p class="sub">A pauta é anunciada pela Câmara e pode mudar no dia, nos termos do Regimento. Os assuntos (Educação, Saúde etc.) são marcados pelo Radar a partir do texto da ementa.</p>
     </section>` : "";
+  // ----- resumo compacto: o dia (hoje ou o próximo com atividade) e os próximos dias -----
+  const hh = h => (h || "").replace(/^0/, "").replace(":00", "h").replace(":", "h");
+  const curto = (t, n) => t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t;
+  const ativ = d => [
+    ...futuros.filter(e => e.data === d).map(e => ({h: e.hora, tipo: /adiada|cancelada/i.test(e.tipo) ? "adiada" : "aud", rot: e.tipo.replace("Audiência pública", "Audiência"), tx: e.tema, ir: "aud"})),
+    ...PS.filter(p => p.data === d).map(p => ({h: p.hora, tipo: /extraordin/i.test(p.nome) ? "extra" : "sessao", rot: /extraordin/i.test(p.nome) ? "Reunião extraordinária" : "Reunião ordinária",
+      tx: p.itens.length ? `${p.itens.length} ${p.itens.length === 1 ? "item" : "itens"} na pauta` : "pauta ainda não publicada", ir: d === diaP ? "pauta" : "", url: p.url})),
+  ].sort((a, b) => (a.h || "99").localeCompare(b.h || "99"));
+  const diasAtiv = [...new Set([...futuros.map(e => e.data), ...PS.filter(p => p.data >= hoje).map(p => p.data)])].sort();
+  const dia0 = diasAtiv[0];
+  const linha = x => `<div class="hj-l hj-${x.tipo}"><span class="hj-h">${hh(x.h) || "&nbsp;"}</span><span class="hj-t"><b>${esc(x.rot)}</b> ${esc(curto(x.tx, 120))}</span>${x.ir ? `<a href="javascript:void 0" class="hj-ir" data-ir="${x.ir}">ver ›</a>` : x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener" class="hj-ir">pauta ›</a>` : ""}</div>`;
+  const blocoHoje = dia0 ? `<section class="hj">
+      <h2 class="hj-tit">${quando(dia0) === "Hoje" ? "Hoje na Câmara" : quando(dia0)}${quando(dia0) === "Hoje" ? `<small>${(() => { const [y, m, d] = dia0.split("-").map(Number); return `${DIAS[new Date(y, m - 1, d).getDay()]}, ${d} de ${MESES[m - 1]}`; })()}</small>` : ""}</h2>
+      ${ativ(dia0).map(linha).join("")}
+      ${diasAtiv.slice(1, 6).length ? `<div class="hj-prox"><b>Próximos dias</b>${diasAtiv.slice(1, 6).map(d => `<div class="hj-dia"><span class="hj-d">${quando(d)}</span><span>${ativ(d).map(x => `${hh(x.h) ? hh(x.h) + " " : ""}${esc(x.tipo === "aud" || x.tipo === "adiada" ? x.rot + ": " + curto(x.tx, 60) : x.rot)}`).join(" · ")}</span></div>`).join("")}</div>` : ""}
+      <p class="sub hj-pe">Plenário da Câmara, Rua Halfeld, 955. Ao vivo na JFTV (canal 35.1) e no YouTube da Câmara. Perguntas nas audiências pelo WhatsApp <b>(32) 99183-0706</b>, até 30 minutos depois do início.</p>
+    </section>` : "";
+  const nItens = doDia.reduce((n, p) => n + p.itens.length, 0);
   app.innerHTML = `
     <h1>Agenda da Câmara</h1>
-    ${blocoPauta}
-    <p class="sub">Audiências públicas abertas à população, com data, hora e tema. Você pode ir ao plenário ou mandar perguntas pelo WhatsApp da Câmara, <b>(32) 99183-0706</b>, até 30 minutos depois do início. A transmissão é ao vivo pela JFTV (canal 35.1) e pelo YouTube da Câmara.</p>
+    ${blocoHoje}
+    ${blocoPauta ? `<details class="pt-det" id="pt-det"><summary>Pauta completa do plenário${diaP === hoje ? " de hoje" : ` (${quando(diaP).toLowerCase()})`}: ${nItens} ${nItens === 1 ? "item" : "itens"}</summary>${blocoPauta}</details>` : ""}
     <div class="botoes-ag"><a class="btn-ag" href="webcal://jflandia.com.br/agenda.ics">${ic("agenda")} Assinar a agenda no celular</a><a class="btn-ag sec" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent("webcal://jflandia.com.br/agenda.ics")}" target="_blank" rel="noopener">Assinar no Google Agenda</a></div>
-    <h2>Próximas audiências</h2>
+    <h2 id="ag-aud">Próximas audiências</h2>
     ${futuros.length ? futuros.map(e => card(e, true)).join("") : `<p class="sub">Nenhuma audiência marcada na página oficial da Câmara por enquanto. A Câmara costuma publicar as do mês no início de cada mês; o Radar confere todo dia.</p>`}
     <h2>Reuniões ordinárias</h2>
     <p>${esc((A && A.ordinarias) || "Reuniões ordinárias de segunda a quinta às 17h30 e às sextas às 10h30.")} Veja o <a href="https://www.camarajf.mg.gov.br/www/agenda-de-reunioes" target="_blank" rel="noopener">calendário oficial</a>.</p>
     ${passados.length ? `<h2>Audiências que já aconteceram</h2>${passados.slice(0, 20).map(e => card(e, false)).join("")}<p class="sub">O que foi dito em cada uma está nas <a href="#/atas/tipo=${encodeURIComponent("Audiência pública")}">atas das audiências</a>.</p>` : ""}
     <p class="sub fonte-linha">Fontes: <a href="https://www.camarajf.mg.gov.br/sal/buscarreuniao.php" target="_blank" rel="noopener">Ordem do Dia</a> e <a href="https://www.camarajf.mg.gov.br/www/audiencias-publicas" target="_blank" rel="noopener">página de audiências públicas da Câmara Municipal</a>${A ? `, conferida em ${esc(A.atualizado.split(" ")[0].split("-").reverse().join("/"))}` : ""}. O Radar guarda o histórico a partir de outubro de 2026.</p>`;
 
+  app.querySelectorAll(".hj-ir[data-ir]").forEach(a => a.onclick = () => {
+    if (a.dataset.ir === "pauta") { const d = document.getElementById("pt-det"); if (d) { d.open = true; d.scrollIntoView({behavior: "smooth"}); } }
+    else { const h = document.getElementById("ag-aud"); if (h) h.scrollIntoView({behavior: "smooth"}); }
+  });
   app.querySelectorAll(".pt-filtro a").forEach(a => a.onclick = () => {
     app.querySelectorAll(".pt-filtro a").forEach(b => b.classList.toggle("on", b === a));
     app.querySelectorAll(".pt-item").forEach(it => it.hidden = !!a.dataset.t && !it.dataset.temas.split("|").includes(a.dataset.t));

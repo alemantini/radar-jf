@@ -916,3 +916,16 @@ a.barra-l:hover .bl-t{text-decoration:underline}
 .sinal-atual b{display:block;font-size:17px}
 .sinal-atual span{color:#b3261e;font-weight:700;font-size:14px}
 .sinal-voltar{font-weight:700;text-decoration:none;color:var(--azul);white-space:nowrap}
+/* Agenda: resumo compacto do dia */
+.hj{background:#fff;border:1px solid var(--linha);border-left:5px solid var(--verde);border-radius:var(--raio);padding:12px 14px;margin:10px 0 14px}
+.hj-tit{margin:0 0 8px;font-size:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.hj-tit small{font-size:14px;font-weight:400;color:var(--apoio);font-family:inherit}
+.hj-l{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--linha);font-size:15px;line-height:1.35}
+.hj-h{flex:none;width:3.6em;font-weight:700;font-variant-numeric:tabular-nums;color:#0b2545}
+.hj-t{flex:1;min-width:0}.hj-t b{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.02em;border-radius:20px;padding:1px 8px;margin-right:4px;background:var(--verde-claro);color:var(--verde)}
+.hj-sessao .hj-t b{background:#e7eefb;color:#1f4e9c}.hj-extra .hj-t b{background:#fff1d6;color:#8a5a00}.hj-adiada .hj-t b{background:#eee;color:#666}.hj-adiada .hj-t{color:var(--apoio);text-decoration:line-through}
+.hj-ir{flex:none;font-size:14px;font-weight:700;white-space:nowrap}
+.hj-prox{margin-top:8px;padding-top:8px;border-top:2px solid var(--linha);font-size:14px}.hj-prox>b{display:block;margin-bottom:4px}
+.hj-dia{display:flex;gap:10px;padding:3px 0;line-height:1.35}.hj-d{flex:none;width:9.5em;color:var(--apoio)}
+.hj-pe{margin:8px 0 0;font-size:13px}
+.pt-det{margin:0 0 14px}.pt-det>summary{cursor:pointer;font-weight:700;color:var(--azul);padding:8px 12px;background:var(--azul-claro);border-radius:10px}
+@media (max-width:520px){.hj-dia{flex-direction:column;gap:0}.hj-d{width:auto;font-weight:700;color:var(--tinta)}}
