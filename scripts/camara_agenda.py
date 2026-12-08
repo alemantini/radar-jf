@@ -22,14 +22,13 @@ ICS = RAIZ / "site" / "agenda.ics"
 FONTE = "https://www.camarajf.mg.gov.br/www/audiencias-publicas"
 H = {"User-Agent": "Mozilla/5.0 (RadarJF; robo de transparencia)"}
 
-ENTRADA = re.compile(
-    r"(?P<data>\d{2}/\d{2}/\d{4})\s*Tema da Audiência Pública:\s*(?P<tema>.*?)"
-    r"(?:\s*Autoria:\s*(?P<autoria>.*?))?"
-    r"(?:\s*Requerimento:\s*(?P<req>.*?))?"
-    r"(?:\s*Horário:\s*(?P<hora>.*?))?"
-    r"(?:\s*Local:\s*(?P<local>.*?))?"
-    r"(?=\s*\d{2}/\d{2}/\d{4}\s*Tema da|\s*Audiências Públicas -|\s*AUDIÊNCIAS REALIZADAS|\s*-->|$)",
-    re.S)
+MESES = {"janeiro": 1, "fevereiro": 2, "marco": 3, "abril": 4, "maio": 5, "junho": 6, "julho": 7,
+         "agosto": 8, "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12}
+# Cada audiência começa com a data (dd/mm ou dd/mm/aaaa) seguida de "Tema" (formato antigo:
+# "Tema da Audiência Pública:"; formato de dez/2026: "Tema:"). Os blocos às vezes vêm separados por "____".
+INICIO = re.compile(r"(?:^|\s|_)(?P<d>\d{1,2})/(?P<m>\d{1,2})(?:/(?P<a>\d{4}))?\s*(?P<adiada>\((?:ADIADA|CANCELADA|SUSPENSA)\))?\s*Tema(?: da Audiência Pública)?\s*:", re.I)
+CAMPOS = re.compile(r"\b(Autoria|Autor(?:es|a)?|Data|Horário|Local|Convidados|Convocados|Requerimento)\s*:", re.I)
+FIM = re.compile(r"\s*(?:_{3,}.*|AUDIÊNCIAS REALIZADAS.*|Audiências Públicas -.*|-->.*)$", re.S)
 
 
 def texto(pagina):
@@ -43,32 +42,61 @@ def hora_de(h):
     return (int(m.group(1)), int(m.group(2) or 0)) if m else None
 
 
+def ler_audiencias(t, hoje=None):
+    """Lê o texto da página oficial e devolve a lista de audiências (aceita o formato antigo e o de dez/2026)."""
+    hoje = hoje or dt.date.today()
+    cab = re.search(r"Audiências Públicas\s*-\s*([A-Za-zçÇ]+)", t)
+    mes_pag = MESES.get(sem_acento((cab.group(1) if cab else "")).lower())
+    ini = t.find("Audiências Públicas -")
+    t = t[ini:] if ini >= 0 else t
+    marcas = list(INICIO.finditer(t))
+    eventos = []
+    for i, m in enumerate(marcas):
+        bloco = t[m.end(): marcas[i + 1].start() if i + 1 < len(marcas) else len(t)]
+        bloco = FIM.sub("", bloco).strip(" _")
+        partes = CAMPOS.split(bloco)
+        tema = partes[0].strip(" ._")
+        if not tema:
+            continue
+        campos = {}
+        for k in range(1, len(partes) - 1, 2):
+            nome = sem_acento(partes[k]).lower()
+            nome = "autoria" if nome.startswith("autor") else nome
+            campos.setdefault(nome, partes[k + 1].strip(" ._"))
+        dia, mes = int(m["d"]), int(m["m"])
+        ano = int(m["a"]) if m["a"] else None
+        dm = re.search(r"(\d{1,2})/(\d{1,2})(?:/(\d{4}))?", campos.get("data", ""))
+        if dm:
+            dia, mes = int(dm.group(1)), int(dm.group(2))
+            ano = int(dm.group(3)) if dm.group(3) else ano
+        if not ano:  # página só traz dia/mês: usa o ano corrente (ou o próximo, se a página já é de janeiro)
+            ano = hoje.year + (1 if mes_pag == 1 and hoje.month == 12 else 0)
+        try:
+            d = dt.date(ano, mes, dia)
+        except ValueError:
+            continue
+        hm = hora_de(campos.get("horario"))
+        tema = re.sub(r"\s+", " ", tema)
+        eventos.append({
+            "id": hashlib.sha1(f"{d}|{tema[:80]}".encode()).hexdigest()[:12],
+            "tipo": "Audiência pública" + (" (adiada)" if m["adiada"] and "ADIADA" in m["adiada"].upper() else
+                                            " (cancelada)" if m["adiada"] else ""),
+            "data": d.isoformat(),
+            "hora": f"{hm[0]:02d}:{hm[1]:02d}" if hm else "",
+            "tema": tema,
+            "autoria": campos.get("autoria", ""),
+            "requerimento": campos.get("requerimento", ""),
+            "local": campos.get("local") or "Plenário da Câmara Municipal de Juiz de Fora",
+            "fonte": FONTE,
+        })
+    return eventos
+
+
 def coletar():
     r = requests.get(FONTE, headers=H, timeout=60)
     r.raise_for_status()
     r.encoding = r.apparent_encoding or "utf-8"
-    t = texto(r.text)
-    ini = t.find("Audiências Públicas -")
-    t = t[ini:] if ini >= 0 else t
-    eventos = []
-    for m in ENTRADA.finditer(t):
-        d = dt.datetime.strptime(m["data"], "%d/%m/%Y").date()
-        tema = (m["tema"] or "").strip(" .")
-        if not tema:
-            continue
-        hm = hora_de(m["hora"])
-        eventos.append({
-            "id": hashlib.sha1(f"{d}|{tema[:80]}".encode()).hexdigest()[:12],
-            "tipo": "Audiência pública",
-            "data": d.isoformat(),
-            "hora": f"{hm[0]:02d}:{hm[1]:02d}" if hm else "",
-            "tema": tema,
-            "autoria": (m["autoria"] or "").strip(" ."),
-            "requerimento": (m["req"] or "").strip(" ."),
-            "local": (m["local"] or "Plenário da Câmara Municipal de Juiz de Fora").strip(" ."),
-            "fonte": FONTE,
-        })
-    return eventos
+    return ler_audiencias(texto(r.text))
 
 
 SAL = "https://www.camarajf.mg.gov.br/sal/"
