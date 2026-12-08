@@ -12568,5 +12568,61 @@
 ],
 "id": 148707,
 "data": "2026-12-04"
+},
+"148765": {
+"num": "249",
+"valor": 101645.9,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.43",
+100000.0
+],
+[
+"RH",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.11",
+1645.9
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.50.41",
+100000.0
+],
+[
+"RH",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.1.90.04",
+1645.9
+]
+],
+"id": 148765,
+"data": "2026-12-07"
+},
+"148789": {
+"num": "250",
+"valor": 1957635.52,
+"para": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.90.39",
+1957635.52
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Assistência Ambulatorial e Hospitalar",
+"3.3.94.39",
+1957635.52
+]
+],
+"id": 148789,
+"data": "2026-12-08"
 }
 }
