@@ -610,6 +610,7 @@ async function rotaPrefeitura(p) {
   if (sub === "empregos") return pgEmpregos(a);
   if (sub === "onibus") return pgOnibus();
   if (sub === "subsidio") return pgSubsidioPrevisto();
+  if (sub === "loa2027") return pgLoa2027();
   return pgPrefInicio();
 }
 
@@ -2335,4 +2336,166 @@ function pgSaude() {
     <li>Onde estão as resoluções do Conselho de Saúde e a ata de 29/05/2025?</li>
   </ul>
   <p class="sub fonte-linha">Fontes: ${lk("http://siops.datasus.gov.br/consleirespfiscal.php", "SIOPS (Ministério da Saúde)")}, ${lk("https://consultafns.saude.gov.br/", "Fundo Nacional de Saúde")}, arquivos de despesas do ${fonteLink("Portal da Transparência da Prefeitura")} (2023 a 19/11/2026), ${lk("https://www.pjf.mg.gov.br/conselhos/cms/reunioes/atas/index.php", "atas do Conselho Municipal de Saúde")}, ${lk("https://www.pjf.mg.gov.br/secretarias/ss/instrumento-planejamento/arquivos/rag2025.pdf", "Relatório Anual de Gestão 2025")}, Ministério Público de Minas Gerais e imprensa local (marcada como "imprensa"). Os pontos de atenção são o que os documentos mostram; a Prefeitura pode ter explicações que não foram publicadas.</p>`;
+}
+
+
+// LOA 2027: o orçamento proposto para 2027 (Mensagem 4738/2026). Números fixos conferidos em 08/12/2026
+// no projeto de lei, na mensagem da prefeita e nos anexos publicados no sistema da Câmara (proposição 163866).
+const LOA27 = {
+  prop: "https://www.camarajf.mg.gov.br/sal/proposicao.php?num=163866",
+  sal: "https://www.camarajf.mg.gov.br/sal/",
+  receita: 5761324719.00, despesa: 5930632548.02,
+  fiscal: [2841672070.73, 3010979899.75], seguridade: [2646861682.27, 2646861682.27], investimento: [272790966.00, 272790966.00],
+  loa26: 4766374160.17, loa25: 4185215528.29, ldo27: 4810729185.55,
+  // Anexo art. 22, III da Lei 4.320 (2025 realizado, 2026 orçado, 2027 proposto), só orçamento fiscal e da seguridade
+  evol: [
+    ["Salários e encargos (pessoal)", 1861.6, 2031.6, 2200.9],
+    ["Custeio (contas do dia a dia, serviços, repasses)", 1205.1, 1614.9, 1716.0],
+    ["Investimentos (obras e equipamentos)", 278.9, 734.2, 1452.8],
+    ["Juros da dívida", 38.8, 55.9, 94.6],
+    ["Pagamento do principal da dívida", 56.8, 88.7, 95.4],
+  ],
+  credito: [68.8, 232.5, 522.2],
+  uniaoCap: [11.3, 353.4, 677.0],
+  unidades: [
+    ["Saúde (Fundo Municipal de Saúde)", 1517.2], ["Obras", 1135.2], ["JFPrev (aposentadorias e pensões)", 691.1],
+    ["Fazenda (inclui dívida e precatórios)", 367.0], ["Fundeb (educação)", 349.8], ["Educação", 327.8],
+    ["Mobilidade Urbana", 250.3], ["Recursos Humanos", 235.0], ["Demlurb (limpeza urbana)", 170.9],
+    ["Desenvolvimento Urbano e Participação Popular", 91.1], ["Câmara Municipal", 73.2], ["Licitações e Gestão de Contratos", 71.4],
+    ["Procuradoria", 59.8], ["Assistência Social", 59.1], ["Segurança Urbana e Cidadania", 37.4], ["Governo", 30.7],
+  ],
+  anexos: [
+    [1575, "Anexo 1: receita e despesa por categoria"], [1585, "Sumário geral: receita por fonte e despesa por função"],
+    [1597, "Despesa por unidade (secretarias, fundos e autarquias)"], [1590, "Evolução das receitas e despesas (2025 a 2027)"],
+    [1594, "Gastos obrigatórios com saúde"], [1589, "Gastos obrigatórios com educação"], [1593, "Investimento da Cesama"],
+    [1595, "Orçamento da primeira infância"], [1643, "Orçamento da Câmara"],
+  ],
+};
+
+function pgLoa2027() {
+  const L = LOA27;
+  const lk = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const doc = (p, t) => lk(L.sal + p, t);
+  const bi = v => "R$ " + (v / 1e9).toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " bi";
+  const mi = v => "R$ " + Math.round(v / 1e6).toLocaleString("pt-BR") + " mi";
+  const miN = v => "R$ " + v.toLocaleString("pt-BR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + " mi";
+  const p1 = v => v.toLocaleString("pt-BR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%";
+  const ofi = `<span class="lo-selo">documento oficial</span>`;
+  const auditor = (txt) => `<details class="lo-aud"><summary>${ic("lupa")} Olhar de auditor</summary>${txt}</details>`;
+  const deficit = L.despesa - L.receita;
+  const cresc = 100 * (L.despesa / L.loa26 - 1);
+  const mxU = L.unidades[0][1];
+  const mxE = Math.max(...L.evol.map(e => e[3]));
+  const anoCol = (rot, v, mx, cls) => `<span class="lo-l">${rot}</span><span class="bl-b"><i class="${cls}" style="width:${100 * v / mx}%"></i></span><span class="bl-v">${miN(v)}</span>`;
+  app.innerHTML = `
+  <style>
+    .lo-selo{font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;margin-left:6px;white-space:nowrap;background:var(--verde-claro);color:var(--verde)}
+    .lo-aud{background:var(--azul-claro);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}.lo-aud summary{cursor:pointer;font-weight:700;color:var(--azul)}.lo-aud svg{width:16px;height:16px;vertical-align:-3px}
+    .lo-balanca{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.lo-balanca div{border-radius:14px;padding:14px;text-align:center}.lo-balanca .rc{background:var(--verde-claro)}.lo-balanca .dp{background:#fdecea}.lo-balanca b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1.1}
+    .lo-buraco{text-align:center;font-size:17px;margin:4px 0 14px}.lo-buraco b{color:#c0392b}
+    .lo-evo{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;margin:6px 0 16px;font-size:14px}.lo-evo .bl-b{display:block;height:12px;background:#eef1f4;border-radius:99px;overflow:hidden}.lo-evo i{display:block;height:100%;border-radius:99px}
+    .lo-evo i.a25{background:#9aa5b1}.lo-evo i.a26{background:#3b7dd8}.lo-evo i.a27{background:#0f6b4b}.lo-l{color:var(--apoio)}.bl-v{text-align:right;font-variant-numeric:tabular-nums}
+    .lo-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-bottom:8px}.lo-leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+    .lo-tab{width:100%;border-collapse:collapse;margin:10px 0}.lo-tab td,.lo-tab th{padding:6px;border-bottom:1px solid var(--linha);font-size:14px;text-align:left}.lo-tab td.n{text-align:right;font-variant-numeric:tabular-nums}
+    @media (max-width:520px){.lo-balanca b{font-size:24px}}
+  </style>
+  <h1>Orçamento de 2027: o que a Prefeitura propõe</h1>
+  <p class="sub">O projeto da Lei Orçamentária Anual (LOA) de 2027 diz quanto a Prefeitura de Juiz de Fora espera arrecadar e quanto pode gastar no ano que vem. Ele está na Câmara e precisa ser votado até o fim do ano. Tudo aqui foi tirado dos documentos oficiais do projeto (${lk(L.prop, "Mensagem do Executivo 4738/2026")}).</p>
+  <p class="sub">Números conferidos em 08/12/2026. Situação: em tramitação na Comissão de Finanças. Audiência pública marcada para 08/12/2026, às 15h, na Câmara.</p>
+
+  <div class="faixa-nums">
+    <div><b>${bi(L.despesa)}</b><span>de despesa proposta para 2027</span></div>
+    <div><b>+${p1(cresc)}</b><span>sobre o orçamento aprovado para 2026 (${bi(L.loa26)})</span></div>
+    <div><b>${mi(deficit)}</b><span>a mais de despesa do que de receita</span></div>
+  </div>
+
+  <h2>A conta não fecha: a própria prefeita propõe déficit</h2>
+  <div class="lo-balanca">
+    <div class="rc">Receita estimada<b>${bi(L.receita)}</b></div>
+    <div class="dp">Despesa fixada<b>${bi(L.despesa)}</b></div>
+  </div>
+  <p class="lo-buraco">Diferença: <b>${mi(deficit)}</b> (${p1(100 * deficit / L.receita)} da receita)</p>
+  <p>No projeto de lei, o artigo 2º estima a receita em <b>R$ 5.761.324.719,00</b> e o artigo 3º fixa a despesa em <b>R$ 5.930.632.548,02</b>. Toda a diferença está no orçamento fiscal (receita de ${bi(L.fiscal[0])} para despesa de ${bi(L.fiscal[1])}); a seguridade social e o investimento da Cesama estão equilibrados. ${ofi}</p>
+  <div class="aviso-forte"><b>Não é interpretação do Radar.</b> Na mensagem que acompanha o projeto, a prefeita Margarida Salomão escreve que propõe "um déficit de 3% da receita total", com a "segurança" de que ajustes ao longo de 2027 vão zerá-lo até o fim do ano. Em 16/11/2026, a Divisão de Contabilidade e Finanças da própria Câmara registrou na análise técnica que "o montante das despesas previstas supera o valor das receitas estimadas" e pediu que a Comissão de Finanças considere isso à luz da Lei de Responsabilidade Fiscal. ${ofi}</div>
+  ${auditor(`<p><b>A regra:</b> a Lei 4.320/1964 organiza o orçamento para que a despesa fixada caiba na receita estimada, e a Lei de Responsabilidade Fiscal (LC 101/2000, art. 1º, § 1º) exige ação planejada para manter o equilíbrio das contas. A LDO de 2027 (Lei 15.472/2026) previa receitas e despesas iguais, de cerca de ${bi(L.ldo27)}.</p>
+    <p><b>O que olhar:</b> com despesa maior que receita já na largada, a Prefeitura depende de cortes, de receita acima do previsto ou de dinheiro guardado de anos anteriores para fechar o ano. Os anos recentes mostram o contrário: em 2025 entraram cerca de 85% da receita prevista, e em 2026 a arrecadação também ficou abaixo do previsto (veja o ${lk("#/prefeitura/placar", "Placar fiscal")}).</p>
+    <p><b>Pergunta para a audiência:</b> de onde vêm os ${mi(deficit)} que faltam e quais despesas serão cortadas se o ajuste não vier?</p>`)}
+
+  <h2>Um orçamento 24% maior</h2>
+  <p>O orçamento proposto cresce ${mi(L.despesa - L.loa26)} sobre o de 2026. Em julho, a LDO de 2027 estimava ${bi(L.ldo27)}, quase o mesmo valor de 2026. A prefeita explica na mensagem que o motivo principal é a reconstrução depois da calamidade das chuvas de fevereiro de 2026: só para infraestrutura urbana (drenagem, contenção de encostas, requalificação) estão programados R$ 1,32 bilhão.</p>
+  <table class="lo-tab">
+    <tr><th>Lei</th><th>Orçamento total</th></tr>
+    <tr><td>LOA 2025 (Lei 15.042/2024)</td><td class="n">${bi(L.loa25)}</td></tr>
+    <tr><td>LOA 2026 (Lei 15.300/2025)</td><td class="n">${bi(L.loa26)}</td></tr>
+    <tr><td>LDO 2027 (Lei 15.472/2026), estimativa de julho</td><td class="n">${bi(L.ldo27)}</td></tr>
+    <tr><td><b>Projeto da LOA 2027</b> (despesa)</td><td class="n"><b>${bi(L.despesa)}</b></td></tr>
+  </table>
+
+  <h2>Onde cresce</h2>
+  <div class="lo-leg"><span style="--c:#9aa5b1">2025 (o que foi gasto)</span><span style="--c:#3b7dd8">2026 (orçado)</span><span style="--c:#0f6b4b">2027 (proposto)</span></div>
+  ${L.evol.map(([t, a, b, c]) => `<h3 style="margin:14px 0 2px;font-size:15px">${t}</h3><div class="lo-evo">${anoCol("2025", a, mxE, "a25")}${anoCol("2026", b, mxE, "a26")}${anoCol("2027", c, mxE, "a27")}</div>`).join("")}
+  <p class="sub">Orçamentos fiscal e da seguridade social, tabela de evolução do art. 22 da Lei 4.320 enviada com o projeto. Sem o investimento da Cesama. ${ofi}</p>
+  <p>O investimento dobra de um ano para o outro e chega a ${miN(1452.8)}, cinco vezes o que foi efetivamente investido em 2025. Os juros da dívida também crescem: de ${miN(38.8)} gastos em 2025 para ${miN(94.6)} previstos em 2027.</p>
+
+  <h2>De onde viria o dinheiro das obras</h2>
+  <p>Boa parte do investimento depende de dinheiro que ainda precisa chegar:</p>
+  <ul>
+    <li><b>Empréstimos (operações de crédito): ${miN(L.credito[2])}</b> previstos em 2027, contra ${miN(L.credito[1])} no orçamento de 2026 e ${miN(L.credito[0])} que de fato entraram em 2025.</li>
+    <li><b>Transferências de capital da União: ${miN(L.uniaoCap[2])}</b>, quase tudo em convênios (R$ 569 mi), contra ${miN(L.uniaoCap[1])} no orçamento de 2026 e ${miN(L.uniaoCap[0])} em 2025.</li>
+  </ul>
+  ${auditor(`<p><b>O que olhar:</b> receita de convênio e de empréstimo só entra quando o contrato é assinado e a obra anda. Se esse dinheiro não vier, a despesa autorizada não acontece, mas o orçamento fica "inflado". Vale comparar com o que aconteceu em 2026 no ${lk("#/prefeitura/obras", "Obras: previsto x feito")} e no ${lk("#/prefeitura/emprestimos", "Empréstimos")}.</p>
+    <p><b>Pergunta:</b> quais convênios federais já estão assinados, e quanto dos ${miN(L.credito[2])} em empréstimos já tem contrato?</p>`)}
+
+  <h2>Mais liberdade para mudar o orçamento: 30%</h2>
+  <p>O artigo 4º do projeto autoriza a Prefeitura a abrir créditos adicionais (mudar o orçamento por decreto, sem nova lei) até <b>30% da despesa total</b>. No orçamento de 2026 o limite era de <b>20%</b> (Lei 15.300/2025, art. 4º). ${ofi}</p>
+  <div class="faixa-nums">
+    <div><b>${bi(0.2 * L.loa26)}</b><span>limite em 2026 (20%)</span></div>
+    <div><b>${bi(0.3 * L.despesa)}</b><span>limite proposto para 2027 (30%)</span></div>
+    <div><b>${bi(0.3 * L.despesa - 0.2 * L.loa26)}</b><span>a mais que a Prefeitura poderia remanejar sem voltar à Câmara</span></div>
+  </div>
+  <p>Em 2026 a Prefeitura chegou perto do limite: veja quanto o orçamento já mudou em ${lk("#/prefeitura/creditos", "Orçamento que muda")}.</p>
+
+  <h2>Para onde vai, por área</h2>
+  ${L.unidades.map(([t, v]) => `<div class="tp-linha"><div class="tp-tit"><b>${t}</b><span>${miN(v)}</span></div><span class="tp-barra"><i style="width:${100 * v / mxU}%"></i></span></div>`).join("")}
+  <p class="sub">Maiores unidades do orçamento fiscal e da seguridade social (total de ${bi(5657841582.02)}). Fora daqui: Cesama, com ${miN(272.8)} de investimento. ${ofi}</p>
+
+  <h2>Os mínimos da Constituição</h2>
+  <ul>
+    <li><b>Saúde: 15,97%</b> da receita de impostos e transferências (mínimo da lei: 15%). Fica a menos de 1 ponto do piso. ${ofi}</li>
+    <li><b>Educação: 25,17%</b> (mínimo da lei: 25%). Também colado no piso. ${ofi}</li>
+  </ul>
+  ${auditor(`<p><b>A regra:</b> Constituição, arts. 198 e 212, e LC 141/2012. O percentual previsto no orçamento é uma promessa: o que vale é o aplicado no fim do ano. Na saúde, a Prefeitura aplicou 18,47% em 2024 e 19,19% em 2025 (SIOPS), mais que o planejado. Em 2024 o Conselho Municipal de Saúde reprovou a proposta da LOA 2025, que previa 15,82% (veja ${lk("#/prefeitura/saude", "Saúde: siga o dinheiro")}).</p>`)}
+
+  <h2>Linha do tempo</h2>
+  ${[["30/09/2026", "A prefeita envia o projeto à Câmara (prazo da Lei Orgânica: 15/10)."],
+     ["06/10/2026", "Ofício 3051/2026 troca seis anexos do projeto \"em razão da necessidade de atualização\". Os totais da lei não mudam."],
+     ["21/10/2026", "A Comissão de Finanças pede parecer jurídico e diligência."],
+     ["22/10/2026", "Diretoria Jurídica da Câmara: projeto constitucional e legal, com audiência pública obrigatória. O parecer diz que não avalia os números."],
+     ["16/11/2026", "Análise técnica da Câmara aponta despesa maior que a receita."],
+     ["23/11/2026", "Fim do prazo, prorrogado, para os vereadores lançarem emendas ao orçamento."],
+     ["08/12/2026", "Audiência pública na Câmara, às 15h (divulgada pela Câmara e pela imprensa)."],
+     ["até o fim da sessão legislativa", "Votação em plenário e envio para sanção da prefeita (Lei Orgânica, art. 60, III)."],
+    ].map(([d, t]) => `<div class="ag-item"><div class="ag-tx"><small class="sub">${d}</small><p>${t}</p></div></div>`).join("")}
+
+  <h2>Perguntas que o cidadão pode fazer</h2>
+  <ul>
+    <li>De onde virão os ${mi(deficit)} que faltam para cobrir a despesa?</li>
+    <li>Por que aumentar de 20% para 30% o limite para mudar o orçamento sem passar pela Câmara?</li>
+    <li>Quais obras dependem de empréstimos e convênios ainda não assinados?</li>
+    <li>Como fica o pagamento de salários e fornecedores se a arrecadação de 2027 repetir a frustração de 2025 e 2026?</li>
+  </ul>
+
+  <h2>Documentos</h2>
+  <div class="ag-bt" style="flex-wrap:wrap">
+    ${lk(L.prop, "projeto na Câmara (todos os anexos)")}
+    ${doc("textop.php?idt=308663", "texto do projeto de lei")}
+    ${doc("textop.php?idt=308662", "mensagem da prefeita")}
+    ${doc("textop.php?idt=310132", "análise técnica da Câmara (16/11)")}
+    ${doc("mostrapft.php?n=309241", "parecer jurídico")}
+    ${doc("textop.php?idt=308692", "ofício de troca dos anexos")}
+    ${L.anexos.map(([c, t]) => doc("anexo.php?t=p&cod=" + c, t)).join(" ")}
+    ${lk("https://www.camarajf.mg.gov.br/sal/norma.php?njc=&njn=15300&njt=LEI", "LOA 2026 (Lei 15.300)")}
+    <a href="#/prefeitura/subsidio">subsídio dos ônibus na LOA 2027</a>
+  </div>
+  <p class="sub fonte-linha">Fontes: Mensagem do Executivo 4738/2026 e anexos (sistema iS@L da Câmara Municipal de Juiz de Fora); Lei 15.300/2025 (LOA 2026); Lei 15.042/2024 (LOA 2025); Lei 15.472/2026 (LDO 2027). Valores em reais correntes, sem correção pela inflação. O projeto ainda pode mudar com as emendas dos vereadores. O Radar mostra o que os documentos dizem; a Prefeitura pode ter explicações que não constam neles.</p>`;
 }
