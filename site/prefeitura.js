@@ -2366,7 +2366,7 @@ const LOA27 = {
   ],
   anexos: [
     [1575, "Anexo 1: receita e despesa por categoria"], [1585, "Sumário geral: receita por fonte e despesa por função"],
-    [1597, "Despesa por unidade (secretarias, fundos e autarquias)"], [1590, "Evolução das receitas e despesas (2025 a 2027)"],
+    [1597, "Despesa por unidade (secretarias, fundos e autarquias)"], [1591, "Despesa por fonte de recursos"], [1592, "Receita por fonte de recursos"], [1590, "Evolução das receitas e despesas (2025 a 2027)"],
     [1594, "Gastos obrigatórios com saúde"], [1589, "Gastos obrigatórios com educação"], [1593, "Investimento da Cesama"],
     [1595, "Orçamento da primeira infância"], [1643, "Orçamento da Câmara"],
   ],
@@ -2417,6 +2417,9 @@ function pgLoa2027() {
   <p class="lo-buraco">Diferença: <b>${mi(deficit)}</b> (${p1(100 * deficit / L.receita)} da receita)</p>
   <p>No projeto de lei, o artigo 2º estima a receita em <b>R$ 5.761.324.719,00</b> e o artigo 3º fixa a despesa em <b>R$ 5.930.632.548,02</b>. Toda a diferença está no orçamento fiscal (receita de ${bi(L.fiscal[0])} para despesa de ${bi(L.fiscal[1])}); a seguridade social e o investimento da Cesama estão equilibrados. ${ofi}</p>
   <div class="aviso-forte"><b>Não é interpretação do Radar.</b> Na mensagem que acompanha o projeto, a prefeita Margarida Salomão escreve que propõe "um déficit de 3% da receita total", com a "segurança" de que ajustes ao longo de 2027 vão zerá-lo até o fim do ano. Em 16/11/2026, a Divisão de Contabilidade e Finanças da própria Câmara registrou na análise técnica que "o montante das despesas previstas supera o valor das receitas estimadas" e pediu que a Comissão de Finanças considere isso à luz da Lei de Responsabilidade Fiscal. ${ofi}</div>
+  <h3>De onde sairia o dinheiro que falta?</h3>
+  <p>O projeto não diz. Nenhum artigo da lei indica de onde viriam os ${mi(deficit)}, e a mensagem da prefeita fala só em "ajustes" ao longo de 2027, sem dizer quais. O anexo de fontes de recursos mostra onde está o buraco: em todas as fontes ligadas a um destino certo (SUS, Fundeb, convênios, empréstimos, previdência), a receita e a despesa são iguais. A diferença inteira fica nos <b>recursos livres de impostos</b>, o dinheiro do próprio caixa da Prefeitura: despesa de R$ 1.765.361.657,94 para receita de R$ 1.596.053.828,92, exatamente ${mi(deficit)} a menos. ${ofi}</p>
+  <p>Ou seja: a falta está no dinheiro que a Prefeitura pode usar livremente, inclusive para salários e contas do dia a dia, e não em verba com destino carimbado. Pela Lei 4.320 (art. 43), para gastar além do previsto a Prefeitura precisaria de sobra de caixa de anos anteriores, de arrecadação acima da estimada ou de cortes em outras despesas. O projeto não aponta nenhuma delas.</p>
   ${auditor(`<p><b>A regra:</b> a Lei 4.320/1964 organiza o orçamento para que a despesa fixada caiba na receita estimada, e a Lei de Responsabilidade Fiscal (LC 101/2000, art. 1º, § 1º) exige ação planejada para manter o equilíbrio das contas. A LDO de 2027 (Lei 15.472/2026) previa receitas e despesas iguais, de cerca de ${bi(L.ldo27)}.</p>
     <p><b>O que olhar:</b> com despesa maior que receita já na largada, a Prefeitura depende de cortes, de receita acima do previsto ou de dinheiro guardado de anos anteriores para fechar o ano. Os anos recentes mostram o contrário: em 2025 entraram cerca de 85% da receita prevista, e em 2026 a arrecadação também ficou abaixo do previsto (veja o ${lk("#/prefeitura/placar", "Placar fiscal")}).</p>
     <p><b>Pergunta para a audiência:</b> de onde vêm os ${mi(deficit)} que faltam e quais despesas serão cortadas se o ajuste não vier?</p>`)}
@@ -2479,7 +2482,7 @@ function pgLoa2027() {
 
   <h2>Perguntas que o cidadão pode fazer</h2>
   <ul>
-    <li>De onde virão os ${mi(deficit)} que faltam para cobrir a despesa?</li>
+    <li>De onde virão os ${mi(deficit)} que faltam nos recursos livres, e quais despesas serão cortadas se não vierem?</li>
     <li>Por que aumentar de 20% para 30% o limite para mudar o orçamento sem passar pela Câmara?</li>
     <li>Quais obras dependem de empréstimos e convênios ainda não assinados?</li>
     <li>Como fica o pagamento de salários e fornecedores se a arrecadação de 2027 repetir a frustração de 2025 e 2026?</li>
