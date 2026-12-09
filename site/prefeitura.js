@@ -2595,9 +2595,30 @@ function pgCaosSaude() {
   <h3>A nova secretária</h3>
   <p>Cidinha Louzada (PT) deixou a Secretaria de Desenvolvimento Urbano com Participação Popular e assumiu a Saúde em 05/11/2026, durante a 1ª CPI da Saúde ${imp}. Nos perfis publicados pela imprensa ela é apresentada como advogada e gestora pública; <b>nenhum deles cita formação ou experiência anterior na área da saúde</b>. Em 2026 ela chegou a se apresentar como pré-candidata a deputada estadual e desistiu em março para continuar na Sedupp ${imp}.</p>
   <p>Ao anunciar a troca, a prefeita comparou o momento a um "segundo tempo" do governo e disse que o principal desafio da Saúde é reduzir as filas até zerá-las ${imp}. Cinco dias depois da posse, os hospitais pararam; à Tribuna de Minas, a secretária se disse "surpreendida" com a paralisação, e a reportagem registrou que ela disse não saber quanto era devido ${imp}. Dois dias depois, os hospitais suspenderam o movimento após reunião com ela e a promessa de repasses até o dia 20 de cada mês ${imp}.</p>
-  ${auditor(`<p><b>A regra:</b> a lei não exige diploma na área da saúde para ser secretário municipal de Saúde. Mas, pela Lei 8.080/1990 (art. 9º), a direção do SUS no município cabe à Secretaria de Saúde, e nos relatórios oficiais de Juiz de Fora (RDQA) o secretário aparece como gestor do Fundo Municipal de Saúde: é quem responde pelo dinheiro do SUS e presta contas ao Conselho Municipal de Saúde e ao Ministério da Saúde (LC 141/2012, art. 36).</p>
-    <p><b>O que olhar:</b> a troca frequente do gestor do Fundo atrapalha a continuidade dos contratos com hospitais, das metas e da prestação de contas. Só em 2025 e 2026 o Fundo teve três gestores diferentes.</p>
-    <p><b>O que pedir:</b> o ato de nomeação no Diário Oficial, a equipe técnica que assessora a secretária (adjuntos e subsecretários) e quem assina hoje como gestor do Fundo no SIOPS e no Fundo Nacional de Saúde.</p>`)}
+  <h3>A lei não exige diploma. O caos exige competência.</h3>
+  <p>Nenhuma lei obriga o secretário municipal de Saúde a ter formação na área. Mas o cargo não é um cargo qualquer: pela Lei 8.080/1990 (art. 9º), a direção do SUS no município é da Secretaria de Saúde, e nos relatórios oficiais de Juiz de Fora o secretário aparece como gestor do Fundo Municipal de Saúde ${ofi}. Na prática, quem senta nessa cadeira precisa, desde o primeiro dia, saber fazer isto:</p>
+  <ul>
+    <li><b>Administrar cerca de R$ 1,5 bilhão por ano</b>, o maior orçamento da Prefeitura, com regras rígidas de uso do dinheiro do SUS (LC 141/2012) ${ofi}.</li>
+    <li><b>Gerir contratos com hospitais filantrópicos e privados</b>, com metas, produção e pagamento no prazo. Só o HMTJ recebeu R$ 138,8 milhões do Fundo em 2026, até 19/11 ${ofi}.</li>
+    <li><b>Controlar a fila de leitos, cirurgias e especialistas</b> de uma cidade polo, que é referência hospitalar para 94 municípios da Macrorregião Sudeste ${ofi}.</li>
+    <li><b>Prestar contas</b> a cada quatro meses ao Conselho Municipal de Saúde e à Câmara (RDQA), todo ano ao Ministério da Saúde (RAG e SIOPS), e responder ao Ministério Público, à Justiça, ao Tribunal de Contas e a duas CPIs ${ofi}.</li>
+    <li><b>Negociar com o Estado e a União</b> repasses, habilitações de serviços (como as das UPAs, hoje vencidas) e a regulação de pacientes de fora ${imp}.</li>
+  </ul>
+  <p>São competências técnicas de gestão em saúde: financiamento do SUS, contratualização, regulação, vigilância e planejamento. Pelo currículo público, a nova secretária não tinha ocupado antes nenhum cargo na área da saúde. Assumiu no pior momento financeiro da rede, e cinco dias depois já enfrentava a paralisação dos hospitais.</p>
+
+  <h3>Na fila, a conta é em vidas</h3>
+  <p>A demora não é só número de planilha. Casos documentados em Juiz de Fora:</p>
+  <ul>
+    <li><b>Out/2026:</b> o Tribunal de Justiça de Minas Gerais condenou o Estado e o Município de Juiz de Fora a indenizar os quatro filhos de uma mulher com leucemia que morreu numa UPA da cidade em 2022, à espera de transferência para hospital especializado, mesmo com ordem judicial de transferência em 24 horas. Ainda cabe recurso ${ofi} (${lk("https://tjmg.jus.br/portal-tjmg/noticias/filhos-de-paciente-que-morreu-aguardando-transferencia-devem-ser-indenizados.htm", "nota do TJMG")}).</li>
+    <li><b>Jul/2025:</b> um idoso morreu na UPA Santa Luzia depois de seis dias esperando vaga em CTI. Havia liminar mandando transferi-lo em 24 horas. A Prefeitura informou 79 tentativas de transferência, todas sem vaga ${imp} (${lk("https://tribunademinas.com.br/noticias/cidade/15-07-2025/idoso-morre-em-upa-a-espera-de-vaga-em-cti-familia-denuncia-negligencia-e-descumprimento-de-liminar.html", "Tribuna de Minas")}).</li>
+    <li><b>Judicialização recorde:</b> em levantamento de 2025, Juiz de Fora liderava Minas Gerais em ações judiciais por atendimento de saúde, com 1.895 processos, mais que a soma das quatro cidades seguintes ${imp} (${lk("https://tribunademinas.com.br/especiais/saude/23-07-2025/judicializacao-da-saude-jf-e-a-recordista-em-liminares-judiciais-envolvendo-saude-em-minas-gerais.html", "Tribuna de Minas")}).</li>
+    <li><b>Fila de cirurgias eletivas</b> estimada entre 6 e 8 mil pessoas, controlada pelos próprios hospitais: "essa listagem não passa pela Prefeitura", disse a Ouvidoria no Conselho Municipal de Saúde em 26/03/2026 ${ofi}.</li>
+  </ul>
+  ${auditor(`<p><b>O que pedir à Secretaria (Lei de Acesso à Informação):</b></p>
+    <ul><li>O ato de nomeação da secretária e a equipe técnica que a assessora (adjunta, subsecretários e suas formações).</li>
+    <li>O plano escrito, com metas e prazos, para zerar as filas, como anunciou a prefeita.</li>
+    <li>Quantos pacientes estão hoje nas UPAs à espera de leito, e há quanto tempo.</li>
+    <li>Quantas ordens judiciais de transferência a Prefeitura recebeu em 2026 e quantas cumpriu no prazo.</li></ul>`)}
 
   ${cap(4, "Onde o dinheiro trava")}
   <p>Os números completos estão em ${`<a href="#/prefeitura/saude">Saúde de JF: siga o dinheiro</a>`}. O resumo:</p>
