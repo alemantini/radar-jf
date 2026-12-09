@@ -611,6 +611,7 @@ async function rotaPrefeitura(p) {
   if (sub === "onibus") return pgOnibus();
   if (sub === "subsidio") return pgSubsidioPrevisto();
   if (sub === "loa2027") return pgLoa2027();
+  if (sub === "caos-saude") return pgCaosSaude();
   return pgPrefInicio();
 }
 
@@ -2501,4 +2502,156 @@ function pgLoa2027() {
     <a href="#/prefeitura/subsidio">subsídio dos ônibus na LOA 2027</a>
   </div>
   <p class="sub fonte-linha">Fontes: Mensagem do Executivo 4738/2026 e anexos (sistema iS@L da Câmara Municipal de Juiz de Fora); Lei 15.300/2025 (LOA 2026); Lei 15.042/2024 (LOA 2025); Lei 15.472/2026 (LDO 2027). Valores em reais correntes, sem correção pela inflação. O projeto ainda pode mudar com as emendas dos vereadores. O Radar mostra o que os documentos dizem; a Prefeitura pode ter explicações que não constam neles.</p>`;
+}
+
+// ===== O Caos na Saúde Pública de Juiz de Fora (#/prefeitura/caos-saude), conferido em 09/12/2026 =====
+function pgCaosSaude() {
+  const S = SAUDE, L = LOA27;
+  const lk = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const ofi = `<span class="cs-selo of">documento oficial</span>`, imp = `<span class="cs-selo im">imprensa</span>`;
+  const auditor = (txt) => `<details class="cs-aud"><summary>${ic("lupa")} Olhar de auditor</summary>${txt}</details>`;
+  const cap = (n, t) => `<h2 class="cs-cap"><span>${n}</span>${t}</h2>`;
+  const p1 = v => v.toLocaleString("pt-BR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%";
+  const saude26 = 1460, saude27 = 1517.2; // R$ mi: LOA 2026 aprovada (Tribuna de Minas, 04/01/2026) e projeto da LOA 2027 (anexo 1597)
+  const part26 = 100 * saude26 * 1e6 / L.loa26, part27 = 100 * saude27 * 1e6 / L.despesa;
+  const empenhado26 = S.total[3];
+  const MP_ACP = "https://www.mpmg.mp.br/portal/menu/comunicacao/noticias/mpmg-ajuiza-acao-para-garantir-repasses-a-hospitais-do-sus-em-juiz-de-fora-2C9F8A98A1F6DCAB01A20A79E6CC7EA6-00.shtml";
+  const MP_MED = "https://www.mpmg.mp.br/portal/menu/comunicacao/noticias/apos-intermediacao-do-mpmg-municipio-de-juiz-de-fora-apresenta-plano-para-regularizar-repasses-financeiros-a-servicos-de-saude-2C9F8AA6A113ED0F01A11D75D8667BF0-00.shtml";
+  const RDQA = f => `https://www.pjf.mg.gov.br/secretarias/ss/instrumento-planejamento/arquivos/${f}`;
+  const tempo = [
+    ["23/02/2026", "Temporal atinge Juiz de Fora e a cidade entra em calamidade. A rede de saúde passa a atender vítimas em abrigos e UBS.", imp, "https://tribunademinas.com.br/?p=817833"],
+    ["março/2026", "Segundo o sindicato dos trabalhadores dos hospitais (SindSaúde-JF), começam os atrasos nos repasses da Prefeitura aos hospitais do SUS.", imp, "https://www.acessa.com/cidade/2026/11/343938-hospitais-que-atendem-o-sus-anunciam-paralisacao-parcial-por-falta-de-repasses-da-prefeitura-de-juiz-de-fora.html"],
+    ["15/05/2026", "A Justiça anula, a pedido do Ministério Público, a licitação do projeto do Novo HPS. O edital só foi republicado em 17/09/2026.", imp, "https://tribunademinas.com.br/noticias/cidade/15-05-2026/justica-cassa-licitacao-novo-hps.html"],
+    ["18/06/2026", "É revogado o Decreto 17.761/2026, que tinha passado o controle financeiro da Saúde para a Secretaria da Fazenda, depois de recomendação do MPMG.", imp, "#/prefeitura/saude"],
+    ["25/07/2026", "Santa Casa avisa que pode restringir novos atendimentos do SUS por atraso de cerca de R$ 17,5 milhões.", imp, "https://tribunademinas.com.br/?p=855919"],
+    ["02/10/2026", "Primeira paralisação parcial: seis hospitais atendem só urgência e emergência por um dia.", imp, "https://diariodocomercio.com.br/geral/?p=10518"],
+    ["08/10/2026", "Na mediação do Ministério Público, a Prefeitura reconhece R$ 43,4 milhões em pendências com os hospitais.", ofi, MP_MED],
+    ["19/10/2026", "A Câmara instala a 1ª CPI da Saúde, sobre as emendas impositivas dos vereadores destinadas à Saúde.", imp, "https://www.acessa.com/cidade/2026/10/amp/342579-sob-presidencia-de-sargento-mello-casal-camara-de-juiz-de-fora-instala-cpi-da-saude.html"],
+    ["05/11/2026", "Cidinha Louzada assume a Secretaria de Saúde. É a sexta pessoa no cargo desde 2021.", imp, "https://www.acessa.com/cidade/2026/11/343655-cidinha-louzada-assume-a-secretaria-de-saude-de-juiz-de-fora-em-meio-a-cpi-da-saude-na-camara.html"],
+    ["10/11/2026", "Segunda paralisação parcial (Santa Casa, Ascomcer, HSVP, IBG e HMTJ). O sindicato fala em cerca de R$ 80 milhões em atraso.", imp, "https://tribunademinas.com.br/noticias/politica/10-11-2026/crise-da-saude.html"],
+    ["12/11/2026", "Hospitais suspendem a paralisação após a Prefeitura prometer repasses até o dia 20 de cada mês.", imp, "https://www.acessa.com/cidade/2026/11/344136-hospitais-que-atendem-pelo-sus-em-juiz-de-fora-suspendem-paralisacao-parcial-apos-compromisso-da-prefeitura.html"],
+    ["23/11/2026", "O Ministério Público entra com ação civil pública para garantir os repasses aos hospitais do SUS.", ofi, MP_ACP],
+    ["30/11/2026", "A Câmara aprova a 2ª CPI da Saúde, para seguir o dinheiro do Fundo Municipal de Saúde até os hospitais (jan/2023 a nov/2026).", imp, "https://www.acessa.com/cidade/2026/12/amp/345272-camara-de-jf-aprova-segunda-cpi-da-saude-comissao-vai-apurar-se-atraso-em-verbas-fechou-leitos-e-causou-falta-de-insumos.html"],
+    ["01/12/2026", "Com salários de médicos atrasados, a UPA São Pedro passa a atender só urgência e emergência. A Prefeitura diz que as habilitações federais das UPAs São Pedro e Santa Luzia estão vencidas.", imp, "https://tribunademinas.com.br/noticias/cidade/01-12-2026/atraso-no-pagamento-de-medicos-restringe-atendimentos-na-upa-sao-pedro.html"],
+    ["05/12/2026", "Com alta de casos de Covid (253 dos 362 casos do ano começaram em novembro), usuários relatam falta de vacina em UBS.", imp, "https://tribunademinas.com.br/noticias/cidade/05-12-2026/com-aumento-de-casos-de-covid-usuarios-relatam-falta-de-doses-em-jf.html"],
+  ];
+  const secs = [
+    ["Ana Pimentel", "jan/2021 a fev/2022", "Médica. Saiu para disputar a eleição de deputada federal.", "https://tribunademinas.com.br/?p=460103"],
+    ["Ivan Chebli", "fev/2022 a jun/2024", "Dentista e advogado, servidor da Prefeitura. Saiu \"por motivos pessoais\".", "https://tribunademinas.com.br/?p=460103"],
+    ["Alfeu Gomes de Oliveira Júnior", "jun/2024 a dez/2024", "Formado pela UFJF em 1984, especialista em saúde pública, servidor da Prefeitura desde 1985.", "https://www.acessa.com/cidade/2024/06/217668-prefeitura-anuncia-novo-secretario-de-saude-em-juiz-de-fora.html"],
+    ["Ana Luísa Guimarães", "jan/2025 a meados de 2025", "Graduada em Ciências Contábeis. Foi secretária adjunta de Saúde (2021 e 2022) e diretora do Demlurb.", "https://tribunademinas.com.br/noticias/politica/17-12-2024/margarida-salomao-secretariado.html"],
+    ["Jonathan Ferreira Tomaz", "2025 a nov/2026", "Era subsecretário de Vigilância Sanitária (2021 a 2025), para onde voltou. Formação não informada nas fontes consultadas.", RDQA("2--RDQA-2025-relat-rio-DIGSUS.pdf")],
+    ["Cidinha Louzada", "desde 05/11/2026", "Advogada e gestora pública. Vereadora (1989 a 1992), chefe de gabinete de Margarida Salomão (2013 a 2020), secretária de Governo (2021 a 2024) e de Desenvolvimento Urbano com Participação Popular (2025 a 2026).", "https://tribunademinas.com.br/?p=810499"],
+  ];
+  const sinais = [
+    ["Orçamento da Saúde quase parado", `O projeto da LOA 2027 reserva <b>R$ 1,517 bilhão</b> para o Fundo Municipal de Saúde ${ofi}. O orçamento aprovado para 2026 era de R$ 1,46 bilhão ${imp}. A Saúde cresce <b>${p1(100 * (saude27 / saude26 - 1))}</b>, enquanto o orçamento total da Prefeitura cresce ${p1(100 * (L.despesa / L.loa26 - 1))}. Em 2026 a Saúde era ${p1(part26)} do orçamento; em 2027 cai para <b>${p1(part27)}</b>. Em 05/11, a prefeita disse que a Saúde representa "cerca de um terço" do orçamento.`],
+    ["2026 já gastou quase o previsto para 2027 inteiro", `Até outubro de 2026, a Saúde já tinha empenhado <b>R$ ${empenhado26.toLocaleString("pt-BR", {minimumFractionDigits: 1})} milhões</b> (SIOPS, 5º bimestre) ${ofi}. É ${p1(100 * empenhado26 / saude27)} de tudo o que o projeto prevê para os 12 meses de 2027, e ainda faltavam novembro e dezembro.`],
+    ["Dinheiro próprio colado no piso", `O projeto promete aplicar <b>15,97%</b> dos impostos na saúde em 2027 (mínimo da lei: 15%) ${ofi}. Em 2026, até outubro, a aplicação real foi de ${p1(S.pct[3])}. O previsto é promessa e costuma ficar abaixo do realizado, mas mostra o tamanho do compromisso que a Prefeitura assume no papel.`],
+    ["Buraco nos recursos livres", `O orçamento de 2027 já nasce com <b>R$ 169 milhões</b> a mais de despesa do que de receita, e toda a diferença está nos recursos livres de impostos ${ofi}. É desse caixa que sai a parte da Prefeitura na saúde. Veja ${`<a href="#/prefeitura/loa2027">Orçamento de 2027</a>`}.`],
+    ["Contas de 2026 empurradas para 2027", `As despesas de anos anteriores pagas pelo Fundo de Saúde saltaram de R$ 43,7 milhões (2023) para <b>R$ 129,3 milhões</b> em 2026 até 19/11 ${ofi}. Em 19/11 havia ainda <b>R$ 38,2 milhões</b> de serviços já atestados e não pagos ${ofi}. O que não for pago em 2026 vira conta de 2027.`],
+    ["Obras e serviços travados", `A licitação do projeto do Novo HPS foi anulada pela Justiça em maio de 2026 e o edital só foi republicado em setembro; a obra não começou ${imp}. O Estado desistiu da obra do Hospital Regional em 2025 ${imp}. As UPAs São Pedro e Santa Luzia estão com habilitações federais vencidas, segundo a própria Prefeitura ${imp}.`],
+    ["Gestão trocando no meio da crise", `Seis titulares na Secretaria de Saúde em menos de seis anos, duas CPIs com prazo que entra em 2027 (a 2ª tem 120 dias) e uma ação do Ministério Público ainda sem decisão final ${imp}.`],
+  ];
+  app.innerHTML = `
+  <style>
+    .cs-hero{background:linear-gradient(135deg,#7a1010,#c0392b);color:#fff;border-radius:16px;padding:18px 18px 14px;margin:6px 0 14px}.cs-hero h1{color:#fff;margin:0 0 6px}.cs-hero p{margin:0;opacity:.95}
+    .cs-cap{display:flex;gap:10px;align-items:center;margin-top:28px}.cs-cap span{background:#c0392b;color:#fff;border-radius:50%;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+    .cs-selo{font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;margin-left:6px;white-space:nowrap}.cs-selo.of{background:var(--verde-claro);color:var(--verde)}.cs-selo.im{background:#eee;color:#555}
+    .cs-aud{background:var(--azul-claro);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}.cs-aud summary{cursor:pointer;font-weight:700;color:var(--azul)}.cs-aud svg{width:16px;height:16px;vertical-align:-3px}
+    .cs-tl{border-left:3px solid #c0392b;margin:10px 0 10px 8px;padding-left:14px}.cs-tl div{position:relative;margin:0 0 12px}.cs-tl div::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:#c0392b}
+    .cs-tl small{font-weight:700;color:#c0392b}.cs-tl p{margin:2px 0 0}
+    .cs-secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}.cs-secs div{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 2px rgba(11,37,69,.1)}.cs-secs b{display:block;font-size:16px}.cs-secs .per{display:inline-block;font-size:12px;font-weight:700;background:var(--calcada);border-radius:20px;padding:1px 8px;margin:4px 0}.cs-secs .atual{border:2px solid #c0392b}.cs-secs p{margin:4px 0;font-size:14px}
+    .cs-sinal{background:#fff;border-left:5px solid #c0392b;border-radius:10px;padding:10px 14px;margin:10px 0;box-shadow:0 1px 2px rgba(11,37,69,.08)}.cs-sinal b.t{display:block;font-size:16px;margin-bottom:4px}.cs-sinal p{margin:0;font-size:15px;line-height:1.45}
+    .cs-comp{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin:10px 0}.cs-comp .bb{height:14px;background:#eef1f4;border-radius:99px;overflow:hidden}.cs-comp i{display:block;height:100%;border-radius:99px;background:#c0392b}.cs-comp i.v{background:#3b7dd8}.cs-comp span.n{font-variant-numeric:tabular-nums}
+  </style>
+  <div class="cs-hero">
+    <h1>O Caos na Saúde Pública de Juiz de Fora</h1>
+    <p>Hospitais parando por falta de repasse, UPA atendendo só urgência, duas CPIs, ação do Ministério Público e a sexta pessoa no comando da Secretaria de Saúde desde 2021. Aqui está o que os documentos mostram, em ordem, e o que o orçamento indica para 2027.</p>
+  </div>
+  <p class="sub">Conferido em 09/12/2026. Cada informação traz a etiqueta ${ofi} (dado de órgão público: Prefeitura, SIOPS, Ministério da Saúde, Ministério Público, Câmara) ou ${imp} (fato noticiado, ainda sem documento oficial público). Para os números detalhados do dinheiro, veja ${`<a href="#/prefeitura/saude">Saúde de JF: siga o dinheiro</a>`}.</p>
+
+  <div class="faixa-nums">
+    <div><b>R$ 43,4 mi</b><span>em pendências com hospitais reconhecidas pela Prefeitura ao Ministério Público (out/2026)</span></div>
+    <div><b>2 CPIs</b><span>da Saúde abertas na Câmara em 2026, mais uma ação civil pública do MPMG</span></div>
+    <div><b>6 titulares</b><span>na Secretaria de Saúde desde janeiro de 2021</span></div>
+  </div>
+
+  ${cap(1, "Em 30 segundos")}
+  <ul>
+    <li><b>O dinheiro chega, o pagamento atrasa.</b> O Ministério da Saúde repassou ao Fundo Municipal R$ 672,7 milhões de janeiro a novembro de 2026, mais do que em todo o ano de 2025 (R$ 624,4 milhões) ${ofi}. Mesmo assim, os hospitais do SUS relatam atrasos desde março ${imp}.</li>
+    <li><b>Os hospitais pararam duas vezes</b> (02/10 e 10/11), atendendo só urgência e emergência ${imp}.</li>
+    <li><b>O Ministério Público foi à Justiça</b> em 23/11 para garantir os repasses a sete hospitais ${ofi}.</li>
+    <li><b>A Câmara abriu duas CPIs</b>: uma sobre emendas da Saúde e outra sobre o caminho do dinheiro até os hospitais ${imp}.</li>
+    <li><b>Para 2027</b>, o orçamento proposto para a Saúde cresce bem menos que o resto da Prefeitura e o piso de aplicação fica perto do mínimo legal ${ofi}.</li>
+  </ul>
+
+  ${cap(2, "Linha do tempo de 2026")}
+  <div class="cs-tl">${tempo.map(([d, t, s, u]) => `<div><small>${d}</small><p>${t} ${s} <a href="${u}"${u.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>fonte</a></p></div>`).join("")}</div>
+
+  ${cap(3, "Seis secretários em menos de seis anos")}
+  <p>Desde que Margarida Salomão assumiu, em janeiro de 2021, a Secretaria de Saúde, a pasta com o maior orçamento da Prefeitura, teve seis titulares. A média é de cerca de um ano por pessoa. Os períodos e cargos estão nos relatórios oficiais de gestão da Saúde (RAG e RDQA) ${ofi}; a formação vem dos perfis divulgados na posse ${imp}.</p>
+  <div class="cs-secs">${secs.map(([n, p, f, u], i) => `<div${i === secs.length - 1 ? ' class="atual"' : ""}><b>${n}</b><span class="per">${p}</span><p>${f}</p><a href="${u}" target="_blank" rel="noopener">fonte</a></div>`).join("")}</div>
+
+  <h3>A nova secretária</h3>
+  <p>Cidinha Louzada (PT) deixou a Secretaria de Desenvolvimento Urbano com Participação Popular e assumiu a Saúde em 05/11/2026, durante a 1ª CPI da Saúde ${imp}. Nos perfis publicados pela imprensa ela é apresentada como advogada e gestora pública; <b>nenhum deles cita formação ou experiência anterior na área da saúde</b>. Em 2026 ela chegou a se apresentar como pré-candidata a deputada estadual e desistiu em março para continuar na Sedupp ${imp}.</p>
+  <p>Ao anunciar a troca, a prefeita comparou o momento a um "segundo tempo" do governo e disse que o principal desafio da Saúde é reduzir as filas até zerá-las ${imp}. Cinco dias depois da posse, os hospitais pararam; à Tribuna de Minas, a secretária se disse "surpreendida" com a paralisação, e a reportagem registrou que ela disse não saber quanto era devido ${imp}. Dois dias depois, os hospitais suspenderam o movimento após reunião com ela e a promessa de repasses até o dia 20 de cada mês ${imp}.</p>
+  ${auditor(`<p><b>A regra:</b> a lei não exige diploma na área da saúde para ser secretário municipal de Saúde. Mas, pela Lei 8.080/1990 (art. 9º), a direção do SUS no município cabe à Secretaria de Saúde, e nos relatórios oficiais de Juiz de Fora (RDQA) o secretário aparece como gestor do Fundo Municipal de Saúde: é quem responde pelo dinheiro do SUS e presta contas ao Conselho Municipal de Saúde e ao Ministério da Saúde (LC 141/2012, art. 36).</p>
+    <p><b>O que olhar:</b> a troca frequente do gestor do Fundo atrapalha a continuidade dos contratos com hospitais, das metas e da prestação de contas. Só em 2025 e 2026 o Fundo teve três gestores diferentes.</p>
+    <p><b>O que pedir:</b> o ato de nomeação no Diário Oficial, a equipe técnica que assessora a secretária (adjuntos e subsecretários) e quem assina hoje como gestor do Fundo no SIOPS e no Fundo Nacional de Saúde.</p>`)}
+
+  ${cap(4, "Onde o dinheiro trava")}
+  <p>Os números completos estão em ${`<a href="#/prefeitura/saude">Saúde de JF: siga o dinheiro</a>`}. O resumo:</p>
+  <ul>
+    <li><b>R$ 38,2 milhões</b> em serviços já atestados e não pagos pelo Fundo de Saúde em 19/11/2026. Maiores credores: IBG Saúde, HU/Ebserh, HSVP e Ascomcer ${ofi}.</li>
+    <li><b>R$ 129,3 milhões</b> pagos em 2026 como "despesas de exercícios anteriores", ou seja, contas de anos passados que não foram empenhadas na época. Em 2023 eram R$ 43,7 milhões ${ofi}.</li>
+    <li><b>R$ 103,3 milhões</b> do repasse federal de média e alta complexidade retidos em 2026 para pagar empréstimos: uma cessão de crédito do próprio Fundo e consignados dos hospitais ${ofi}.</li>
+    <li><b>O Estado</b> repassou em 2026 (até outubro) só ${p1(59.6)} do que o orçamento municipal previa receber dele ${ofi}.</li>
+    <li><b>No Conselho Municipal de Saúde</b>, a proposta de orçamento de 2025 foi reprovada (14 a 10) e a de 2026 foi aprovada com ressalvas depois de já ter sido enviada à Câmara ${ofi}.</li>
+  </ul>
+
+  ${cap(5, "Quem está investigando")}
+  <ul>
+    <li><b>Ministério Público de Minas Gerais:</b> ação civil pública de 23/11/2026 para garantir repasses à Santa Casa, HMTJ, HSVP, Ascomcer, Instituto Oncológico, Hospital Ana Nery e IBG Saúde ${ofi} (${lk(MP_ACP, "nota do MPMG")}).</li>
+    <li><b>1ª CPI da Saúde</b> (instalada em 19/10/2026): uso das emendas impositivas dos vereadores destinadas à Saúde ${imp}.</li>
+    <li><b>2ª CPI da Saúde</b> (aprovada em 30/11/2026, autor Maurício Delgado): atrasos, retenções e possíveis desvios nos repasses federais e estaduais aos hospitais, e efeitos como falta de insumos e leitos fechados. Membros: Cido Reis, Julinho Rossignoli, Juraci Scheffer, Vitinho e Maurício Delgado. Prazo inicial de 120 dias ${imp}.</li>
+    <li><b>Tribunal de Contas do Estado:</b> a área técnica apontou possível quebra da ordem cronológica de pagamentos na Saúde em uma compra de 2025 (denúncia da empresa Irídia). Ainda não há julgamento ${imp}.</li>
+  </ul>
+
+  ${cap(6, "2027: por que a situação pode ficar mais crítica")}
+  <div class="aviso-forte"><b>Atenção:</b> esta parte é uma leitura do Radar sobre os números oficiais do orçamento, não uma previsão garantida. O orçamento ainda pode mudar na Câmara, e a Prefeitura pode ter explicações que não aparecem nos documentos.</div>
+  <div class="cs-comp">
+    <span>2026 (aprovado)</span><span class="bb"><i class="v" style="width:${100 * saude26 / saude27}%"></i></span><span class="n">R$ 1,46 bi</span>
+    <span>2027 (proposto)</span><span class="bb"><i style="width:100%"></i></span><span class="n">R$ 1,52 bi</span>
+    <span>2026 (já empenhado até out.)</span><span class="bb"><i class="v" style="width:${100 * empenhado26 / saude27}%"></i></span><span class="n">R$ 1,32 bi</span>
+  </div>
+  ${sinais.map(([t, x]) => `<div class="cs-sinal"><b class="t">${t}</b><p>${x}</p></div>`).join("")}
+  ${auditor(`<p><b>Como fizemos as contas:</b> orçamento da Saúde em 2027 = unidade Fundo Municipal de Saúde no anexo de despesa por unidade do projeto da LOA 2027 (Mensagem 4738/2026). Orçamento de 2026 = valor aprovado pela Câmara, divulgado pela Tribuna de Minas em 04/01/2026. Participação = orçamento da Saúde dividido pela despesa total de cada lei (R$ 4,77 bi em 2026 e R$ 5,93 bi em 2027). Empenhado em 2026 = despesa total com saúde no SIOPS até o 5º bimestre. Valores em reais correntes, sem correção pela inflação.</p>
+    <p><b>Ressalva:</b> empenho não é pagamento, e parte do empenho do ano pode ser feita de uma vez no início. Por isso a comparação com 2027 mostra ordem de grandeza, não um déficit exato.</p>`)}
+
+  ${cap(7, "Perguntas que o cidadão pode fazer")}
+  <ul>
+    <li>Se o dinheiro federal entra no Fundo de Saúde, por que os hospitais recebem com atraso? Em que data cada repasse do Ministério chegou e em que data foi pago a cada hospital?</li>
+    <li>Quanto exatamente a Prefeitura deve hoje a cada hospital, e quanto disso vai passar para 2027?</li>
+    <li>Como um orçamento de R$ 1,517 bilhão vai dar conta de 2027, se 2026 já tinha empenhado R$ 1,32 bilhão até outubro?</li>
+    <li>Qual é a equipe técnica da nova secretária, e qual é o plano escrito para zerar as filas?</li>
+    <li>Quando as habilitações federais das UPAs São Pedro e Santa Luzia serão renovadas?</li>
+    <li>Qual é o cronograma real do Novo HPS?</li>
+  </ul>
+
+  <h2>Documentos e fontes</h2>
+  <div class="ag-bt" style="flex-wrap:wrap">
+    ${lk("http://siops.datasus.gov.br/consleirespfiscal.php", "SIOPS (aplicação em saúde)")}
+    ${lk("https://consultafns.saude.gov.br/recursos/consulta-consolidada/repasse-bloco?page=1&count=50&ano=2026&sgUf=MG&coMunicipioIbge=313670", "Fundo Nacional de Saúde: repasses a JF")}
+    ${lk(L.prop, "projeto da LOA 2027 na Câmara")}
+    ${lk(L.sal + "anexo.php?t=p&cod=1597", "LOA 2027: despesa por unidade")}
+    ${lk(L.sal + "anexo.php?t=p&cod=1594", "LOA 2027: gastos obrigatórios com saúde")}
+    ${lk(MP_ACP, "MPMG: ação civil pública (23/11)")}
+    ${lk(MP_MED, "MPMG: mediação (08/10)")}
+    ${lk(RDQA("rag2025.pdf"), "Relatório Anual de Gestão 2025")}
+    ${lk("https://www.pjf.mg.gov.br/conselhos/cms/reunioes/atas/index.php", "atas do Conselho Municipal de Saúde")}
+    <a href="#/prefeitura/saude">Saúde: siga o dinheiro</a>
+    <a href="#/prefeitura/hospitais">Hospitais</a>
+    <a href="#/prefeitura/loa2027">Orçamento de 2027</a>
+  </div>
+  <p class="sub fonte-linha">Fontes oficiais: SIOPS (RREO Anexo 12), Fundo Nacional de Saúde, arquivos de despesas do Portal da Transparência da PJF, relatórios de gestão da Secretaria de Saúde (RAG e RDQA), atas do Conselho Municipal de Saúde, projeto da LOA 2027 (Câmara Municipal) e notas do MPMG. Imprensa: Tribuna de Minas, Acessa.com, Folha JF, Diário do Comércio, Itatiaia. O Radar mostra o que os documentos dizem; a Prefeitura e a Secretaria de Saúde podem ter explicações que não constam neles. Achou um erro? <a href="mailto:radarjflandia@gmail.com?subject=Erro%20no%20Radar">Avise aqui</a>.</p>`;
 }
