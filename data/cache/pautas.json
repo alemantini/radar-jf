@@ -3612,6 +3612,32 @@
 },
 {
 "n": 2,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 60/2026",
+"ementa": "Institui o Serviço de Atendimento Móvel de Urgência em Saúde Mental (SAMU-SM) no Município de Juiz de Fora.",
+"autoria": "Vereador Dr. Antônio Aguiar",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Saúde"
+]
+},
+{
+"n": 3,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 213/2026",
+"ementa": "Concede Título Honorífico de Diploma de Honra ao Mérito aos Policiais Militares que demonstraram grande bravura nos resgates realizados em 24 de fevereiro de 2026.(Wilimar Rosa Vieira, João Batista de Medeiros Junior, Ramon Silva da Fonseca e Daniel José Venâncio).",
+"autoria": "Vereadora Roberta Lopes",
+"quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Segurança"
+]
+},
+{
+"n": 4,
 "fase": "2ª Discussão",
 "proposicao": "Mensagem do Executivo (Projeto de Lei Complementar) 4736/2026",
 "ementa": "Dispõe sobre normas para instituição de condomínios de lotes no âmbito do Município de Juiz de Fora, e dá outras providências.",
@@ -3622,7 +3648,7 @@
 "temas": []
 },
 {
-"n": 3,
+"n": 5,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei Complementar 19/2026",
 "ementa": "Altera a Lei 6.910 de 31 de maio de 1986 e suas alterações posteriores.",
@@ -3633,7 +3659,7 @@
 "temas": []
 },
 {
-"n": 4,
+"n": 6,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 3/2026",
 "ementa": "Dispõe sobre a divulgação pública da agenda institucional dos compromissos oficiais do Chefe do Poder Executivo do Município de Juiz de Fora.",
@@ -3644,7 +3670,7 @@
 "temas": []
 },
 {
-"n": 5,
+"n": 7,
 "fase": "2ª Discussão",
 "proposicao": "Projeto de Lei 80/2025",
 "ementa": "Institui o Programa Municipal de Avaliação Escolar - PROVA-JF e a Bonificação de Desempenho Profissional para os docentes da rede pública municipal de Juiz de Fora, e dá outras providências.",
@@ -3657,7 +3683,7 @@
 ]
 },
 {
-"n": 6,
+"n": 8,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 165/2026",
 "ementa": "Dispõe sobre a instalação de parque infantil em todas as praças e áreas públicas de lazer do Município de Juiz de Fora, com a finalidade de atender ao Plano Municipal pela Primeira Infância, instituído pela Lei nº15.172, de 05 de agosto de 2025, e dá outras providências.",
@@ -3668,7 +3694,7 @@
 "temas": []
 },
 {
-"n": 7,
+"n": 9,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 116/2026",
 "ementa": "Dispõe sobre permissão para fechamento de loteamentos.",
@@ -3679,7 +3705,7 @@
 "temas": []
 },
 {
-"n": 8,
+"n": 10,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 20/2026",
 "ementa": "Dispõe sobre a transposição do regime jurídico celetista para o regime estatutário dos empregos públicos criados pela Lei nº 13.984, de 23 de dezembro de 2019, institui regras de opção, enquadramento e aproveitamento funcional, assegura direitos adquiridos, e dá outras providências.",
