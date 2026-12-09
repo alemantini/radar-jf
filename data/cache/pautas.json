@@ -3716,6 +3716,193 @@
 "temas": [
 "Pessoas idosas"
 ]
+},
+{
+"n": 11,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 403/2025",
+"ementa": "Institui, no Município de Juiz de Fora, o programa \"Merendando Saúde\", que dispõe sobre a promoção da alimentação adequada e saudável no ambiente escolar por meio da educação alimentar e nutricional e da regulação da distribuição, comercialização e comunicação mercadológica de alimentos e bebidas nas unidades escolares das redes pública e privada da educação básica municipal.",
+"autoria": "Vereadora Laiz Perrut",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": [
+"Educação",
+"Saúde",
+"Homenagens"
+]
+},
+{
+"n": 12,
+"fase": "Veto Total",
+"proposicao": "Projeto de Lei 191/2025",
+"ementa": "Dispõe sobre a obrigatoriedade de notificação à Secretaria de Saúde sobre os procedimentos de aborto realizados no Município de Juiz de Fora.",
+"autoria": "Vereadora Roberta Lopes",
+"quorum": "Maioria absoluta",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": [
+"Saúde"
+]
+},
+{
+"n": 13,
+"fase": "Veto Total",
+"proposicao": "Projeto de Lei 232/2026",
+"ementa": "Institui diretrizes para a criação da Política Municipal de Conectividade e Inclusão Digital - Juiz de Fora Conectada, estabelece diretrizes para identificação e redução dos vazios digitais, ampliação da conectividade em áreas urbanas e rurais e utilização compartilhada de infraestrutura pública, e dá outras providências.",
+"autoria": "Vereador Fiote",
+"quorum": "Maioria absoluta",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": [
+"Educação"
+]
+}
+]
+},
+{
+"data": "2026-12-10",
+"cod": "5209",
+"nome": "8ª Reunião Ordinária - 12º Período",
+"hora": "17:30",
+"url": "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5209",
+"itens": [
+{
+"n": 1,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 84/2026",
+"ementa": "Dispõe sobre garantias aos trabalhadores vinculados a contratos de prestação de serviços terceirizados no âmbito do Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Sargento Mello Casal",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadora Letícia Delgado",
+"vista": true,
+"temas": [
+"Trabalho"
+]
+},
+{
+"n": 2,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 229/2026",
+"ementa": "Autoriza o Município a criar a Política Municipal de Educação Audiovisual, Fomento, Difusão e Exibição do Cinema Brasileiro nas Escolas da Rede Municipal de Ensino de Juiz de Fora, e dá outras providências.",
+"autoria": "Vereadora Cida Oliveira",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadora Kátia Franco. USOU DA PALAVRA Vereadora Cida Oliveira",
+"vista": true,
+"temas": [
+"Educação"
+]
+},
+{
+"n": 3,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 195/2026",
+"ementa": "Dispõe sobre a concessão de Título de Cidadão Benemérito (Ilmo. Sr. Dr. Leonardo Augusto Alvim Soares).",
+"autoria": "Vereador Juraci Scheffer",
+"quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
+"obs": "VISTA Vereador Luiz Otávio Fernandes Coelho - Pardal",
+"vista": true,
+"temas": [
+"Homenagens"
+]
+},
+{
+"n": 4,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 194/2026",
+"ementa": "Dispõe sobre a concessão de Título de Cidadão Honorário (Ilmo. Sr. Dr. Chamel José Akl).",
+"autoria": "Vereador Juraci Scheffer",
+"quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
+"obs": "VISTA Vereador Luiz Otávio Fernandes Coelho - Pardal",
+"vista": true,
+"temas": [
+"Homenagens"
+]
+},
+{
+"n": 5,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 71/2026",
+"ementa": "Dispõe sobre a concessão de Diploma de Honra ao Mérito (José Armando Pinheiro da Silveira).",
+"autoria": "Vereadora Letícia Delgado",
+"quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
+"obs": "VISTA Vereador Luiz Otávio Fernandes Coelho - Pardal",
+"vista": true,
+"temas": []
+},
+{
+"n": 6,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 185/2024",
+"ementa": "Institui o Programa Praça Cervejeira, no Município de Juiz de Fora, e dá outras providências.",
+"autoria": "Vereador Marlon Siqueira",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereador André Mariano. USARAM DA PALAVRA Vereadores Marlon Siqueira e André Mariano",
+"vista": true,
+"temas": []
+},
+{
+"n": 7,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 267/2026",
+"ementa": "Dispõe sobre a denominação de logradouro públicos(Praça Maria de Lourdes Cosso).",
+"autoria": "Vereador Julinho Rossignoli",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": [
+"Homenagens"
+]
+},
+{
+"n": 8,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 397/2025",
+"ementa": "Institui o programa patrulha da pessoa idosa e estabelece as diretrizes para sua execução no Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Julinho Rossignoli",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": [
+"Pessoas idosas"
+]
+},
+{
+"n": 9,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 246/2026",
+"ementa": "Dispõe sobre as diretrizes para o recebimento de denúncias, orientações e proteção aos direitos das pessoas neurodivergentes e com doenças raras no Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Dr. Marcelo Condé",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": [
+"Saúde"
+]
+},
+{
+"n": 10,
+"fase": "Representação",
+"proposicao": "Representação 51/2026",
+"ementa": "Solicitação de esforços para atração de investimentos da BYD e inclusão de Juiz de Fora e da Zona da Mata na estratégia estadual de desenvolvimento econômico.",
+"autoria": "Vereadores Tiago Bonecão, André Mariano, André Luiz Vieira, Dr. Antônio Aguiar, Cido Reis, Negro Bússola, João do Joaninho, João Wagner Antoniol, Julinho Rossignoli, Kátia Franco, Laiz Perrut, Luiz Otávio Fernandes Coelho - Pardal, Marlon Siqueira, Maurício Delgado e Vitinho",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": []
+},
+{
+"n": 11,
+"fase": "Veto Parcial",
+"proposicao": "Projeto de Lei 220/2026",
+"ementa": "Institui o Programa Municipal Empresa Inclusiva, cria o Selo Empresa Inclusiva e estabelece diretrizes para promoção da inclusão e permanência da pessoa com deficiência no mercado de trabalho no âmbito do Município de Juiz de Fora.",
+"autoria": "Vereador Fiote",
+"quorum": "Maioria absoluta",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": [
+"Homenagens"
+]
 }
 ]
 }
