@@ -1490,7 +1490,6 @@ function pgPassagem6() {
       <li>O aumento quita essa dívida ou ela continua sendo cobrada à parte?</li>
       <li>Por que o ${lk(PEDIF, "PEDIF 244/2025")}, que pede os subsídios mês a mês de 2023 a 2025, segue sem resposta?</li>
     </ul>
-    <div class="info">Baixe o relatório completo em PDF: <a href="relatorios/onibus-r6-subsidio-divida.pdf" target="_blank" rel="noopener">Ônibus a R$ 6,00: o aumento, o subsídio e a dívida (4 páginas)</a>.</div>
     <p class="sub fonte-linha">Como foi feita a conta: a inflação usa o IPCA mensal oficial, multiplicando os índices de cada mês. O subsídio soma os empenhos ao CNPJ 19.002.476/0001-90 com natureza de subvenção econômica nos arquivos de despesas do Portal da Transparência. As falas da audiência foram tiradas da transcrição do vídeo e conferidas pelos horários indicados. O gasto mensal e a comparação com outras cidades são da imprensa local (10/12/2026).</p>`;
 }
 
