@@ -2146,5 +2146,103 @@
 }
 },
 "pessoas": 410
+},
+"2026-11": {
+"folha_total": 3105041.12,
+"gabinetes": {
+"André Luiz Gomes Mariano - André Mariano": {
+"custo": 43116.55,
+"n": 7
+},
+"André Luiz Vieira da Silva": {
+"custo": 49628.57,
+"n": 8
+},
+"Antônio Santos de Aguiar - Dr. Antônio Ag": {
+"custo": 61700.77,
+"n": 8
+},
+"Aparecida de Oliveira Pinto - Cida Olivei": {
+"custo": 41130.68,
+"n": 7
+},
+"Aparecido Reis Miguel Oliveira - Cido Rei": {
+"custo": 48008.63,
+"n": 8
+},
+"Carlos Alberto de Mello - Sargento Mello": {
+"custo": 45496.27,
+"n": 7
+},
+"Carlos José de Souza - Fiote": {
+"custo": 68801.05,
+"n": 8
+},
+"Jefferson da Silva Januário - Negro Bússo": {
+"custo": 36857.29,
+"n": 6
+},
+"José Márcio Lopes Guedes - Zé Márcio-Garo": {
+"custo": 39845.91,
+"n": 5
+},
+"João Evangelista de Almeida - João do Joa": {
+"custo": 59323.22,
+"n": 9
+},
+"João Wagner de Siqueira Antoniol": {
+"custo": 49092.84,
+"n": 8
+},
+"Juraci Scheffer": {
+"custo": 49080.27,
+"n": 8
+},
+"Júlio César Rossignoli Barros": {
+"custo": 48901.64,
+"n": 8
+},
+"Kátia Aparecida Franco": {
+"custo": 47870.26,
+"n": 8
+},
+"Laiz Perrut Marendino": {
+"custo": 51272.22,
+"n": 8
+},
+"Letícia Fonseca Paiva Delgado - Letícia D": {
+"custo": 51077.36,
+"n": 7
+},
+"Luiz Otávio Fernandes Coelho Pardal": {
+"custo": 29191.32,
+"n": 4
+},
+"Marcelo Vitor Mendes Condé - Dr. Marcelo": {
+"custo": 70350.29,
+"n": 9
+},
+"Marlon Siqueira Rodrigues Martins": {
+"custo": 40618.72,
+"n": 6
+},
+"Maurício Henrique Pinto de Oliveira Delga": {
+"custo": 47206.68,
+"n": 8
+},
+"Roberta Lopes Alves - Roberta Lopes": {
+"custo": 31840.51,
+"n": 6
+},
+"Tiago Rocha dos Santos - Bonecão": {
+"custo": 49166.36,
+"n": 8
+},
+"Victor Paulo de Oliveira - Vitinho": {
+"custo": 69305.83,
+"n": 9
+}
+},
+"pessoas": 411
 }
 }
