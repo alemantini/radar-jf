@@ -611,6 +611,7 @@ async function rotaPrefeitura(p) {
   if (sub === "onibus") return pgOnibus();
   if (sub === "subsidio") return pgSubsidioPrevisto();
   if (sub === "passagem6") return pgPassagem6();
+  if (sub === "sabin") return pgSabinFederal();
   if (sub === "loa2027") return pgLoa2027();
   if (sub === "caos-saude") return pgCaosSaude();
   return pgPrefInicio();
@@ -1491,6 +1492,93 @@ function pgPassagem6() {
       <li>Por que o ${lk(PEDIF, "PEDIF 244/2025")}, que pede os subsídios mês a mês de 2023 a 2025, segue sem resposta?</li>
     </ul>
     <p class="sub fonte-linha">Como foi feita a conta: a inflação usa o IPCA mensal oficial, multiplicando os índices de cada mês. O subsídio soma os empenhos ao CNPJ 19.002.476/0001-90 com natureza de subvenção econômica nos arquivos de despesas do Portal da Transparência. As falas da audiência foram tiradas da transcrição do vídeo e conferidas pelos horários indicados. O gasto mensal e a comparação com outras cidades são da imprensa local (10/12/2026).</p>`;
+}
+
+// ---------- Instituto Albert Sabin: dinheiro federal (#/prefeitura/sabin), conferido em 10/12/2026 no Portal da Transparência da CGU ----------
+function pgSabinFederal() {
+  const lk = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const PT = "https://portaldatransparencia.gov.br";
+  const CAD = PT + "/pessoa-juridica/31746494000181";
+  const CONV = PT + "/convenios/consulta?convenente=605258828";
+  const EMD = PT + "/emendas/consulta-por-favorecido?favorecido=605258828";
+  const C = n => PT + "/convenios/" + n;
+  const CONVS = [
+    ["973551", "Mulheres", "Comprar equipamentos para atender mulheres em situação de violência em MG, PI, PE, PA e CE", "10.126.026,00", "10.125.936,00", "Aguardando prestação de contas"],
+    ["973683", "Mulheres", "Formação de mulheres para o enfrentamento à violência", "2.000.000,00", "2.000.000,00", "Em execução"],
+    ["963761", "Mulheres", "Prepara Parto (pré-natal, parto e pós-parto)", "500.000,00", "500.000,00", "Prestação de contas em análise"],
+    ["996354", "Cultura", "Projeto LUAR, oficinas artísticas e culturais", "1.000.000,00", "1.000.000,00", "Em execução"],
+    ["987767", "Cultura", "Oficinas de memória em Juiz de Fora", "374.000,00", "374.000,00", "Em execução"],
+    ["", "Cultura (Audiovisual)", "Mostra Audiovisual Tela Brasileira", "330.000,00", "330.000,00", "Em execução"],
+    ["973509", "Cultura (Palmares)", "Tradições culturais de matriz africana", "176.000,00", "176.000,00", "Prestação de contas em análise"],
+    ["995358", "Esporte", "Projeto Mais Vida (MG)", "245.000,00", "245.000,00", "Em execução"],
+    ["979003", "Esporte", "Projeto Mais Vida (MG)", "253.775,49", "253.775,49", "Em execução"],
+    ["", "Esporte", "Projeto Mais Vida (Juiz de Fora)", "290.378,75", "290.378,75", "Em execução"],
+    ["976928", "Esporte", "Jogada de Mestre (Juiz de Fora)", "196.000,00", "196.000,00", "Aguardando prestação de contas"],
+    ["982571", "Direitos Humanos", "Capacitação de lideranças", "300.000,00", "300.000,00", "Em execução"],
+    ["", "Trabalho e Emprego", "Projeto Salte Alto, economia solidária", "500.000,00", "0,00", "Assinado em 20/11/2026"]];
+  const AUT = [["Comissão de Defesa dos Direitos da Mulher (Câmara dos Deputados)", "comissão, 2 emendas de 2024", 12125936.00],
+    ["Dep. Ana Pimentel (PT-MG)", "individual, 6 emendas de 2024 a 2026", 2417000.00],
+    ["Dep. Dandara (PT-MG)", "individual, 1 emenda de 2025", 374000.00],
+    ["Comissão de Cultura (Câmara dos Deputados)", "comissão, 2026", 330000.00],
+    ["Bancada de Minas Gerais", "bancada, 2024", 290378.75],
+    ["Comissão do Esporte (Câmara dos Deputados)", "comissão, 2025", 253775.49]];
+  const TOP = [["Fundo Municipal de Saúde de Juiz de Fora", 39.1], ["Instituto Albert Sabin", 15.8], ["Município de Juiz de Fora (Prefeitura)", 12.0], ["Instituto de Clínica e Cirurgia Santa Catarina", 4.3], ["Fundo Municipal de Assistência Social", 2.5]];
+  const rs = v => v.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  app.innerHTML = `
+    <h1>Instituto Albert Sabin: R$ 15,8 milhões em emendas federais</h1>
+    <p class="sub">Uma associação de Juiz de Fora, criada em 2018, recebeu de 2024 a 2026 quase um quinto de todo o dinheiro de emendas federais que chegou à cidade. Esta página mostra o que está no Portal da Transparência do Governo Federal (CGU). Conferido em 10/12/2026 (convênios atualizados até 04/12/2026; emendas até 30/11/2026).</p>
+    <div class="faixa-nums">
+      <div><b>R$ 15,8 mi</b><span>já pagos ao instituto pelo governo federal, todos vindos de emendas</span></div>
+      <div><b>19%</b><span>de todas as emendas federais pagas em Juiz de Fora de 2024 a 2026</span></div>
+      <div><b>R$ 10,1 mi</b><span>em um único convênio, pago de uma vez, ainda sem prestação de contas</span></div>
+    </div>
+    <div class="aviso-forte"><b>Mais que a própria Prefeitura.</b> De 2024 a 2026, emendas federais pagaram R$ 82,7 milhões a órgãos e entidades de Juiz de Fora. O Instituto Albert Sabin ficou com R$ 15,8 milhões, mais do que o Município de Juiz de Fora (R$ 12,0 milhões). Só o Fundo Municipal de Saúde recebeu mais.</div>
+
+    <h2>Quem é</h2>
+    <ul>
+      <li><b>Nome:</b> Instituto Albert Sabin, CNPJ 31.746.494/0001-81 (${lk(CAD, "cadastro no Portal")})</li>
+      <li><b>Tipo:</b> associação privada sem fins lucrativos, aberta em 11/10/2018</li>
+      <li><b>Endereço no cadastro:</b> Rua Morais e Castro, 366, sala 301, Alto dos Passos</li>
+      <li><b>Atividade principal registrada:</b> serviços de arquitetura (CNAE 71111). Não combina com as áreas em que o instituto recebe dinheiro: mulheres, cultura, esporte e direitos humanos.</li>
+      <li>Apresenta-se como o braço social do grupo do Hospital Albert Sabin. Foi declarado de utilidade pública municipal pela Câmara (Projeto de Lei 002/2024).</li>
+    </ul>
+
+    <h2>Os 13 convênios com o governo federal</h2>
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>Nº</th><th>Ministério</th><th>Para quê</th><th>Assinado (R$)</th><th>Pago (R$)</th><th>Situação</th></tr></thead><tbody>
+      ${CONVS.map(([n, m, o, a, p, s]) => `<tr><td>${n ? lk(C(n), n) : "sem nº na lista"}</td><td>${m}</td><td>${o}</td><td>${a}</td><td>${p}</td><td>${s}</td></tr>`).join("")}
+      <tr><td colspan="3"><b>Total</b></td><td><b>16.291.180,24</b></td><td><b>15.791.090,24</b></td><td></td></tr>
+    </tbody></table></div>
+    <p class="sub">Lista completa e atualizada: ${lk(CONV, "convênios do instituto no Portal da Transparência")}.</p>
+
+    <h2>Quem mandou o dinheiro</h2>
+    <p>Todo o valor pago veio de emendas parlamentares (a soma das emendas é igual ao total pago, R$ 15.791.090,24):</p>
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>Autor da emenda</th><th>Tipo</th><th>Valor (R$)</th></tr></thead><tbody>
+      ${AUT.map(([a, t, v]) => `<tr><td>${a}</td><td>${t}</td><td>${rs(v)}</td></tr>`).join("")}
+      <tr><td colspan="2"><b>Total</b></td><td><b>15.791.090,24</b></td></tr>
+    </tbody></table></div>
+    <div class="info">Nas emendas de comissão, o Portal mostra só o nome da comissão, não o deputado que indicou o beneficiário. Essa indicação fica nas atas da própria comissão. Das emendas da Comissão da Mulher que chegaram a Juiz de Fora (R$ 15,9 milhões), 76% foram para o instituto. Fonte: ${lk(EMD, "emendas recebidas pelo instituto")}.</div>
+
+    <h2>O convênio de R$ 10,1 milhões</h2>
+    <p>O ${lk(C("973551"), "convênio 973551")}, do Ministério das Mulheres, é o maior. O objetivo é comprar equipamentos para atender mulheres em situação de violência em <b>cinco estados</b>: Minas Gerais, Piauí, Pernambuco, Pará e Ceará.</p>
+    <ul>
+      <li>Valor: R$ 10.126.026,00, sem contrapartida do instituto.</li>
+      <li>Pagamento: R$ 10.125.936,00 de uma vez só, em 18/06/2025 (ordem bancária 2025OB000127).</li>
+      <li>Prazo: de 31/12/2024 a 16/11/2026. O prazo acabou e a situação é "aguardando prestação de contas".</li>
+    </ul>
+
+    <h2>Para onde vão as emendas federais em Juiz de Fora (2024 a 2026)</h2>
+    ${TOP.map(([n, v]) => `<div class="tp-linha"><div class="tp-tit"><b>${n}</b><span>R$ ${v.toLocaleString("pt-BR", {minimumFractionDigits: 1})} mi</span></div><span class="tp-barra"><i style="width:${100 * v / 39.1}%"></i></span></div>`).join("")}
+    <p>Desde 2015, o instituto é o 3º maior recebedor de emendas federais da cidade (R$ 15,8 milhões de R$ 157,0 milhões), à frente de todos os hospitais filantrópicos. Ele também recebe emendas dos vereadores: R$ 1,87 milhão de 8 vereadores em 2025 e 2026, por 5 secretarias (veja <a href="#/prefeitura/captacao">Quem capta emendas</a>).</p>
+
+    <h2>Perguntas que precisam de resposta</h2>
+    <ul>
+      <li>Quais equipamentos foram comprados com os R$ 10,1 milhões, para quais órgãos dos cinco estados, e onde eles estão hoje?</li>
+      <li>Quando o instituto vai entregar a prestação de contas do convênio 973551, que venceu em 16/11/2026?</li>
+      <li>Que deputados indicaram o instituto nas emendas da Comissão de Defesa dos Direitos da Mulher de 2024?</li>
+      <li>Houve chamamento público para escolher o instituto em cada convênio ou a escolha foi direta?</li>
+      <li>Como uma entidade de 2018, registrada com atividade de arquitetura, executa ao mesmo tempo convênios de cinco ministérios?</li>
+    </ul>
+    <p class="sub fonte-linha">Como foi feito: os dados vêm do Portal da Transparência do Governo Federal (CGU), nas consultas de convênios e de emendas parlamentares por favorecido, com o CNPJ do instituto e o município de Juiz de Fora. "Pago" é o valor liberado ou recebido que consta no Portal. Ter convênio e receber emenda é permitido: esta página não acusa irregularidade, só mostra o que os documentos dizem e o que ainda falta explicar. O instituto e os autores das emendas podem ter explicações que não constam nesses registros. Achou um erro? <a href="mailto:radarjflandia@gmail.com?subject=Erro%20no%20Radar">Avise aqui</a>.</p>`;
 }
 
 // ---------- Subsídio dos ônibus ----------
