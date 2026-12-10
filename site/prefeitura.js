@@ -612,6 +612,7 @@ async function rotaPrefeitura(p) {
   if (sub === "subsidio") return pgSubsidioPrevisto();
   if (sub === "passagem6") return pgPassagem6();
   if (sub === "sabin") return pgSabinFederal();
+  if (sub === "merenda") return pgMerenda();
   if (sub === "loa2027") return pgLoa2027();
   if (sub === "caos-saude") return pgCaosSaude();
   return pgPrefInicio();
@@ -1579,6 +1580,72 @@ function pgSabinFederal() {
       <li>Como uma entidade de 2018, registrada com atividade de arquitetura, executa ao mesmo tempo convênios de cinco ministérios?</li>
     </ul>
     <p class="sub fonte-linha">Como foi feito: os dados vêm do Portal da Transparência do Governo Federal (CGU), nas consultas de convênios e de emendas parlamentares por favorecido, com o CNPJ do instituto e o município de Juiz de Fora. "Pago" é o valor liberado ou recebido que consta no Portal. Ter convênio e receber emenda é permitido: esta página não acusa irregularidade, só mostra o que os documentos dizem e o que ainda falta explicar. O instituto e os autores das emendas podem ter explicações que não constam nesses registros. Achou um erro? <a href="mailto:radarjflandia@gmail.com?subject=Erro%20no%20Radar">Avise aqui</a>.</p>`;
+}
+
+// ---------- Merenda escolar (#/prefeitura/merenda), conferido em 10/12/2026: PNAE no Portal da Transparência da CGU + empenhos da Prefeitura ----------
+function pgMerenda() {
+  const lk = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const PT_PNAE = "https://portaldatransparencia.gov.br/transferencias/consulta?municipio=19553&acao=00PI";
+  const LEI = "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15226.htm";
+  const RES = "https://agenciagov.ebc.com.br/noticias/202602/publicada-a-resolucao-que-reajusta-valores-do-programa-nacional-de-alimentacao-escolar";
+  const PNAE = [["2017", 4.41], ["2018", 4.57], ["2019", 4.55], ["2020", 5.25], ["2021", 4.65], ["2022", 4.50], ["2023", 5.34], ["2024", 5.45], ["2025", 6.03], ["2026", 8.13]];
+  const mi = v => v.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const ALI26 = [["NSA Alimentos", 6352837.80, 4736909.15], ["Mercado Bellini", 2158207.52, 1547014.42], ["Alimentos Rogel", 1646148.50, 1079803.01], ["Amazonia Indústria e Comércio", 1216099.29, 1076733.82], ["Milk Vitta (laticínios)", 1074278.81, 1000212.18], ["Distribuidora Vib", 136031.25, 136031.25], ["Prover Alimentos", 118503.60, 118473.60]];
+  const AGR26 = [["Coopeafamijf", 1524125.25, 277773.02], ["Coop. de Agricultura Familiar de JF e Região", 524342.43, 33942.55], ["Cooperativa Regional de Produtores Rurais", 488514.15, 137842.40], ["Coopraf JF", 356788.30, 0]];
+  const linhas = L => L.map(([n, e, p]) => `<tr><td>${n}</td><td>${mi(e)}</td><td>${mi(p)}</td></tr>`).join("");
+  app.innerHTML = `
+    <h1>Merenda escolar em Juiz de Fora: de onde vem o dinheiro e quem fornece</h1>
+    <p class="sub">A merenda das escolas e creches da rede municipal é paga com dinheiro federal (PNAE, do FNDE) e com dinheiro da própria Prefeitura. Esta página junta o que mostram o Portal da Transparência do Governo Federal e os empenhos da Secretaria de Educação. Conferido em 10/12/2026; empenhos da Prefeitura até 19/11/2026.</p>
+    <div class="faixa-nums">
+      <div><b>R$ 8,1 mi</b><span>de dinheiro federal da merenda (PNAE) recebidos pela Prefeitura em 2026, o maior valor desde 2017</span></div>
+      <div><b>45%</b><span>é o mínimo desse dinheiro que a lei manda gastar com a agricultura familiar a partir de 2026</span></div>
+      <div><b>5,5%</b><span>foi o que a Prefeitura pagou às cooperativas da agricultura familiar até 19/11/2026</span></div>
+    </div>
+    <div class="aviso-forte"><b>A agricultura familiar quase não recebeu em 2026.</b> A ${lk(LEI, "Lei 15.226/2025")} subiu de 30% para 45% a parte do dinheiro federal da merenda que deve comprar alimentos direto de agricultores familiares. A Prefeitura recebeu R$ 8,13 milhões do PNAE em 2026. Empenhou (reservou) R$ 2,89 milhões com cooperativas da agricultura familiar (35,6%), mas até 19/11 tinha pago só R$ 449.557,97 (5,5%). No mesmo período, pagou R$ 9,70 milhões aos fornecedores comuns de alimentos.</div>
+
+    <h2>O dinheiro federal da merenda (PNAE)</h2>
+    <p>O FNDE manda à Prefeitura um valor por aluno por dia letivo. Em 2026 o valor subiu cerca de 14% (${lk(RES, "Resolução CD/FNDE nº 1/2026")}); para o ensino fundamental passou a R$ 0,57 por aluno por dia. Repasses à Prefeitura de Juiz de Fora, em milhões de reais:</p>
+    ${PNAE.map(([a, v]) => `<div class="tp-linha"><div class="tp-tit"><b>${a}</b><span>R$ ${v.toLocaleString("pt-BR", {minimumFractionDigits: 2})} mi${a === "2026" ? " · até novembro" : ""}</span></div><span class="tp-barra"><i style="width:${100 * v / 8.13}%"></i></span></div>`).join("")}
+    <p class="sub">Fonte: ${lk(PT_PNAE, "Portal da Transparência, recursos transferidos a Juiz de Fora, ação 00PI (PNAE)")}. As escolas estaduais de Juiz de Fora recebem a merenda pelo Governo de Minas e não entram nesta conta.</p>
+
+    <h2>Agricultura familiar: a regra e o que foi pago</h2>
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>Ano</th><th>PNAE recebido</th><th>Mínimo da lei</th><th>Empenhado com cooperativas</th><th>Pago às cooperativas</th></tr></thead><tbody>
+      <tr><td>2025</td><td>R$ 6,03 mi</td><td>30% (R$ 1,81 mi)</td><td>R$ 1,81 mi (30,1%)</td><td>R$ 1,39 mi (23,1%)</td></tr>
+      <tr><td>2026 (até 19/11)</td><td>R$ 8,13 mi</td><td>45% (R$ 3,66 mi)</td><td>R$ 2,89 mi (35,6%)</td><td><b>R$ 0,45 mi (5,5%)</b></td></tr>
+    </tbody></table></div>
+    <p>Cooperativas da agricultura familiar com empenhos da Educação em 2026 (em reais):</p>
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>Cooperativa</th><th>Empenhado</th><th>Pago</th></tr></thead><tbody>${linhas(AGR26)}
+      <tr><td><b>Total</b></td><td><b>2.893.770,13</b></td><td><b>449.557,97</b></td></tr></tbody></table></div>
+    <p>A maior parte do empenhado com a Coopeafamijf (R$ 1,52 milhão) é um único empenho de tomate, de 14/10/2026, ainda sem pagamento registrado. Os agricultores entregam e recebem depois; parte do valor ainda pode ser paga em dezembro.</p>
+
+    <h2>Quem fornece os alimentos (2026)</h2>
+    <p>Fornecedores comuns, escolhidos por pregão (em reais, só empenhos da Secretaria de Educação):</p>
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>Empresa</th><th>Empenhado</th><th>Pago</th></tr></thead><tbody>${linhas(ALI26)}
+      <tr><td><b>Total</b></td><td><b>12.702.106,77</b></td><td><b>9.695.177,43</b></td></tr></tbody></table></div>
+    <p>Sozinha, a NSA Alimentos recebeu em 2026 mais que todas as cooperativas juntas em dois anos.</p>
+
+    <h2>Quem cozinha</h2>
+    <p>As cozinheiras e ajudantes das escolas municipais são terceirizadas. Desde 25/01/2026, o serviço é da <b>Orbenk Administração e Serviços</b> (pregão eletrônico 62/2025): 135 cozinheiros no ensino fundamental, 32 na educação infantil e 78 ajudantes de cozinha. Empenhado em 2026: R$ 12,60 milhões; pago até 19/11: R$ 8,55 milhões. Antes, o serviço era da PRM Serviços e Mão de Obra (R$ 7,61 milhões empenhados em 2025 e R$ 1,91 milhão em 2026).</p>
+
+    <h2>Quanto custa a merenda e quem paga</h2>
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>2026 (empenhado até 19/11)</th><th>R$</th></tr></thead><tbody>
+      <tr><td>Alimentos, fornecedores comuns</td><td>12,70 mi</td></tr>
+      <tr><td>Alimentos, agricultura familiar</td><td>2,89 mi</td></tr>
+      <tr><td>Cozinheiros e ajudantes (Orbenk e PRM)</td><td>14,51 mi</td></tr>
+      <tr><td>Transporte e logística (BSR)</td><td>0,25 mi</td></tr>
+      <tr><td><b>Total</b></td><td><b>30,35 mi</b></td></tr>
+      <tr><td>Recebido do PNAE (federal)</td><td>8,13 mi</td></tr>
+    </tbody></table></div>
+    <p>O dinheiro federal cobre pouco mais de um quarto do custo; o resto sai do caixa da Prefeitura. O PNAE só pode ser usado para comprar alimentos, nunca para pagar cozinheiros.</p>
+
+    <h2>Perguntas que a Prefeitura precisa responder</h2>
+    <ul>
+      <li>Por que, até 19/11/2026, só 5,5% do dinheiro federal da merenda foi pago à agricultura familiar, se a lei exige 45%?</li>
+      <li>Quando serão pagos os R$ 2,44 milhões empenhados com as cooperativas e ainda não quitados?</li>
+      <li>Em 2025, por que o pago às cooperativas (23,1%) ficou abaixo do mínimo de 30% da época?</li>
+      <li>Onde estão os pareceres do Conselho de Alimentação Escolar (CAE) sobre as contas da merenda de 2024 e 2025?</li>
+    </ul>
+    <p class="sub fonte-linha">Como foi feito: o dinheiro federal vem do Portal da Transparência do Governo Federal (recursos transferidos a Juiz de Fora, ação 00PI, PNAE). Os gastos vêm dos arquivos de despesas do Portal da Transparência da Prefeitura, só da Secretaria de Educação, somando os empenhos de cada fornecedor de alimentos, cooperativa e empresa de cozinheiros. "Empenhado" é o valor reservado; "pago" é o que saiu do caixa. A Prefeitura pode ter pago agricultores em notas que não citam a merenda, e o FNDE confere o percentual na prestação de contas anual, que pode trazer números diferentes. Esta página não acusa irregularidade: mostra o que os registros dizem até 19/11/2026. Achou um erro? <a href="mailto:radarjflandia@gmail.com?subject=Erro%20no%20Radar">Avise aqui</a>.</p>`;
 }
 
 // ---------- Subsídio dos ônibus ----------
