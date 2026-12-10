@@ -610,6 +610,7 @@ async function rotaPrefeitura(p) {
   if (sub === "empregos") return pgEmpregos(a);
   if (sub === "onibus") return pgOnibus();
   if (sub === "subsidio") return pgSubsidioPrevisto();
+  if (sub === "passagem6") return pgPassagem6();
   if (sub === "loa2027") return pgLoa2027();
   if (sub === "caos-saude") return pgCaosSaude();
   return pgPrefInicio();
@@ -1418,7 +1419,7 @@ function pgSubsidioPrevisto() {
       <li>Por que um subsídio destinado à tarifa e às gratuidades é classificado como despesa de capital (investimento)?</li>
       <li>Qual contrato de operação de crédito permitiu o pagamento de R$ 3,48 milhões de subsídio em maio de 2026?</li>
     </ul>
-    <div class="info">Para ver o subsídio desde 2022 e os pagamentos mais recentes, veja a página <a href="#/prefeitura/onibus">Subsídio dos ônibus</a>.</div>
+    <div class="info">Para ver o subsídio desde 2022 e os pagamentos mais recentes, veja a página <a href="#/prefeitura/onibus">Subsídio dos ônibus</a>. Sobre o aumento da passagem para R$ 6,00, veja <a href="#/prefeitura/passagem6">Ônibus a R$ 6,00</a>.</div>
 
     <h2>Fontes oficiais</h2>
     <ul>
@@ -1428,6 +1429,69 @@ function pgSubsidioPrevisto() {
       <li>${lk(ANEXO, "Anexo VI da LOA 2027, despesa por programa de trabalho")}</li>
     </ul>
     <p class="sub fonte-linha">Como foi feita a conta: somamos, nos relatórios oficiais de despesas da Prefeitura, todos os empenhos ao CNPJ 19.002.476/0001-90 com natureza de subvenção econômica (4.4.60.45 e, para anos anteriores, 4.4.60.92). Vale-transporte e bilhetes comprados para servidores não entram. O valor de 2027 é o da proposta de orçamento em tramitação na Câmara e ainda pode mudar até a aprovação.</p>`;
+}
+
+// ---------- Passagem a R$ 6,00 (10/12/2026) ----------
+function pgPassagem6() {
+  const lk = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const NOTA = "https://www.pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=90157";
+  const VIDEO = "https://www.youtube.com/watch?v=BuUTyrrTVtc";
+  const IPCA = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/11/2019&dataFinal=30/11/2026";
+  const PEDIF = "https://www.camarajf.mg.gov.br/sal/mostrapfs.php?n=152319";
+  const ANEXO = "https://www.camarajf.mg.gov.br/sal/textop.php?idt=308696";
+  const R2611 = "https://www.pjf.mg.gov.br/transparencia/despesas_publicas/mensal_consolidada/arquivos/pdf/2611.pdf";
+  const VT = "https://youtu.be/BuUTyrrTVtc?t=";
+  const ANOS = [["2022", 23.1], ["2023", 35.5], ["2024", 79.5], ["2025", 134.5], ["2026", 102.0], ["2027", 100.0]];
+  const mx = 134.5;
+  app.innerHTML = `
+    <h1>Ônibus a R$ 6,00: o aumento, o subsídio e a “dívida” de R$ 136 milhões</h1>
+    <p class="sub">A Prefeitura anunciou em 10/12/2026 que a passagem sobe de R$ 3,75 para R$ 6,00 na segunda-feira, 14/12. Esta página junta o que dizem os documentos oficiais e o que foi dito na Câmara na véspera. Conferido em 10/12/2026.</p>
+    <div class="faixa-nums">
+      <div><b>R$ 6,00</b><span>passagem a partir de 14/12 (era R$ 3,75, alta de 60%)</span></div>
+      <div><b>≈ R$ 5,50</b><span>quanto daria a correção só pela inflação (IPCA) desde 2019</span></div>
+      <div><b>R$ 374,6 mi</b><span>de subsídio empenhado às empresas de 2022 a 2026</span></div>
+    </div>
+    <div class="aviso-forte"><b>A conta da inflação não chega a R$ 6,00.</b> A Prefeitura diz que o aumento equivale ao IPCA desde 2019. Pela série oficial do IPCA, a inflação de dezembro de 2019 a outubro de 2026 foi de cerca de 46,5%, o que levaria a tarifa a uns R$ 5,49. Os R$ 6,00 ficam cerca de R$ 0,50 acima, sem explicação na nota oficial.</div>
+
+    <h2>O aumento</h2>
+    <p>Segundo a ${lk(NOTA, "nota oficial da Prefeitura")}, o reajuste será feito por decreto municipal (o número ainda não foi divulgado) para restabelecer o equilíbrio do contrato de concessão. O mesmo decreto manda voltar os horários e trajetos de antes de 1º de dezembro, quando houve o corte de linhas, e mantém o Domingão de Busão, o Passe Livre Estudantil e as demais gratuidades.</p>
+    <p>A tarifa estava em R$ 3,75 desde novembro de 2019. Quem pega dois ônibus por dia útil (22 dias) passa de <b>R$ 165</b> para <b>R$ 264</b> por mês: <b>R$ 99 a mais</b>. Com R$ 6,00, Juiz de Fora cobra mais que São Paulo (R$ 5,30), Rio de Janeiro (R$ 5,00) e Vitória (R$ 5,10).</p>
+
+    <h2>A conta da inflação</h2>
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>Ano</th><th>IPCA no ano</th></tr></thead><tbody>
+      <tr><td>2020</td><td>4,52%</td></tr><tr><td>2021</td><td>10,06%</td></tr><tr><td>2022</td><td>5,78%</td></tr>
+      <tr><td>2023</td><td>4,62%</td></tr><tr><td>2024</td><td>4,83%</td></tr><tr><td>2025</td><td>4,26%</td></tr>
+      <tr><td>2026 (janeiro a outubro)</td><td>4,10%</td></tr>
+      <tr><td><b>Acumulado de dezembro/2019 a outubro/2026</b></td><td><b>cerca de 46,5%</b></td></tr>
+    </tbody></table></div>
+    <p>R$ 3,75 × 1,465 = <b>cerca de R$ 5,49</b>. Contando também novembro de 2019 (47,3%), daria uns R$ 5,52. Para chegar a R$ 6,00 seria preciso uma inflação de 60%.</p>
+    <p class="sub">O IPCA de novembro/2026 ainda não foi publicado; ele muda o resultado em menos de meio ponto. Fonte: ${lk(IPCA, "IPCA mensal do IBGE, série 433 do Banco Central")}.</p>
+
+    <h2>O subsídio que a Prefeitura já paga</h2>
+    <p>Além da passagem, a Prefeitura paga às empresas um subsídio mensal, por meio da Astransp (associação das empresas de ônibus, CNPJ 19.002.476/0001-90). Valores empenhados, em milhões de reais:</p>
+    ${ANOS.map(([a, v]) => `<div class="tp-linha"><div class="tp-tit"><b>${a}</b><span>R$ ${v.toLocaleString("pt-BR", {minimumFractionDigits: 1})} mi${a === "2026" ? " · até novembro" : a === "2027" ? " · previsto na proposta de orçamento" : a === "2024" ? " · inclui R$ 24,9 mi atrasados de 2023" : a === "2025" ? " · inclui R$ 16,0 mi de anos anteriores" : ""}</span></div><span class="tp-barra"><i style="width:${100 * v / mx}%"></i></span></div>`).join("")}
+    <p>Em quatro anos o subsídio quase sextuplicou. Detalhes e fontes em <a href="#/prefeitura/onibus">Subsídio dos ônibus</a> e <a href="#/prefeitura/subsidio">Subsídio: pago x previsto para 2027</a>.</p>
+
+    <h2>A “dívida” de R$ 136 milhões</h2>
+    <p>O número foi dito na ${lk(VIDEO, "audiência pública “Situação do transporte público coletivo em Juiz de Fora”")}, na Câmara, em 09/12/2026. Pelo vídeo:</p>
+    <div class="tab-rolar"><table class="tab-equipe"><thead><tr><th>Momento</th><th>Quem</th><th>O que disse</th></tr></thead><tbody>
+      <tr><td>${lk(VT + "3384", "56:24")}</td><td>Representante da empresa</td><td>A empresa informa à Prefeitura o valor da dívida todo mês. O valor atualizado “de outubro para cá” já foi protocolado na Prefeitura. Disse também que o sistema custa cerca de R$ 33 milhões por mês e que a tarifa técnica passa de R$ 7.</td></tr>
+      <tr><td>${lk(VT + "3628", "1:00:28")}</td><td>Ver. Maurício Delgado</td><td>Repetiu o número: R$ 136 milhões até outubro, sem contar novembro e dezembro.</td></tr>
+      <tr><td>${lk(VT + "1563", "26:03")}</td><td>Ver. Sargento Mello Casal</td><td>Cobrou da secretária de Mobilidade quanto a Prefeitura deve e disse que ela omitiu o valor.</td></tr>
+      <tr><td>${lk(VT + "9540", "2:39:00")}</td><td>Ver. Thiago Bonecão</td><td>Disse que o secretário da Fazenda falou em R$ 40 milhões na semana anterior e anunciou reunião para conferir a planilha em 10/12.</td></tr>
+    </tbody></table></div>
+    <div class="aviso-forte"><b>O que os documentos mostram:</b> nenhum dos dois valores (R$ 136 milhões pela empresa, R$ 40 milhões pela Fazenda) aparece como subsídio empenhado e não pago. Em 2026, a diferença entre o empenhado (R$ 102,0 milhões) e o pago (R$ 101,3 milhões, ${lk(R2611, "relatório até novembro")}) é de cerca de R$ 0,7 milhão. O mais provável é que os R$ 136 milhões sejam o desequilíbrio do contrato calculado pela empresa, um valor cobrado e ainda não reconhecido oficialmente. O aumento foi anunciado no dia seguinte, justamente para “restabelecer o equilíbrio do contrato”.</div>
+
+    <h2>Perguntas que a Prefeitura precisa responder</h2>
+    <ul>
+      <li>Qual é o número do decreto e onde está a planilha de custos que justifica R$ 6,00, e não os cerca de R$ 5,50 da inflação?</li>
+      <li>Com a passagem a R$ 6,00, o subsídio de R$ 100 milhões previsto para 2027 (${lk(ANEXO, "LOA 2027, Anexo VI")}) continua, diminui ou acaba?</li>
+      <li>Quanto a Prefeitura reconhece dever às empresas: R$ 40 milhões, R$ 136 milhões ou outro valor? Onde está o documento protocolado pela empresa?</li>
+      <li>O aumento quita essa dívida ou ela continua sendo cobrada à parte?</li>
+      <li>Por que o ${lk(PEDIF, "PEDIF 244/2025")}, que pede os subsídios mês a mês de 2023 a 2025, segue sem resposta?</li>
+    </ul>
+    <div class="info">Baixe o relatório completo em PDF: <a href="relatorios/onibus-r6-subsidio-divida.pdf" target="_blank" rel="noopener">Ônibus a R$ 6,00: o aumento, o subsídio e a dívida (4 páginas)</a>.</div>
+    <p class="sub fonte-linha">Como foi feita a conta: a inflação usa o IPCA mensal oficial, multiplicando os índices de cada mês. O subsídio soma os empenhos ao CNPJ 19.002.476/0001-90 com natureza de subvenção econômica nos arquivos de despesas do Portal da Transparência. As falas da audiência foram tiradas da transcrição do vídeo e conferidas pelos horários indicados. O gasto mensal e a comparação com outras cidades são da imprensa local (10/12/2026).</p>`;
 }
 
 // ---------- Subsídio dos ônibus ----------
