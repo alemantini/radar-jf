@@ -3782,6 +3782,21 @@
 },
 {
 "n": 2,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 403/2025",
+"ementa": "Institui, no Município de Juiz de Fora, o programa \"Merendando Saúde\", que dispõe sobre a promoção da alimentação adequada e saudável no ambiente escolar por meio da educação alimentar e nutricional e da regulação da distribuição, comercialização e comunicação mercadológica de alimentos e bebidas nas unidades escolares das redes pública e privada da educação básica municipal.",
+"autoria": "Vereadora Laiz Perrut",
+"quorum": "Maioria simples",
+"obs": "-",
+"vista": false,
+"temas": [
+"Educação",
+"Saúde",
+"Homenagens"
+]
+},
+{
+"n": 3,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 229/2026",
 "ementa": "Autoriza o Município a criar a Política Municipal de Educação Audiovisual, Fomento, Difusão e Exibição do Cinema Brasileiro nas Escolas da Rede Municipal de Ensino de Juiz de Fora, e dá outras providências.",
@@ -3794,7 +3809,7 @@
 ]
 },
 {
-"n": 3,
+"n": 4,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 195/2026",
 "ementa": "Dispõe sobre a concessão de Título de Cidadão Benemérito (Ilmo. Sr. Dr. Leonardo Augusto Alvim Soares).",
@@ -3807,7 +3822,7 @@
 ]
 },
 {
-"n": 4,
+"n": 5,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 194/2026",
 "ementa": "Dispõe sobre a concessão de Título de Cidadão Honorário (Ilmo. Sr. Dr. Chamel José Akl).",
@@ -3820,7 +3835,7 @@
 ]
 },
 {
-"n": 5,
+"n": 6,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 71/2026",
 "ementa": "Dispõe sobre a concessão de Diploma de Honra ao Mérito (José Armando Pinheiro da Silveira).",
@@ -3831,7 +3846,7 @@
 "temas": []
 },
 {
-"n": 6,
+"n": 7,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 185/2024",
 "ementa": "Institui o Programa Praça Cervejeira, no Município de Juiz de Fora, e dá outras providências.",
@@ -3842,7 +3857,7 @@
 "temas": []
 },
 {
-"n": 7,
+"n": 8,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 267/2026",
 "ementa": "Dispõe sobre a denominação de logradouro públicos(Praça Maria de Lourdes Cosso).",
@@ -3855,7 +3870,7 @@
 ]
 },
 {
-"n": 8,
+"n": 9,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 397/2025",
 "ementa": "Institui o programa patrulha da pessoa idosa e estabelece as diretrizes para sua execução no Município de Juiz de Fora e dá outras providências.",
@@ -3868,7 +3883,7 @@
 ]
 },
 {
-"n": 9,
+"n": 10,
 "fase": "1ª Discussão",
 "proposicao": "Projeto de Lei 246/2026",
 "ementa": "Dispõe sobre as diretrizes para o recebimento de denúncias, orientações e proteção aos direitos das pessoas neurodivergentes e com doenças raras no Município de Juiz de Fora e dá outras providências.",
@@ -3881,7 +3896,55 @@
 ]
 },
 {
-"n": 10,
+"n": 11,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 145/2026",
+"ementa": "Dispõe sobre a implementação da Política Municipal de Educação Digital nas escolas da rede pública de ensino do Município de Juiz de Fora, com base nos princípios do Estatuto da Criança e do Adolescente (ECA) e diretrizes de proteção no ambiente digital (ECA Digital), e dá outras providências.",
+"autoria": "Vereadores André Luiz Vieira, Letícia Delgado e Dr. Marcelo Condé",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES. Emenda Supressiva em Comissão de Educação e Cultura",
+"vista": false,
+"temas": [
+"Educação"
+]
+},
+{
+"n": 12,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 29/2026",
+"ementa": "Assegura a reserva de vagas de estágio para pessoas com deficiência (PcD) no âmbito da Administração Pública Direta e Indireta do Município de Juiz de Fora.",
+"autoria": "Vereador André Luiz Vieira",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": []
+},
+{
+"n": 13,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 78/2026",
+"ementa": "Autoriza o uso de Inteligência Artificial na Administração Pública Municipal, estabelece diretrizes para sua aplicação visando à melhoria dos serviços prestados à população e dá outras providências.",
+"autoria": "Vereador André Luiz Vieira",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": []
+},
+{
+"n": 14,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 179/2026",
+"ementa": "Institui diretrizes para a Política Municipal de Prevenção e Enfrentamento à Violência contra os Profissionais da Linha de Frente da Saúde no Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Fiote",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": [
+"Saúde"
+]
+},
+{
+"n": 15,
 "fase": "Representação",
 "proposicao": "Representação 51/2026",
 "ementa": "Solicitação de esforços para atração de investimentos da BYD e inclusão de Juiz de Fora e da Zona da Mata na estratégia estadual de desenvolvimento econômico.",
@@ -3892,7 +3955,7 @@
 "temas": []
 },
 {
-"n": 11,
+"n": 16,
 "fase": "Veto Parcial",
 "proposicao": "Projeto de Lei 220/2026",
 "ementa": "Institui o Programa Municipal Empresa Inclusiva, cria o Selo Empresa Inclusiva e estabelece diretrizes para promoção da inclusão e permanência da pessoa com deficiência no mercado de trabalho no âmbito do Município de Juiz de Fora.",
