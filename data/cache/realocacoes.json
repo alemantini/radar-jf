@@ -12624,5 +12624,107 @@
 ],
 "id": 148789,
 "data": "2026-12-08"
+},
+"148887": {
+"num": "251",
+"valor": 2699.77,
+"para": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.50.39",
+2699.77
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+"Operacionalização da Rede Hospitalar de Urgência e Emergência",
+"3.3.90.39",
+2699.77
+]
+],
+"id": 148887,
+"data": "2026-12-11"
+},
+"148888": {
+"num": "252",
+"valor": 415000.0,
+"para": [
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentadorias/Pensões Especiais",
+"3.1.90.03",
+180000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentados/Pensionistas",
+"3.1.90.01",
+225000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.50.41",
+10000.0
+]
+],
+"de": [
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentadorias/Pensões Especiais",
+"3.1.90.01",
+180000.0
+],
+[
+"Aposentados e Pensionistas",
+"Pagamento de Aposentados/Pensionistas",
+"3.1.90.92",
+225000.0
+],
+[
+"Secretaria do Bem-estar Animal",
+"Saúde, proteção e bem estar animal",
+"3.3.50.43",
+10000.0
+]
+],
+"id": 148888,
+"data": "2026-12-11"
+},
+"148936": {
+"num": "253",
+"valor": 8893.06,
+"para": [
+[
+"RH",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.11",
+8893.06
+]
+],
+"de": [
+[
+"RH",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.04",
+12.68
+],
+[
+"RH",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.16",
+8879.02
+],
+[
+"RH",
+"Manter o Sistema Educacional em Pleno Funcionamento - Pré Escola",
+"3.1.90.94",
+1.36
+]
+],
+"id": 148936,
+"data": "2026-12-11"
 }
 }

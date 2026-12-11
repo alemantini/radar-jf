@@ -31492,5 +31492,157 @@
 "id": 148797,
 "data": "2026-12-08",
 "num": "18.106"
+},
+"148843": {
+"tipo": "suplementar",
+"valor": 57133.51,
+"para": [
+[
+"Secretaria de Assistência Social",
+57133.51,
+{
+"08": 57133.51
+}
+]
+],
+"de": [],
+"fontes": [
+"Saldo do ano anterior (superávit financeiro)"
+],
+"id": 148843,
+"data": "2026-12-09",
+"num": "18.107"
+},
+"148844": {
+"tipo": "suplementar",
+"valor": 186605.92,
+"para": [
+[
+"Secretaria de Assistência Social",
+186605.92,
+{
+"08": 186605.92
+}
+]
+],
+"de": [],
+"fontes": [
+"Arrecadação acima do previsto"
+],
+"id": 148844,
+"data": "2026-12-09",
+"num": "18.108"
+},
+"148895": {
+"tipo": "suplementar",
+"valor": 135200.0,
+"para": [
+[
+"Secretaria de Saúde",
+116000.0,
+{
+"10": 116000.0
+}
+],
+[
+"RH",
+19200.0,
+{
+"09": 19200.0
+}
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+116000.0,
+{
+"10": 116000.0
+}
+],
+[
+"RH",
+19200.0,
+{
+"09": 19200.0
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 148895,
+"data": "2026-12-10",
+"num": "18.110"
+},
+"148897": {
+"tipo": "suplementar",
+"valor": 282263.66,
+"para": [
+[
+"Departamento Municipal de Limpeza Urbana",
+282263.66,
+{
+"15": 282263.66
+}
+]
+],
+"de": [
+[
+"Departamento Municipal de Limpeza Urbana",
+282263.66,
+{
+"15": 278948.58,
+"28": 3315.08
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 148897,
+"data": "2026-12-10",
+"num": "18.111"
+},
+"148898": {
+"tipo": "suplementar",
+"valor": 621410.0,
+"para": [
+[
+"Departamento Municipal de Limpeza Urbana",
+621410.0,
+{
+"11": 288079.6,
+"15": 333330.4
+}
+]
+],
+"de": [],
+"fontes": [
+"Saldo do ano anterior (superávit financeiro)"
+],
+"id": 148898,
+"data": "2026-12-10",
+"num": "18.112"
+},
+"148933": {
+"tipo": "suplementar",
+"valor": 1750300.0,
+"para": [
+[
+"Secretaria de Recursos Humanos",
+1750300.0,
+{
+"04": 1750300.0
+}
+]
+],
+"de": [],
+"fontes": [
+"Saldo do ano anterior (superávit financeiro)"
+],
+"id": 148933,
+"data": "2026-12-10",
+"num": "18.115"
 }
 }
