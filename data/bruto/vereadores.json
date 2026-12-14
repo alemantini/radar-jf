@@ -121,17 +121,6 @@
   "ficha": "https://www.camarajf.mg.gov.br/www/vereadores/exibir/29/Juraci-Schefferbr.html"
  },
  {
-  "votos_2024": 3778,
-  "id": 30,
-  "nome": "Kátia Aparecida Franco",
-  "apelido": "Kátia Franco",
-  "partido": "PSB",
-  "observacao": "",
-  "email_gabinete": "katiafranco@camarajf.mg.gov.br",
-  "telefone_gabinete": "(32) 3313-4731",
-  "ficha": "https://www.camarajf.mg.gov.br/www/vereadores/exibir/30/Katia-Aparecida-Francobr.html"
- },
- {
   "votos_2024": 4809,
   "id": 31,
   "nome": "Laiz Perrut Marendino",
@@ -196,6 +185,17 @@
   "email_gabinete": "pardal@camarajf.mg.gov.br",
   "telefone_gabinete": "(32) 3313-4749",
   "ficha": "https://www.camarajf.mg.gov.br/www/vereadores/exibir/14/Luiz-Otavio-Fernandes-Coelhobr.html"
+ },
+ {
+  "votos_2024": 3778,
+  "id": 30,
+  "nome": "Kátia Aparecida Franco",
+  "apelido": "Protetora Kátia Franco",
+  "partido": "PSB",
+  "observacao": "",
+  "email_gabinete": "katiafranco@camarajf.mg.gov.br",
+  "telefone_gabinete": "(32) 3313-4731",
+  "ficha": "https://www.camarajf.mg.gov.br/www/vereadores/exibir/30/Katia-Aparecida-Francobr.html"
  },
  {
   "votos_2024": 7924,
