@@ -4291,5 +4291,375 @@
 ]
 }
 ]
+},
+{
+"data": "2026-12-14",
+"cod": "5211",
+"nome": "10ª Reunião Ordinária - 12º Período",
+"hora": "17:30",
+"url": "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5211",
+"itens": [
+{
+"n": 1,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 397/2025",
+"ementa": "Institui o programa patrulha da pessoa idosa e estabelece as diretrizes para sua execução no Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Julinho Rossignoli",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Pessoas idosas"
+]
+},
+{
+"n": 2,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 185/2024",
+"ementa": "Institui o Programa Praça Cervejeira, no Município de Juiz de Fora, e dá outras providências.",
+"autoria": "Vereador Marlon Siqueira",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 3,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 246/2026",
+"ementa": "Dispõe sobre as diretrizes para o recebimento de denúncias, orientações e proteção aos direitos das pessoas neurodivergentes e com doenças raras no Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Dr. Marcelo Condé",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Saúde"
+]
+},
+{
+"n": 4,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 29/2026",
+"ementa": "Assegura a reserva de vagas de estágio para pessoas com deficiência (PcD) no âmbito da Administração Pública Direta e Indireta do Município de Juiz de Fora.",
+"autoria": "Vereador André Luiz Vieira",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 5,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 78/2026",
+"ementa": "Autoriza o uso de Inteligência Artificial na Administração Pública Municipal, estabelece diretrizes para sua aplicação visando à melhoria dos serviços prestados à população e dá outras providências.",
+"autoria": "Vereador André Luiz Vieira",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 6,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 179/2026",
+"ementa": "Institui diretrizes para a Política Municipal de Prevenção e Enfrentamento à Violência contra os Profissionais da Linha de Frente da Saúde no Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Fiote",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Saúde"
+]
+},
+{
+"n": 7,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 295/2026",
+"ementa": "Dispõe sobre a concessão de Título de Cidadão Honorário de Juiz de Fora ao Sr. Marco Antônio Ferreira.",
+"autoria": "Vereador Dr. Marcelo Condé",
+"quorum": "Pelo voto favorável de 2/3 dos Membros da Câmara",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Homenagens"
+]
+},
+{
+"n": 8,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 84/2026",
+"ementa": "Dispõe sobre garantias aos trabalhadores vinculados a contratos de prestação de serviços terceirizados no âmbito do Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Sargento Mello Casal",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadores Letícia Delgado e Juraci Scheffer",
+"vista": true,
+"temas": [
+"Trabalho"
+]
+},
+{
+"n": 9,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 165/2026",
+"ementa": "Dispõe sobre a instalação de parque infantil em todas as praças e áreas públicas de lazer do Município de Juiz de Fora, com a finalidade de atender ao Plano Municipal pela Primeira Infância, instituído pela Lei nº 15.172, de 05 de agosto de 2025, e dá outras providências.",
+"autoria": "Vereador João Wagner Antoniol",
+"quorum": "Maioria simples",
+"obs": "-",
+"vista": false,
+"temas": []
+},
+{
+"n": 10,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 242/2026",
+"ementa": "Institui a Semana Municipal do Empreendedorismo de Impacto, Turismo Jovem e Justiça Climática, inclui o evento no Calendário Oficial do Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereadora Letícia Delgado",
+"quorum": "Maioria simples",
+"obs": "-",
+"vista": false,
+"temas": []
+},
+{
+"n": 11,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 261/2026",
+"ementa": "Institui o Selo \"Empresa Amiga da Inclusão e da Acessibilidade\" no Município de Juiz de Fora, e estabelece critérios para sua concessão aos estabelecimentos privados que comprovem a observância das normas de acessibilidade (ABNT NBR 90).",
+"autoria": "Vereadora Letícia Delgado",
+"quorum": "Maioria simples",
+"obs": "-",
+"vista": false,
+"temas": []
+},
+{
+"n": 12,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 229/2026",
+"ementa": "Autoriza o Município a criar a Política Municipal de Educação Audiovisual, Fomento, Difusão e Exibição do Cinema Brasileiro nas Escolas da Rede Municipal de Ensino de Juiz de Fora, e dá outras providências.",
+"autoria": "Vereadora Cida Oliveira",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadores Kátia Franco e Julinho Rossignoli. USOU DA PALAVRA Vereadora Cida Oliveira. Emenda Aditiva em Comissão de Educação e Cultura",
+"vista": true,
+"temas": [
+"Educação"
+]
+},
+{
+"n": 13,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 145/2026",
+"ementa": "Dispõe sobre a implementação da Política Municipal de Educação Digital nas escolas da rede pública de ensino do Município de Juiz de Fora, com base nos princípios do Estatuto da Criança e do Adolescente (ECA) e diretrizes de proteção no ambiente digital (ECA Digital), e dá outras providências.",
+"autoria": "Vereadores André Luiz Vieira, Letícia Delgado e Dr. Marcelo Condé",
+"quorum": "Maioria simples",
+"obs": "VISTA Vereadora Kátia Franco. Emenda Supressiva em Comissão de Educação e Cultura",
+"vista": true,
+"temas": [
+"Educação"
+]
+},
+{
+"n": 14,
+"fase": "1ª Discussão",
+"proposicao": "Mensagem do Executivo (Projeto de Lei) 4738/2026",
+"ementa": "Estima as Receitas e Fixa as Despesas do Município de Juiz de Fora para o Exercício Financeiro de 2027.",
+"autoria": "Executivo",
+"quorum": "Maioria absoluta com a presença de 2/3 dos Membros",
+"obs": "VISTA Vereador André Luiz Vieira. USOU DA PALAVRA Vereador Juraci Scheffer. 1 Emenda Substitutiva e 806 Emendas Aditivas (Impositivas)",
+"vista": true,
+"temas": []
+},
+{
+"n": 15,
+"fase": "1ª Discussão",
+"proposicao": "Projeto de Lei 252/2026",
+"ementa": "Institui diretrizes para a Política Municipal de Habitação para famílias removidas de áreas de risco em decorrência de eventos climáticos ou desastres e dá outras providências.",
+"autoria": "Vereadores Sargento Mello Casal e Yuri Fófano",
+"quorum": "Maioria simples",
+"obs": "LEITURA DOS PARECERES",
+"vista": false,
+"temas": []
+},
+{
+"n": 16,
+"fase": "Veto Parcial",
+"proposicao": "Projeto de Lei 220/2026",
+"ementa": "Institui o Programa Municipal Empresa Inclusiva, cria o Selo Empresa Inclusiva e estabelece diretrizes para promoção da inclusão e permanência da pessoa com deficiência no mercado de trabalho no âmbito do Município de Juiz de Fora.",
+"autoria": "Vereador Fiote",
+"quorum": "Maioria absoluta",
+"obs": "VISTA Vereador Tiago Bonecão",
+"vista": true,
+"temas": [
+"Homenagens"
+]
+}
+]
+},
+{
+"data": "2026-12-14",
+"cod": "5215",
+"nome": "6ª Reunião Extraordinária - 12º Período",
+"hora": "17:30",
+"url": "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5215",
+"itens": [
+{
+"n": 1,
+"fase": "2ª Discussão",
+"proposicao": "Mensagem do Executivo (Projeto de Lei) 4738/2026",
+"ementa": "Estima as Receitas e Fixa as Despesas do Município de Juiz de Fora para o Exercício Financeiro de 2027.",
+"autoria": "Executivo",
+"quorum": "Maioria absoluta com a presença de 2/3 dos Membros",
+"obs": "Art. 229 Parágrafo único. Estando os Projetos de Lei do Plano Plurianual, Diretrizes Orçamentárias ou do Orçamento Anual na Ordem do Dia, em segunda discussão, a parte do Pequeno Expediente é de apenas 30 (trinta) minutos improrrogáveis, sendo a Ordem do Dia destinada exclusivamente à proposição orçamentária respectiva",
+"vista": false,
+"temas": []
+}
+]
+},
+{
+"data": "2026-12-14",
+"cod": "5217",
+"nome": "7ª Reunião Extraordinária - 12º Período",
+"hora": "17:30",
+"url": "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5217",
+"itens": [
+{
+"n": 1,
+"fase": "3ª Discussão",
+"proposicao": "Mensagem do Executivo (Projeto de Lei) 4738/2026",
+"ementa": "Estima as Receitas e Fixa as Despesas do Município de Juiz de Fora para o Exercício Financeiro de 2027.",
+"autoria": "Executivo",
+"quorum": "Maioria absoluta com a presença de 2/3 dos Membros",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 2,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 84/2026",
+"ementa": "Dispõe sobre garantias aos trabalhadores vinculados a contratos de prestação de serviços terceirizados no âmbito do Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereador Sargento Mello Casal",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Trabalho"
+]
+},
+{
+"n": 3,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 165/2026",
+"ementa": "Dispõe sobre a instalação de parque infantil em todas as praças e áreas públicas de lazer do Município de Juiz de Fora, com a finalidade de atender ao Plano Municipal pela Primeira Infância, instituído pela Lei nº 15.172, de 05 de agosto de 2025, e dá outras providências.",
+"autoria": "Vereador João Wagner Antoniol",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 4,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 242/2026",
+"ementa": "Institui a Semana Municipal do Empreendedorismo de Impacto, Turismo Jovem e Justiça Climática, inclui o evento no Calendário Oficial do Município de Juiz de Fora e dá outras providências.",
+"autoria": "Vereadora Letícia Delgado",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 5,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 261/2026",
+"ementa": "Institui o Selo \"Empresa Amiga da Inclusão e da Acessibilidade\" no Município de Juiz de Fora, e estabelece critérios para sua concessão aos estabelecimentos privados que comprovem a observância das normas de acessibilidade (ABNT NBR 90).",
+"autoria": "Vereadora Letícia Delgado",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+},
+{
+"n": 6,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 229/2026",
+"ementa": "Autoriza o Município a criar a Política Municipal de Educação Audiovisual, Fomento, Difusão e Exibição do Cinema Brasileiro nas Escolas da Rede Municipal de Ensino de Juiz de Fora, e dá outras providências.",
+"autoria": "Vereadora Cida Oliveira",
+"quorum": "Maioria simples",
+"obs": "-",
+"vista": false,
+"temas": [
+"Educação"
+]
+},
+{
+"n": 7,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 145/2026",
+"ementa": "Dispõe sobre a implementação da Política Municipal de Educação Digital nas escolas da rede pública de ensino do Município de Juiz de Fora, com base nos princípios do Estatuto da Criança e do Adolescente (ECA) e diretrizes de proteção no ambiente digital (ECA Digital), e dá outras providências.",
+"autoria": "Vereadores André Luiz Vieira, Letícia Delgado e Dr. Marcelo Condé",
+"quorum": "Maioria simples",
+"obs": "-",
+"vista": false,
+"temas": [
+"Educação"
+]
+},
+{
+"n": 8,
+"fase": "2ª Discussão",
+"proposicao": "Projeto de Lei 252/2026",
+"ementa": "Institui diretrizes para a Política Municipal de Habitação para famílias removidas de áreas de risco em decorrência de eventos climáticos ou desastres e dá outras providências.",
+"autoria": "Vereadores Sargento Mello Casal e Yuri Fófano",
+"quorum": "Maioria simples",
+"obs": "-",
+"vista": false,
+"temas": []
+}
+]
+},
+{
+"data": "2026-12-14",
+"cod": "5218",
+"nome": "8ª Reunião Extraordinária - 12º Período",
+"hora": "17:30",
+"url": "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5218",
+"itens": [
+{
+"n": 1,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 229/2026",
+"ementa": "Autoriza o Município a criar a Política Municipal de Educação Audiovisual, Fomento, Difusão e Exibição do Cinema Brasileiro nas Escolas da Rede Municipal de Ensino de Juiz de Fora, e dá outras providências.",
+"autoria": "Vereadora Cida Oliveira",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Educação"
+]
+},
+{
+"n": 2,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 145/2026",
+"ementa": "Dispõe sobre a implementação da Política Municipal de Educação Digital nas escolas da rede pública de ensino do Município de Juiz de Fora, com base nos princípios do Estatuto da Criança e do Adolescente (ECA) e diretrizes de proteção no ambiente digital (ECA Digital), e dá outras providências.",
+"autoria": "Vereadores André Luiz Vieira, Letícia Delgado e Dr. Marcelo Condé",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": [
+"Educação"
+]
+},
+{
+"n": 3,
+"fase": "3ª Discussão",
+"proposicao": "Projeto de Lei 252/2026",
+"ementa": "Institui diretrizes para a Política Municipal de Habitação para famílias removidas de áreas de risco em decorrência de eventos climáticos ou desastres e dá outras providências.",
+"autoria": "Vereadores Sargento Mello Casal e Yuri Fófano",
+"quorum": "Maioria simples",
+"obs": "COMISSÃO DE REDAÇÃO",
+"vista": false,
+"temas": []
+}
+]
 }
 ]
