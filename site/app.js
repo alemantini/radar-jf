@@ -891,7 +891,7 @@ function pgEscolha() {
     <div id="instalar-app"></div>
     <p class="sec-t">Novidades no Radar</p>
     <div class="novos">
-      <a href="#/impeachment" class="pref"><span class="nv-ic">${ic("balanca")}</span><b>Pedido de impeachment da prefeita: o que está em jogo</b><small>O que diz a denúncia, o que mostram os números oficiais da saúde e quantos votos a Câmara precisa.</small>${SELO_NOVO}</a>
+      <a href="#/impeachment" class="pref"><span class="nv-ic">${ic("balanca")}</span><b>Impeachment rejeitado: 5 a 13. Veja quem votou a favor</b><small>André Mariano, Negro Bússola, Natália Paletta, Roberta Lopes e Vitinho votaram para abrir o processo. Placar completo e números da saúde.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/merenda" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Merenda escolar: a agricultura familiar ficou de fora</b><small>A lei manda 45% do dinheiro federal da merenda para agricultores familiares. Até novembro, a Prefeitura pagou 5,5%.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/sabin" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Instituto Albert Sabin: R$ 15,8 milhões em emendas federais</b><small>Uma associação de JF recebeu mais emendas federais que a própria Prefeitura. R$ 10,1 mi de uma vez, ainda sem prestação de contas.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/passagem6" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Ônibus a R$ 6,00: a conta não bate</b><small>A inflação desde 2019 daria uns R$ 5,50. E a empresa diz que a Prefeitura deve R$ 136 milhões.</small>${SELO_NOVO}</a>
@@ -1108,6 +1108,11 @@ async function pgExecutivo(arg) {
     <details class="mais"><summary>Ver os ${man.length} vetos mantidos</summary>${man.slice().reverse().map(vetoLinha).join("")}</details>` : "";
   app.innerHTML = `
     <h1>Com a prefeita ou contra?</h1>
+    <div class="alerta-card" style="border-left:6px solid #f5c518"><div class="ac-topo"><span class="ac-tipo">${ic("balanca")} 16/12/2026 · votação nominal</span><span class="ac-valor">5 a 13</span></div>
+      <b class="ac-nome">Pedido de impeachment da prefeita: rejeitado</b>
+      <p><b>Votaram para abrir o processo (5):</b> André Mariano (PL), Negro Bússola (PV), Natália Paletta (PL, suplente convocada no lugar do autor), Roberta Lopes (PL) e Vitinho (PSB).</p>
+      <p><b>Votaram contra (13):</b> André Luiz Vieira, Dr. Antônio Aguiar, Cida Oliveira, Cido Reis, Fiote, João do Joaninho, Julinho Rossignoli, Juraci Scheffer, Protetora Kátia Franco, Laiz Perrut, Letícia Delgado, Maurício Delgado e Pardal. <b>Ausentes (4):</b> João Wagner Antoniol, Dr. Marcelo Condé, Marlon Siqueira e Tiago Bonecão.</p>
+      <div class="ag-bt"><a href="#/impeachment">ver o placar completo e o contexto</a></div></div>
     <p class="sub">Como cada vereador votou nos projetos que a prefeita Margarida Salomão enviou à Câmara (as "Mensagens do Executivo") e nos vetos dela, desde o início desta legislatura, em janeiro de 2025. Os votos foram lidos nas atas oficiais das reuniões, que registram pelo nome quem votou contra. Última ata aprovada: ${dataBR(D.ultima_ata)}.</p>
     <div class="faixa-nums">
       <div><b>${N}</b><span>projetos da prefeita votados no plenário</span></div>

@@ -52,10 +52,22 @@ function pgImpeachment() {
     .im-dois{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.im-dois div{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(11,37,69,.1)}.im-dois b{display:block;font-size:16px;margin-bottom:4px}
     @media (max-width:560px){.im-dois{grid-template-columns:1fr}}
     .im-votos{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}.im-votos i{width:26px;height:26px;border-radius:6px;background:#dfe5ec}.im-votos i.m{background:#13315c}.im-votos i.a{background:#f5c518}
+    .im-res{background:#fff;border:3px solid #13315c;border-radius:16px;padding:14px;margin:0 0 16px;box-shadow:0 2px 8px rgba(11,37,69,.12)}
+    .im-res-topo{background:#13315c;color:#fff;border-radius:10px;padding:12px;margin-bottom:10px}.im-res-topo span{font-size:12px;font-weight:700;color:#f5c518;letter-spacing:.06em}.im-res-topo b{display:block;font-size:24px;margin:2px 0}.im-res-topo small{opacity:.92}
+    .im-res-tit{margin:12px 0 8px;font-size:18px}
+    .im-cinco{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.im-cinco div{background:#f5c518;color:#0b2545;border-radius:12px;padding:12px 10px;text-align:center}.im-cinco b{display:block;font-size:18px}.im-cinco small{font-size:12px}
   </style>
   <div class="im-hero">
     <h1>Pedido de impeachment da prefeita: o que está em jogo</h1>
     <p>Em 11/12/2026, o vereador Sargento Mello Casal (PL) protocolou na Câmara uma denúncia que pede a cassação do mandato da prefeita Margarida Salomão (PT), por causa dos atrasos nos pagamentos aos hospitais do SUS. Aqui estão os fatos, os números oficiais e as regras do jogo.</p>
+  </div>
+  <div class="im-res">
+    <div class="im-res-topo"><span>RESULTADO · 16/12/2026</span><b>Denúncia rejeitada: 5 votos a 13</b><small>A Câmara não aceitou a denúncia e o pedido foi arquivado. Não haverá comissão processante.</small></div>
+    <h2 class="im-res-tit">Os 5 vereadores que votaram a favor de abrir o processo</h2>
+    <div class="im-cinco">${[["André Mariano","PL"],["Negro Bússola","PV"],["Natália Paletta","PL, suplente convocada no lugar do autor"],["Roberta Lopes","PL"],["Vitinho","PSB"]].map(([n,p]) => `<div><b>${n}</b><small>${p}</small></div>`).join("")}</div>
+    <details class="mais" open><summary>Votaram contra abrir o processo (13)</summary><p>André Luiz Vieira (Republicanos), Dr. Antônio Aguiar (União Brasil), Cida Oliveira (PT), Cido Reis (PCdoB), Fiote (PDT), João do Joaninho (PSB), Julinho Rossignoli (PP), Juraci Scheffer (PT), Protetora Kátia Franco (PSB), Laiz Perrut (PT), Letícia Delgado (PT), Maurício Delgado (Rede) e Pardal (União Brasil).</p></details>
+    <details class="mais" open><summary>Ausentes (4) e quem não votou</summary><p>Ausentes: João Wagner Antoniol (MDB), Dr. Marcelo Condé (Avante), Marlon Siqueira (MDB) e Tiago Bonecão (Democrata). Não votaram: o presidente da Câmara, Zé Márcio Garotinho (PDT), e o autor da denúncia, Sargento Mello Casal (PL), que pela lei não pode votar.</p></details>
+    <p class="sub">Votação nominal na 10ª Reunião Extraordinária de 16/12/2026, ${lk("https://www.youtube.com/live/vfgehlY7wzg", "transmitida pela JFTV Câmara")}. Lista de votos divulgada após a sessão; a ata oficial ainda não foi publicada e o Radar confere quando sair.</p>
   </div>
   <p class="sub">Conferido em 16/12/2026. Cada informação traz a etiqueta ${ofi} (lei, ata, Prefeitura, Câmara ou Ministério Público) ou ${imp} (fato noticiado, ainda sem documento oficial público). O texto da denúncia não foi publicado pela Câmara; o que ela diz vem das reportagens.</p>
 
@@ -63,7 +75,7 @@ function pgImpeachment() {
     <div><b>R$ 43,4 mi</b><span>em pendências com hospitais reconhecidas pela Prefeitura ao Ministério Público (08/10/2026)</span></div>
     <div><b>Maioria dos presentes</b><span>basta para a Câmara aceitar a denúncia e abrir o processo (lei federal)</span></div>
     <div><b>16 de 23</b><span>votos necessários só no julgamento final, para cassar (dois terços)</span></div>
-    <div><b>Fase 1</b><span>a denúncia foi protocolada; a Câmara ainda não votou se recebe ou não</span></div>
+    <div><b>5 a 13</b><span>denúncia rejeitada pela Câmara em 16/12/2026 e arquivada</span></div>
   </div>
 
   <div class="aviso-forte"><b>Importante:</b> protocolar uma denúncia não afasta a prefeita, não prova irregularidade e não abre o processo sozinho. Quem decide se a denúncia vira processo, e depois se há cassação, são os vereadores, em votações abertas.</div>
@@ -126,12 +138,13 @@ function pgImpeachment() {
   <p><b>Calendário:</b> o autor da denúncia foi eleito deputado federal e toma posse na Câmara dos Deputados em 1º/02/2027; a partir daí, o suplente assume a cadeira na Câmara Municipal. O mandato da prefeita vai até 31/12/2028.</p>
 
   <h2 class="im-cap"><span>7</span>Onde estamos agora</h2>
-  <p>Até 16/12/2026, a Câmara não publicou notícia, pauta ou ata com a leitura da denúncia ou a votação do recebimento ${ofi}. A Ordem do Dia das reuniões de 14/12 (as últimas publicadas) não traz o assunto. Uma leitura feita fora da Ordem do Dia só apareceria na ata, que a Câmara publica semanas depois. O Radar atualiza esta página quando houver documento oficial.</p>
+  <p><b>A Câmara rejeitou a denúncia em 16/12/2026, por 5 votos a 13, com 4 ausentes.</b> Para abrir o processo bastava a maioria dos presentes, e os votos contrários foram mais que o dobro dos favoráveis. Com a rejeição, a denúncia é arquivada e não há comissão processante. A lei permite que uma nova denúncia seja apresentada no futuro. Veja os nomes no quadro do início da página.</p>
+  <p>Dos 6 vereadores que já tinham votado contra projetos da prefeita nas atas, 4 votaram para abrir o processo (Roberta Lopes, André Mariano, Vitinho e Negro Bússola), o autor Mello Casal não votou e Maurício Delgado, autor da 2ª CPI da Saúde, votou contra. Nenhum dos 13 vereadores do centro, sem voto contrário registrado nas atas, votou para abrir o processo.</p>
   <p>Em paralelo, seguem a CPI das Emendas da Saúde, com reunião marcada para 21/12/2026 ${ofi}, a ação civil pública do Ministério Público ${ofi} e a 2ª CPI da Saúde, aprovada em 30/11 ${imp}.</p>
 
   <h2 class="im-cap"><span>8</span>Perguntas que precisam de resposta</h2>
   <ul>
-    <li>Quando a Câmara vai ler a denúncia, e por qual regra (lei federal ou Lei Orgânica) o recebimento será votado?</li>
+    <li>A ata da reunião de 16/12/2026 vai registrar a votação nominal exatamente como foi divulgada?</li>
     <li>Quanto exatamente a Prefeitura deve hoje a cada hospital, e quando cada nota vence?</li>
     <li>Por que emendas já liberadas para pagamento, segundo o próprio MP, demoraram a chegar aos hospitais?</li>
     <li>Por que as despesas de anos anteriores da Saúde passaram de R$ 44,2 milhões (2023) para R$ 163,1 milhões (2026)?</li>
