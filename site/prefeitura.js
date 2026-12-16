@@ -2250,6 +2250,15 @@ const POLEMICOS = {
        "Antes disso houve outra tentativa: a Concorrência 023/2025, de até R$ 3 milhões por ano, teve contrato assinado com a Sagres Criativa em 20/03/2026 e anulado pela própria Prefeitura em 16/04/2026. Uma nova concorrência (012/2026) foi suspensa em agosto de 2026 para revisão do edital (Acessa.com).",
        "Em 2026, somando todas as secretarias, a Prefeitura reservou R$ 1,82 milhão em \"serviços de publicidade e propaganda\" e pagou R$ 721,6 mil até 19/11. Quem mais recebeu nesse tipo de despesa: TV Juiz de Fora, Uma Petite e Solar Comunicações."],
      links: [["#/prefeitura/empresa/2026/58059934000189", "pagamentos à Today Marketing no Radar"], ["https://www.acessa.com/cidade/2026/11/344962-prefeitura-de-juiz-de-fora-firma-novo-contrato-de-rs3-milhoes-para-servicos-de-publicidade.html", "Acessa.com, 26/11/2026"], ["https://concreto.jor.br/politica/prefeitura-cancela-contrato-de-publicidade-de-r-3-milhoes-apos-recuo-eleitoral-de-cidinha/", "anulação do contrato anterior"]]},
+    {id: "produtora", t: "Produtora de vídeo renovada por mais um ano", ic: "jornal", pago: 156071.79, contrato: 800000,
+     resumo: "Produtora de áudio e vídeo contratada pela Secretaria de Comunicação Pública para os vídeos e campanhas da Prefeitura. O contrato foi prorrogado por mais um ano depois de usar menos da metade do valor no primeiro ano.",
+     fatos: [
+       "Empresa: Uma Petite Ltda (CNPJ 51.953.241/0001-96), contrato 01.2025.211, pregão eletrônico 075/2025: <b>R$ 800.000,00</b> (valor estimado) por 12 meses, a partir de 12/12/2025.",
+       "Em 16/12/2026 a Prefeitura publicou o termo aditivo 01.2025.211/01, que <b>prorroga o contrato até 12/12/2027</b>. O extrato não informa valor novo.",
+       "Execução em 2026 (dados até 12/12/2026): R$ 355.000,00 reservados (44% do valor do contrato), R$ 288.730,64 em serviços já atestados e <b>R$ 156.071,79 pagos</b>. Ficaram <b>R$ 132.658,85</b> atestados e ainda não pagos à própria produtora.",
+       "Pela Receita Federal, é uma microempresa de Juiz de Fora aberta em agosto de 2023, no Simples Nacional, com capital social de R$ 60 mil e atividade principal de produção de filmes para publicidade.",
+       "A prorrogação de serviço contínuo é permitida pela Lei 14.133/2021 (arts. 106 e 107). A renovação foi publicada cinco dias depois do protocolo, na Câmara, do <a href=\"#/impeachment\">pedido de cassação da prefeita</a> pelos atrasos nos pagamentos aos hospitais do SUS."],
+     links: [["https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id=149038", "termo aditivo no Diário Oficial (16/12/2026)"], ["https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id=137602", "extrato do contrato (16/12/2025)"], ["#/prefeitura/empresa/2026/51953241000196", "pagamentos à Uma Petite no Radar"]]},
     {id: "led", t: "Painéis de LED nas ruas", ic: "alerta", pago: 1598505.25, contrato: 3578400,
      resumo: "Aluguel de painéis eletrônicos de mensagens nas vias, usados para avisos de trânsito.",
      fatos: [
@@ -2313,7 +2322,7 @@ function pgPolemicos() {
   const mx = Math.max(...I.map(x => x.pago));
   app.innerHTML = `
     <h1>Gastos que deram o que falar</h1>
-    <p class="sub">Carro do Boniteza, publicidade, painéis de LED, radares, drones, tablets, a pintura da fachada, China e Holanda: quanto a Prefeitura de Juiz de Fora pagou de verdade em cada assunto, segundo os arquivos oficiais de despesas e os contratos publicados.</p>
+    <p class="sub">Carro do Boniteza, publicidade, produtora de vídeo, painéis de LED, radares, drones, tablets, a pintura da fachada, China e Holanda: quanto a Prefeitura de Juiz de Fora pagou de verdade em cada assunto, segundo os arquivos oficiais de despesas e os contratos publicados.</p>
     <div class="faixa-nums"><div><b>${reais(total)}</b><span>pagos nesses assuntos em 2025 e 2026 (até ${dataBR(P.dados_ate)})</span></div></div>
     <h2>Quanto foi pago em cada um</h2>
     ${I.map(x => `<a class="tp-linha" href="#/prefeitura/polemicos" onclick="document.getElementById('pl-${x.id}').scrollIntoView({behavior:'smooth'});return false" style="display:block;color:inherit;text-decoration:none"><div class="tp-tit"><b>${esc(x.t)}</b><span>${x.rotulo || (x.pago ? reais(x.pago) : "nada pago ainda")}</span></div><span class="tp-barra"><i style="width:${Math.max(1, 100 * x.pago / mx)}%"></i></span>${x.contrato ? `<small class="sub">${x.contrato_t || "contrato de"} ${reais(x.contrato)}</small>` : ""}</a>`).join("")}
@@ -2323,7 +2332,7 @@ function pgPolemicos() {
       <p>${esc(x.resumo)}</p>
       <ul>${x.fatos.map(f => `<li>${f}</li>`).join("")}</ul>
       <div class="ag-bt">${x.links.map(([u, t]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join(" ")}</div></div>`).join("")}
-    <p class="sub fonte-linha">Fontes: arquivos de despesas do ${fonteLink("Portal da Transparência da Prefeitura")} (2025 completo; 2026 até ${dataBR(P.dados_ate)}, planilha baixada em 23/11/2026), contratos publicados pela Prefeitura no <a href="https://pncp.gov.br" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas</a> e reportagens citadas em cada item. A pintura da fachada é de 2023 e vem do Diário Oficial. Os valores pagos somam os pagamentos à empresa ligados ao assunto; um mesmo empenho pode ter pagamentos em datas diferentes.</p>`;
+    <p class="sub fonte-linha">Fontes: arquivos de despesas do ${fonteLink("Portal da Transparência da Prefeitura")} (2025 completo; 2026 até ${dataBR(P.dados_ate)}, planilha baixada em 23/11/2026; no item da produtora de vídeo, até 12/12/2026), contratos publicados pela Prefeitura no <a href="https://pncp.gov.br" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas</a> e reportagens citadas em cada item. A pintura da fachada é de 2023 e vem do Diário Oficial. Os valores pagos somam os pagamentos à empresa ligados ao assunto; um mesmo empenho pode ter pagamentos em datas diferentes.</p>`;
 }
 
 
