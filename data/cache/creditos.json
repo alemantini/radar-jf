@@ -31743,5 +31743,115 @@
 "id": 148967,
 "data": "2026-12-11",
 "num": "18.116"
+},
+"149001": {
+"tipo": "suplementar",
+"valor": 7561348.8,
+"para": [
+[
+"Secretaria de Obras",
+700000.0,
+{
+"20": 700000.0
+}
+],
+[
+"Fundo Municipal de Saneamento",
+100000.0,
+{
+"17": 100000.0
+}
+],
+[
+"Secretaria de Saúde",
+6761348.8,
+{
+"10": 6761348.8
+}
+]
+],
+"de": [
+[
+"Secretaria de Obras",
+700000.0,
+{
+"15": 700000.0
+}
+],
+[
+"Fundo Municipal de Saneamento",
+100000.0,
+{
+"17": 100000.0
+}
+],
+[
+"Secretaria de Saúde",
+644579.57,
+{
+"10": 644579.57
+}
+],
+[
+"RH",
+6116769.23,
+{
+"10": 6116769.23
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149001,
+"data": "2026-12-14",
+"num": "18.119"
+},
+"149026": {
+"tipo": "extraordinario",
+"valor": 189417.88,
+"para": [
+[
+"Secretaria de Assistência Social",
+102317.85,
+{
+"08": 102317.85
+}
+],
+[
+"Fundo Municipal Especial de Calamidade Publica",
+87100.03,
+{
+"06": 87100.03
+}
+]
+],
+"de": [],
+"fontes": [
+"Arrecadação acima do previsto"
+],
+"id": 149026,
+"data": "2026-12-15",
+"num": "18.120"
+},
+"149027": {
+"tipo": "extraordinario",
+"valor": 225467.38,
+"para": [
+[
+"Fundo Municipal Especial de Calamidade Publica",
+225467.38,
+{
+"06": 225467.38
+}
+]
+],
+"de": [],
+"fontes": [
+"Arrecadação acima do previsto"
+],
+"id": 149027,
+"data": "2026-12-15",
+"num": "18.121"
 }
 }
