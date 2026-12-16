@@ -103,7 +103,7 @@ function pgImpeachment() {
   <p>"Impeachment" de prefeito, no nome técnico, é o processo de <b>cassação por infração político-administrativa</b>. Quem julga é a Câmara, não a Justiça. As regras estão na lei federal (${lk(DL201, "Decreto-Lei 201/1967, art. 5º")}) ${ofi}:</p>
   <ol class="im-passos">
     <li><b>Leitura:</b> o presidente da Câmara manda ler a denúncia na primeira sessão depois do protocolo.</li>
-    <li><b>Recebimento:</b> o plenário vota se aceita a denúncia. Basta a <b>maioria dos vereadores presentes</b> (maioria simples), não um número fixo. O vereador que denunciou não vota nem participa da comissão. <b>Aceitar a denúncia não afasta a prefeita:</b> ela continua no cargo durante todo o processo.</li>
+    <li><b>Recebimento:</b> o plenário vota se aceita a denúncia. Basta a <b>maioria dos vereadores presentes</b> (maioria simples), não um número fixo. O vereador que denunciou não vota nem participa da comissão; no lugar dele, a lei manda convocar o suplente para votar. <b>Aceitar a denúncia não afasta a prefeita:</b> ela continua no cargo durante todo o processo.</li>
     <li><b>Comissão processante:</b> se aceita, três vereadores sorteados investigam. A prefeita tem 10 dias para a defesa prévia e pode indicar até 10 testemunhas.</li>
     <li><b>Instrução:</b> depoimentos, documentos e alegações finais por escrito.</li>
     <li><b>Julgamento:</b> uma votação nominal para cada acusação. A cassação exige dois terços de todos os vereadores. Só aí, se cassada, ela deixa o cargo de forma definitiva.</li>
@@ -118,7 +118,7 @@ function pgImpeachment() {
   <div class="info"><b>Maioria simples não é "12 votos".</b> 12 é a maioria absoluta dos 23 vereadores. Pela lei federal, a denúncia é recebida pelo voto da maioria dos vereadores presentes na sessão. Se, por exemplo, 20 vereadores estiverem presentes, bastam 11 votos.</div>
 
   <h2 class="im-cap"><span>6</span>A matemática da Câmara</h2>
-  <p>A Câmara de Juiz de Fora tem <b>23 vereadores</b> (${lk(CAM23, "Câmara Municipal")}) ${ofi}. Dois terços de 23 são <b>16 votos</b>. Esses 16 votos só são exigidos no julgamento final. Para abrir o processo basta a maioria dos presentes, e o autor da denúncia não vota.</p>
+  <p>A Câmara de Juiz de Fora tem <b>23 vereadores</b> (${lk(CAM23, "Câmara Municipal")}) ${ofi}. Dois terços de 23 são <b>16 votos</b>. Esses 16 votos só são exigidos no julgamento final. Para abrir o processo basta a maioria dos presentes. O autor da denúncia não vota, mas o suplente dele é convocado, então os 23 votos continuam possíveis.</p>
   <div class="im-votos" aria-label="23 vereadores; 16 votos para dois terços">${Array.from({length: 23}, (_, i) => `<i class="${i < 16 ? "m" : ""}"></i>`).join("")}</div>
   <p class="sub">Quadrados escuros: os 16 votos necessários para a cassação (dois terços de 23).</p>
   <p><b>Como os vereadores têm votado com a prefeita</b> ${ofi}: pelas atas oficiais desta legislatura (até a ata de 27/10/2026), 51 projetos da prefeita foram votados no plenário. Apenas <b>6 vereadores</b> votaram contra pelo menos um deles; os outros 17 nunca votaram contra. Ao mesmo tempo, a Câmara derrubou <b>48 dos 69 vetos</b> da prefeita votados no período. Veja nome por nome em <a href="#/prefeita">Com a prefeita ou contra?</a>.</p>
