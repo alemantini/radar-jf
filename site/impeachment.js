@@ -59,7 +59,8 @@ function pgImpeachment() {
 
   <div class="faixa-nums">
     <div><b>R$ 43,4 mi</b><span>em pendências com hospitais reconhecidas pela Prefeitura ao Ministério Público (08/10/2026)</span></div>
-    <div><b>16 de 23</b><span>votos de vereadores necessários para cassar uma prefeita (dois terços)</span></div>
+    <div><b>Maioria dos presentes</b><span>basta para a Câmara aceitar a denúncia e abrir o processo (lei federal)</span></div>
+    <div><b>16 de 23</b><span>votos necessários só no julgamento final, para cassar (dois terços)</span></div>
     <div><b>Fase 1</b><span>a denúncia foi protocolada; a Câmara ainda não votou se recebe ou não</span></div>
   </div>
 
@@ -100,21 +101,22 @@ function pgImpeachment() {
   <p>"Impeachment" de prefeito, no nome técnico, é o processo de <b>cassação por infração político-administrativa</b>. Quem julga é a Câmara, não a Justiça. As regras estão na lei federal (${lk(DL201, "Decreto-Lei 201/1967, art. 5º")}) ${ofi}:</p>
   <ol class="im-passos">
     <li><b>Leitura:</b> o presidente da Câmara manda ler a denúncia na primeira sessão depois do protocolo.</li>
-    <li><b>Recebimento:</b> o plenário vota se aceita a denúncia. O vereador que denunciou não vota nem participa da comissão.</li>
+    <li><b>Recebimento:</b> o plenário vota se aceita a denúncia. Basta a <b>maioria dos vereadores presentes</b> (maioria simples), não um número fixo. O vereador que denunciou não vota nem participa da comissão.</li>
     <li><b>Comissão processante:</b> se aceita, três vereadores sorteados investigam. A prefeita tem 10 dias para a defesa prévia e pode indicar até 10 testemunhas.</li>
     <li><b>Instrução:</b> depoimentos, documentos e alegações finais por escrito.</li>
     <li><b>Julgamento:</b> uma votação nominal para cada acusação. A cassação exige dois terços de todos os vereadores.</li>
     <li><b>Prazo:</b> se o julgamento não acontecer em 90 dias depois que a prefeita for notificada, o processo é arquivado (e pode ser apresentada nova denúncia).</li>
   </ol>
-  <h3>Duas regras diferentes para a mesma votação</h3>
+  <h3>E a Lei Orgânica de Juiz de Fora?</h3>
   <div class="im-dois">
-    <div><b>Lei federal (Decreto-Lei 201)</b>Recebimento da denúncia pela maioria dos vereadores presentes. Comissão de 3 membros sorteados. ${ofi}</div>
-    <div><b>Lei Orgânica de Juiz de Fora (art. 51, § 2º)</b>Admissão da acusação por dois terços dos membros da Câmara. Comissão de 5 vereadores sorteados, de partidos diferentes, com prazos de 15 dias. ${ofi} ${lk(LOM, "Ver a lei")}</div>
+    <div><b>Lei federal (Decreto-Lei 201): é a que vale</b>Recebimento da denúncia pela maioria dos vereadores presentes. Comissão de 3 membros sorteados. Cassação por dois terços. ${ofi}</div>
+    <div><b>Lei Orgânica de Juiz de Fora (art. 51, § 2º): não prevalece</b>Admissão da acusação por dois terços dos membros da Câmara. Comissão de 5 vereadores sorteados, de partidos diferentes, com prazos de 15 dias. ${ofi} ${lk(LOM, "Ver a lei")}</div>
   </div>
-  <p>A diferença importa: pela lei federal, bastaria a maioria de quem estiver no plenário; pela Lei Orgânica, seriam 16 votos já na primeira etapa. A ${lk(SV46, "Súmula Vinculante 46")} do Supremo diz que as normas de processo e julgamento dos crimes de responsabilidade são da competência da União ${ofi}. Segundo a imprensa, a denúncia usa esse argumento para pedir que valha a lei federal ${imp}. Qual regra será aplicada depende da decisão da Mesa da Câmara e pode acabar na Justiça.</p>
+  <p>A Lei Orgânica do Município pede dois terços já na admissão da denúncia, mas essa regra municipal não prevalece. A ${lk(SV46, "Súmula Vinculante 46")} do Supremo diz que as normas de processo e julgamento dos crimes de responsabilidade são da competência privativa da União ${ofi}. Por isso vale o rito do Decreto-Lei 201: <b>maioria simples dos presentes para abrir o processo</b> e <b>dois terços (16 de 23) só para cassar</b>, no julgamento final. A própria denúncia pede a aplicação da lei federal ${imp}.</p>
+  <div class="info"><b>Maioria simples não é "12 votos".</b> 12 é a maioria absoluta dos 23 vereadores. Maioria simples é mais da metade de quem estiver presente e votando na sessão (com o quórum mínimo para a reunião acontecer). Se, por exemplo, 20 vereadores votarem, bastam 11 votos para aceitar a denúncia.</div>
 
   <h2 class="im-cap"><span>6</span>A matemática da Câmara</h2>
-  <p>A Câmara de Juiz de Fora tem <b>23 vereadores</b> (${lk(LOM, "Lei Orgânica, art. 20")}) ${ofi}. Dois terços de 23 são <b>16 votos</b>. Como o autor da denúncia não vota no recebimento, ficam 22 vereadores aptos nessa etapa.</p>
+  <p>A Câmara de Juiz de Fora tem <b>23 vereadores</b> (${lk(LOM, "Lei Orgânica, art. 20")}) ${ofi}. Dois terços de 23 são <b>16 votos</b>. Esses 16 votos só são exigidos no julgamento final. Para abrir o processo basta a maioria dos presentes, e o autor da denúncia não vota.</p>
   <div class="im-votos" aria-label="23 vereadores; 16 votos para dois terços">${Array.from({length: 23}, (_, i) => `<i class="${i < 16 ? "m" : ""}"></i>`).join("")}</div>
   <p class="sub">Quadrados escuros: os 16 votos necessários para a cassação (dois terços de 23).</p>
   <p><b>Como os vereadores têm votado com a prefeita</b> ${ofi}: pelas atas oficiais desta legislatura (até a ata de 27/10/2026), 51 projetos da prefeita foram votados no plenário. Apenas <b>6 vereadores</b> votaram contra pelo menos um deles; os outros 17 nunca votaram contra. Ao mesmo tempo, a Câmara derrubou <b>48 dos 69 vetos</b> da prefeita votados no período. Veja nome por nome em <a href="#/prefeita">Com a prefeita ou contra?</a>.</p>
