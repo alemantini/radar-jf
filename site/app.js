@@ -822,11 +822,11 @@ async function pgBueiros(arg) {
 // ---------- rotas ----------
 const SELO_NOVO = `<span class="selo-novo" aria-label="novo em 2026"><b>novo</b><small>2026</small></span>`;
 // itens recém-lançados ganham o selo "novo 2026" no menu (tirar daqui depois de algumas semanas)
-const NOVOS = new Set(["#/prefeitura/merenda", "#/prefeitura/sabin", "#/prefeitura/passagem6", "#/prefeitura/caos-saude", "#/prefeitura/loa2027", "#/prefeitura/subsidio", "#/prefeitura/beneficios", "#/prefeitura/saude", "#/prefeitura/tablets", "#/prefeitura/polemicos", "#/prefeitura/viagens", "#/prefeitura/pac", "#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
+const NOVOS = new Set(["#/impeachment", "#/prefeitura/merenda", "#/prefeitura/sabin", "#/prefeitura/passagem6", "#/prefeitura/caos-saude", "#/prefeitura/loa2027", "#/prefeitura/subsidio", "#/prefeitura/beneficios", "#/prefeitura/saude", "#/prefeitura/tablets", "#/prefeitura/polemicos", "#/prefeitura/viagens", "#/prefeitura/pac", "#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
 const SUBNAV = {
   camara: [
-    ["novo", [["#/prefeita", "Com a prefeita ou contra?", "balanca"], ["#/votacoes", "Como votaram", "balanca"], ["#/diarias", "Diárias de viagem", "pin"], ["#/imoveis", "Imóveis alugados", "predios"], ["#/custo", "Custo por morador", "dinheiro"]]],
-    ["alerta", [["#/bueiros", "Bueiros e chuvas", "alerta"], ["#/combustivel", "Combustível", "carro"], ["#/obra", "O pedido virou obra?", "predios"], ["#/repetidos", "Pedidos que voltam", "repete"]]],
+    ["novo", [["#/impeachment", "Pedido de impeachment da prefeita", "balanca"], ["#/prefeita", "Com a prefeita ou contra?", "balanca"], ["#/votacoes", "Como votaram", "balanca"], ["#/diarias", "Diárias de viagem", "pin"], ["#/imoveis", "Imóveis alugados", "predios"], ["#/custo", "Custo por morador", "dinheiro"]]],
+    ["alerta", [["#/impeachment", "Impeachment: o que está em jogo", "alerta"], ["#/bueiros", "Bueiros e chuvas", "alerta"], ["#/combustivel", "Combustível", "carro"], ["#/obra", "O pedido virou obra?", "predios"], ["#/repetidos", "Pedidos que voltam", "repete"]]],
     ["olha", [["#/quente", "Assunto do mês", "alerta"], ["#/defende", "Quem defende o quê", "fala"], ["#/placar", "Ranking", "placar"]]],
     ["consulte", [["#/teste", "Teste: qual vereador combina com você?", "balanca"], ["#/camara", "Vereadores", "pessoas"], ["#/busca", "Meu bairro", "pin"], ["#/agenda", "Agenda", "agenda"], ["#/atas", "Atas", "lupa"]]],
   ],
@@ -891,6 +891,7 @@ function pgEscolha() {
     <div id="instalar-app"></div>
     <p class="sec-t">Novidades no Radar</p>
     <div class="novos">
+      <a href="#/impeachment" class="pref"><span class="nv-ic">${ic("balanca")}</span><b>Pedido de impeachment da prefeita: o que está em jogo</b><small>O que diz a denúncia, o que mostram os números oficiais da saúde e quantos votos a Câmara precisa.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/merenda" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Merenda escolar: a agricultura familiar ficou de fora</b><small>A lei manda 45% do dinheiro federal da merenda para agricultores familiares. Até novembro, a Prefeitura pagou 5,5%.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/sabin" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Instituto Albert Sabin: R$ 15,8 milhões em emendas federais</b><small>Uma associação de JF recebeu mais emendas federais que a própria Prefeitura. R$ 10,1 mi de uma vez, ainda sem prestação de contas.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/passagem6" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Ônibus a R$ 6,00: a conta não bate</b><small>A inflação desde 2019 daria uns R$ 5,50. E a empresa diz que a Prefeitura deve R$ 136 milhões.</small>${SELO_NOVO}</a>
@@ -1315,7 +1316,7 @@ async function rota() {
   const h = location.hash.replace(/^#\/?/, "");
   const partes = h.split("/").map(decodeURIComponent);
   const pag = partes[0], arg = partes.slice(1).join("/");
-  const area = pag === "prefeitura" ? "prefeitura" : ["camara", "v", "busca", "repetidos", "grupo", "placar", "agenda", "atas", "defende", "votacoes", "quente", "obra", "combustivel", "imoveis", "diarias", "prefeita", "bueiros", "teste"].includes(pag) ? "camara" : pag === "sobre" ? "sobre" : "";
+  const area = pag === "prefeitura" ? "prefeitura" : ["camara", "v", "busca", "repetidos", "grupo", "placar", "agenda", "atas", "defende", "votacoes", "quente", "obra", "combustivel", "imoveis", "diarias", "prefeita", "bueiros", "teste", "impeachment"].includes(pag) ? "camara" : pag === "sobre" ? "sobre" : "";
   document.querySelectorAll("nav.areas a").forEach(a => a.classList.toggle("ativo", a.dataset.area === area));
   const sub = document.getElementById("subnav");
   const atual = "#/" + h;
@@ -1351,6 +1352,7 @@ async function rota() {
     else if (pag === "combustivel") await pgCombustivel(arg);
     else if (pag === "diarias") await pgDiarias(arg);
     else if (pag === "prefeita") await pgExecutivo(arg);
+    else if (pag === "impeachment") pgImpeachment();
     else if (pag === "imoveis") pgImoveis();
     else if (pag === "resumo") await pgResumo();
     else if (pag === "rankings") pgRankings();
