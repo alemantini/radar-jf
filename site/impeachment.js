@@ -13,30 +13,32 @@ function pgImpeachment() {
   const CPI = "https://www.camarajf.mg.gov.br/www/noticias/exibir/15365/Comissao-Parlamentar---CPI-das-Emendas-da-Saude-anuncia-convocacao-de-mais-dois-nomes.html";
   const PL305 = "https://www.camarajf.mg.gov.br/www/noticias/exibir/15364/Andre-Mariano-Negro-Bussola-Sargento-Mello-Casal-e-Vitinho---Regras-de-transparencia-e-prazo-para-repasse-de-verbas-da-saude-a-hospitais-particulares-que-atendem-o-SUS.html";
   const ACESSA = "https://www.acessa.com/cidade/2026/12/346000-vereador-protocola-denuncia-que-pode-levar-a-cassacao-de-margarida-salomao-em-juiz-de-fora.html";
+  const PLOX = "https://plox.com.br/noticia/11/12/2026/tarifa-onibus-sobe-60-juiz-fora-impeachment-prefeita";
+  const FOLHAS = "https://brasilemfolhas.com.br/2026/12/vereador-pede-impeachment-de-prefeita-de-juiz-de-fora/";
+  const CAM23 = "https://www.camarajf.mg.gov.br/www/noticias/exibir/13646/Juiz-de-Fora-elege-23-vereadores-para-a-Camara-Municipal.html";
   const MIDIA = "https://www.midiamineira.com.br/2026/12/vereador-mello-casal-pede-impeachment.html";
   const TRIB_ACP = "https://tribunademinas.com.br/noticias/politica/24-11-2026/ministerio-publico-vai-a-justica-por-atrasos-nos-repasses-da-prefeitura-de-juiz-de-fora-a-hospitais-do-sus.html";
   const TRIB_AP = "https://tribunademinas.com.br/noticias/politica/22-10-2026/tjmg-nega-pedido-de-urgencia-contra-a-prefeitura-em-acao-sobre-recursos-da-saude.html";
   const TRIB_PAR = "https://tribunademinas.com.br/noticias/politica/10-11-2026/crise-da-saude.html";
   const LIMINAR = "https://www.acessa.com/cidade/2026/12/346176-justica-suspende-aumento-de-60-e-mantem-passagem-de-onibus-a-rs-375-em-juiz-de-fora.html";
   const tempo = [
-    ["março/2026", "Segundo o sindicato dos trabalhadores dos hospitais, começam os atrasos nos repasses da Prefeitura aos hospitais do SUS.", imp, "#/prefeitura/caos-saude"],
     ["maio/2026", "O SindSaúde-JF avisa o Ministério Público que mais de R$ 10 milhões de emendas federais para a saúde estariam parados havia mais de 12 meses, já depositados em conta da Prefeitura.", imp, ACESSA],
     ["26/09/2026", "O vereador Sargento Mello Casal entra com ação popular contra a Prefeitura sobre os recursos da saúde. O pedido de urgência foi negado na 1ª instância e depois no TJMG.", imp, TRIB_AP],
-    ["08/10/2026", "Em reunião mediada pelo Ministério Público, a Prefeitura reconhece R$ 43,4 milhões em pendências com os hospitais: R$ 26,2 milhões de períodos anteriores e R$ 17,2 milhões de emendas já liberadas para pagamento.", ofi, MP_MED],
+    ["08/10/2026", "Em reunião mediada pelo Ministério Público, a Prefeitura reconhece R$ 43,4 milhões em pendências com os hospitais: R$ 26,2 milhões (mais de 60% do que devia de períodos anteriores) e R$ 17,2 milhões de emendas já liberadas para pagamento.", ofi, MP_MED],
     ["19/10/2026", "A Câmara instala a CPI das Emendas da Saúde, que tem o vereador Mello Casal entre os cinco membros.", ofi, CPI],
     ["10/11/2026", "Hospitais do SUS param parcialmente e atendem só urgência e emergência. A Prefeitura diz que segue em diálogo e cumpre o acordo com o Ministério Público.", imp, TRIB_PAR],
     ["23/11/2026", "O Ministério Público entra com ação civil pública para garantir os repasses aos hospitais. A Prefeitura contesta os valores e diz que vai provar isso na Justiça.", ofi, MP_ACP],
-    ["10/12/2026", "A Prefeitura anuncia a passagem de ônibus a R$ 6,00. Grupos convocam protestos pedindo o impeachment.", imp, "#/prefeitura/passagem6"],
+    ["dezembro/2026", "A Prefeitura anuncia reajuste de 60% na passagem de ônibus, de R$ 3,75 para R$ 6,00. Grupos convocam protestos em frente à Câmara pedindo o impeachment.", imp, PLOX],
     ["11/12/2026", "Mello Casal protocola na Câmara a denúncia por infração político-administrativa contra a prefeita, pedindo a abertura do processo de cassação.", imp, ACESSA],
-    ["14/12/2026", "Uma liminar da 2ª Vara da Fazenda Pública suspende o aumento da passagem, que continua em R$ 3,75 até a decisão final.", imp, LIMINAR],
+    ["14/12/2026", "A imprensa noticia liminar da 2ª Vara da Fazenda Pública, em ação popular, que suspende o aumento previsto para 15/12. A passagem continua em R$ 3,75 até a decisão final.", imp, LIMINAR],
     ["15/12/2026", "Mello Casal, Vitinho, Negro Bússola e André Mariano apresentam o Projeto de Lei 305/2026, com prazo de 10 dias úteis para a Prefeitura repassar aos hospitais o dinheiro da saúde.", ofi, PL305],
   ];
   // Arquivo oficial de despesas de 2026 (função Saúde), dados até 12/12/2026: liquidado menos pago, por credor
   const devendo = [
-    ["EBSERH (Hospital Universitário)", 4.99], ["IBG Saúde", 4.96], ["HSVP (Hospital São Vicente)", 4.51], ["GEDAE", 3.92],
-    ["DaVita (hemodiálise)", 3.17], ["Ascomcer", 2.98], ["Fundação Hospitalar (HRJP)", 2.50], ["Hospital Evandro Ribeiro", 2.40],
+    ["EBSERH", 4.99], ["Instituto Brasileiro de Gestão da Saúde (IBG)", 4.96], ["Instituto de Saúde HSVP", 4.51], ["GEDAE", 3.92],
+    ["DaVita (nefrologia)", 3.17], ["Ascomcer", 2.98], ["Fundação Hospitalar (HRJP)", 2.50], ["Hospital Evandro Ribeiro", 2.40],
   ];
-  const deaMaior = [["Santa Casa", 24.9], ["Hospital Maternidade Therezinha de Jesus", 16.2], ["Ascomcer", 14.6], ["IBG Saúde", 10.4], ["HSVP", 10.2]];
+  const deaMaior = [["Santa Casa", 24.9], ["Hospital e Maternidade Therezinha de Jesus", 16.2], ["Ascomcer", 14.6], ["IBG", 10.4], ["Instituto de Saúde HSVP", 10.2]];
   const mx = 5;
   app.innerHTML = `
   <style>
@@ -67,32 +69,32 @@ function pgImpeachment() {
   <div class="aviso-forte"><b>Importante:</b> protocolar uma denúncia não afasta a prefeita, não prova irregularidade e não abre o processo sozinho. Quem decide se a denúncia vira processo, e depois se há cassação, são os vereadores, em votações abertas.</div>
 
   <h2 class="im-cap"><span>1</span>O que diz a denúncia</h2>
-  <p>Segundo as reportagens ${imp} (${lk(ACESSA, "Acessa.com")}, ${lk(MIDIA, "Mídia Mineira")}), o vereador acusa a prefeita das infrações do artigo 4º, incisos VII e VIII, do ${lk(DL201, "Decreto-Lei 201/1967")}: agir contra a lei ou deixar de fazer o que ela manda, e ser negligente na defesa das receitas e interesses do Município.</p>
+  <p>Segundo a reportagem da ${lk(MIDIA, "Mídia Mineira")} ${imp}, o vereador acusa a prefeita das infrações do artigo 4º, incisos VII e VIII, do ${lk(DL201, "Decreto-Lei 201/1967")}: agir contra a lei ou deixar de fazer o que ela manda, e ser negligente na defesa das receitas e interesses do Município.</p>
   <ul>
-    <li><b>83 notas fiscais sem pagamento</b> a hospitais e prestadores, somando R$ 52,96 milhões ${imp}.</li>
-    <li><b>Dívida reconhecida e não quitada:</b> a Prefeitura reconheceu R$ 43,4 milhões em 08/10, pagou uma parte e, em resposta de 10/11, a Secretaria de Saúde informou R$ 17,16 milhões "em processamento" ${imp}.</li>
-    <li><b>Mais de R$ 10 milhões em emendas federais</b> parados, alguns há mais de um ano, mesmo com o dinheiro na conta da Prefeitura ${imp}.</li>
-    <li><b>Efeito no atendimento:</b> hospitais limitados a urgência e emergência e suspensão de novas internações em 20 leitos de UTI adulto e 10 de UTI pediátrica ${imp}.</li>
-    <li><b>Provas citadas:</b> o procedimento do Ministério Público nº 02.16.0145.0389644.2026-68, com mais de mil páginas, e a ata da reunião de 08/10 ${imp}.</li>
+    <li><b>83 notas fiscais sem pagamento</b> a hospitais e prestadores, somando R$ 52,96 milhões, segundo o vereador ${imp}.</li>
+    <li><b>Dívida reconhecida e não quitada:</b> a Prefeitura reconheceu R$ 43,4 milhões em 08/10, pagou uma parte e, em resposta de 10/11, a Secretaria de Saúde informou R$ 17,16 milhões "em processamento". A própria reportagem ressalva que essa resposta, sozinha, não confirma o saldo na data do protocolo ${imp}.</li>
+    <li><b>Mais de R$ 10 milhões em emendas federais</b> parados, alguns há mais de um ano, mesmo com o dinheiro na conta da Prefeitura, segundo comunicação do SindSaúde-JF ao Ministério Público em maio de 2026 ${imp} (${lk(ACESSA, "Acessa.com")}).</li>
+    <li><b>Efeito no atendimento:</b> hospitais limitados a urgência e emergência e suspensão de novas internações em 20 leitos de UTI adulto e 10 de UTI pediátrica ${imp} (${lk(FOLHAS, "Brasil em Folhas")}).</li>
+    <li><b>Provas citadas:</b> o procedimento do Ministério Público nº 02.16.0145.0389644.2026-68, com mais de mil páginas ${imp}.</li>
     <li><b>Pedido:</b> votação nominal e aberta sobre o recebimento da denúncia ${imp}.</li>
   </ul>
-  <p class="sub">Atenção: segundo a própria reportagem, os valores acima não devem ser somados entre si, porque se referem a recortes diferentes da mesma dívida.</p>
+  <p class="sub">Atenção: segundo a Mídia Mineira, os R$ 52,96 milhões, os R$ 43,4 milhões e os R$ 17,16 milhões não devem ser somados como dívidas diferentes.</p>
 
   <h2 class="im-cap"><span>2</span>O que os documentos oficiais mostram</h2>
-  <p><b>O Ministério Público confirma a dívida reconhecida.</b> Em 08/10/2026, com a prefeita, os secretários de Saúde e Fazenda e o procurador-geral presentes, a Prefeitura se comprometeu a pagar R$ 43,4 milhões aos hospitais: R$ 26,2 milhões atrasados e R$ 17,2 milhões de emendas estaduais e federais já liberadas ${ofi} (${lk(MP_MED, "nota do MPMG")}). Em 23/11, o MP foi à Justiça porque os débitos e os atrasos continuaram ${ofi} (${lk(MP_ACP, "nota do MPMG")}).</p>
+  <p><b>O Ministério Público confirma a dívida reconhecida.</b> Em 08/10/2026, com a prefeita, os secretários de Saúde e Fazenda e o procurador-geral presentes, a Prefeitura se comprometeu a pagar R$ 43,4 milhões aos hospitais em 13/10: R$ 26,2 milhões (mais de 60% do que devia de períodos anteriores) e R$ 17,2 milhões de emendas estaduais e federais já aptas para pagamento ${ofi} (${lk(MP_MED, "nota do MPMG")}). Em 23/11, o MP foi à Justiça porque os débitos e os atrasos continuaram ${ofi} (${lk(MP_ACP, "nota do MPMG")}).</p>
   <p><b>O arquivo de despesas da Prefeitura</b> ${ofi} (${lk(DESP, "Portal da Transparência, despesas de 2026")}, dados até 12/12/2026) mostra, na função Saúde:</p>
   <div class="faixa-nums">
     <div><b>R$ 46,1 mi</b><span>em serviços de empresas e hospitais já atestados (liquidados) e ainda não pagos</span></div>
-    <div><b>R$ 163,1 mi</b><span>em despesas de anos anteriores pagas com o orçamento de 2026 (eram R$ 43,7 mi em 2023)</span></div>
+    <div><b>R$ 163,1 mi</b><span>em despesas de anos anteriores pagas com o orçamento de 2026 (eram R$ 44,2 mi em 2023)</span></div>
     <div><b>R$ 1,196 bi</b><span>já pagos pela Saúde em 2026, de R$ 1,243 bi liquidados</span></div>
   </div>
   <p>Maiores valores liquidados e ainda não pagos, em milhões de reais:</p>
   ${devendo.map(([n, v]) => `<div class="tp-linha"><div class="tp-tit"><b>${n}</b><span>R$ ${v.toLocaleString("pt-BR", {minimumFractionDigits: 2})} mi</span></div><span class="tp-barra"><i style="width:${100 * v / mx}%"></i></span></div>`).join("")}
   <p>Maiores "despesas de exercícios anteriores" da Saúde em 2026 (serviço de um ano pago com o orçamento do ano seguinte): ${deaMaior.map(([n, v]) => `${n} R$ ${v.toLocaleString("pt-BR", {minimumFractionDigits: 1})} mi`).join("; ")}.</p>
-  <div class="info"><b>Como ler:</b> uma parte do valor "liquidado e não pago" é normal, porque toda conta leva alguns dias entre o atesto e o pagamento. O que chama atenção é o tamanho e a duração: as despesas de anos anteriores quase quadruplicaram desde 2023. Mais detalhes em <a href="#/prefeitura/saude">Saúde: siga o dinheiro</a> e <a href="#/prefeitura/caos-saude">O Caos na Saúde</a>.</div>
+  <div class="info"><b>Como ler:</b> uma parte do valor "liquidado e não pago" é normal, porque toda conta leva alguns dias entre o atesto e o pagamento. O que chama atenção é o tamanho e a duração: as despesas de anos anteriores quase quadruplicaram desde 2023 (mesma conta feita no arquivo oficial de 2023). Mais detalhes em <a href="#/prefeitura/saude">Saúde: siga o dinheiro</a> e <a href="#/prefeitura/caos-saude">O Caos na Saúde</a>.</div>
 
   <h2 class="im-cap"><span>3</span>O que a Prefeitura diz</h2>
-  <p>Sobre a denúncia de impeachment, os jornais consultados não obtiveram resposta da Prefeitura até a publicação ${imp}. Sobre a dívida com os hospitais, a Prefeitura afirmou à imprensa que os valores apontados pelo Ministério Público "não correspondem à realidade", que vai demonstrar isso na Justiça e que negocia com cada hospital para quitar os débitos sem deixar usuários do SUS desassistidos ${imp} (${lk(TRIB_ACP, "Tribuna de Minas, 24/11/2026")}). Se a Prefeitura publicar nota sobre a denúncia, ela entra aqui.</p>
+  <p>Sobre a denúncia de impeachment, a Mídia Mineira informou não ter conseguido manifestação da Prefeitura ${imp}. Sobre a dívida com os hospitais, a Prefeitura contestou os valores do Ministério Público, disse que vai demonstrar na Justiça que os números "não correspondem à realidade" e que mantém negociações individuais com os hospitais para quitar o que falta ${imp} (${lk(TRIB_ACP, "Tribuna de Minas, 24/11/2026")}). Se a Prefeitura publicar nota sobre a denúncia, ela entra aqui.</p>
 
   <h2 class="im-cap"><span>4</span>Linha do tempo</h2>
   <div class="im-tl">${tempo.map(([d, t, s, u]) => `<div><small>${d}</small>${s}<p>${t} ${u.startsWith("#") ? `<a href="${u}">Ver no Radar</a>` : lk(u, "Fonte")}</p></div>`).join("")}</div>
@@ -113,10 +115,10 @@ function pgImpeachment() {
     <div><b>Lei Orgânica de Juiz de Fora (art. 51, § 2º): não prevalece</b>Admissão da acusação por dois terços dos membros da Câmara. Comissão de 5 vereadores sorteados, de partidos diferentes, com prazos de 15 dias. ${ofi} ${lk(LOM, "Ver a lei")}</div>
   </div>
   <p>A Lei Orgânica do Município pede dois terços já na admissão da denúncia, mas essa regra municipal não prevalece. A ${lk(SV46, "Súmula Vinculante 46")} do Supremo diz que as normas de processo e julgamento dos crimes de responsabilidade são da competência privativa da União ${ofi}. Por isso vale o rito do Decreto-Lei 201: <b>maioria simples dos presentes para abrir o processo</b> e <b>dois terços (16 de 23) só para cassar</b>, no julgamento final. A própria denúncia pede a aplicação da lei federal ${imp}.</p>
-  <div class="info"><b>Maioria simples não é "12 votos".</b> 12 é a maioria absoluta dos 23 vereadores. Maioria simples é mais da metade de quem estiver presente e votando na sessão (com o quórum mínimo para a reunião acontecer). Se, por exemplo, 20 vereadores votarem, bastam 11 votos para aceitar a denúncia.</div>
+  <div class="info"><b>Maioria simples não é "12 votos".</b> 12 é a maioria absoluta dos 23 vereadores. Pela lei federal, a denúncia é recebida pelo voto da maioria dos vereadores presentes na sessão. Se, por exemplo, 20 vereadores estiverem presentes, bastam 11 votos.</div>
 
   <h2 class="im-cap"><span>6</span>A matemática da Câmara</h2>
-  <p>A Câmara de Juiz de Fora tem <b>23 vereadores</b> (${lk(LOM, "Lei Orgânica, art. 20")}) ${ofi}. Dois terços de 23 são <b>16 votos</b>. Esses 16 votos só são exigidos no julgamento final. Para abrir o processo basta a maioria dos presentes, e o autor da denúncia não vota.</p>
+  <p>A Câmara de Juiz de Fora tem <b>23 vereadores</b> (${lk(CAM23, "Câmara Municipal")}) ${ofi}. Dois terços de 23 são <b>16 votos</b>. Esses 16 votos só são exigidos no julgamento final. Para abrir o processo basta a maioria dos presentes, e o autor da denúncia não vota.</p>
   <div class="im-votos" aria-label="23 vereadores; 16 votos para dois terços">${Array.from({length: 23}, (_, i) => `<i class="${i < 16 ? "m" : ""}"></i>`).join("")}</div>
   <p class="sub">Quadrados escuros: os 16 votos necessários para a cassação (dois terços de 23).</p>
   <p><b>Como os vereadores têm votado com a prefeita</b> ${ofi}: pelas atas oficiais desta legislatura (até a ata de 27/10/2026), 51 projetos da prefeita foram votados no plenário. Apenas <b>6 vereadores</b> votaram contra pelo menos um deles; os outros 17 nunca votaram contra. Ao mesmo tempo, a Câmara derrubou <b>48 dos 69 vetos</b> da prefeita votados no período. Veja nome por nome em <a href="#/prefeita">Com a prefeita ou contra?</a>.</p>
@@ -132,7 +134,7 @@ function pgImpeachment() {
     <li>Quando a Câmara vai ler a denúncia, e por qual regra (lei federal ou Lei Orgânica) o recebimento será votado?</li>
     <li>Quanto exatamente a Prefeitura deve hoje a cada hospital, e quando cada nota vence?</li>
     <li>Por que emendas já liberadas para pagamento, segundo o próprio MP, demoraram a chegar aos hospitais?</li>
-    <li>Por que as despesas de anos anteriores da Saúde passaram de R$ 43,7 milhões (2023) para R$ 163,1 milhões (2026)?</li>
+    <li>Por que as despesas de anos anteriores da Saúde passaram de R$ 44,2 milhões (2023) para R$ 163,1 milhões (2026)?</li>
     <li>A Câmara vai publicar o texto integral da denúncia e a manifestação da prefeita?</li>
   </ul>
   <p class="sub fonte-linha">Como foi feito: os números da Saúde somam, no arquivo oficial de despesas de 2026 da Prefeitura (dados até 12/12/2026), as linhas da função Saúde; "liquidado e não pago" é a diferença entre liquidado e pago por credor pessoa jurídica; despesas de anos anteriores são o elemento 92. Os votos vêm das atas oficiais lidas pelo Radar. O rito vem do Decreto-Lei 201/1967 e da Lei Orgânica de Juiz de Fora (compilação de 2026 no site da Câmara). O conteúdo da denúncia vem da imprensa, porque o documento não foi publicado. O Radar não faz juízo sobre culpa: apresenta os fatos para o cidadão acompanhar.</p>`;
