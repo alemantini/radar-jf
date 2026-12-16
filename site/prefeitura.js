@@ -605,6 +605,7 @@ async function rotaPrefeitura(p) {
   if (sub === "obras") return pgObrasPrevistas();
   if (sub === "pac") return pgPac();
   if (sub === "polemicos") return pgPolemicos();
+  if (sub === "servidores-posse") return pgServPosse();
   if (sub === "tablets") return pgTablets();
   if (sub === "saude") return pgSaude();
   if (sub === "empregos") return pgEmpregos(a);
@@ -2902,4 +2903,45 @@ function pgCaosSaude() {
     <a href="#/prefeitura/loa2027">Orçamento de 2027</a>
   </div>
   <p class="sub fonte-linha">Fontes oficiais: SIOPS (RREO Anexo 12), Fundo Nacional de Saúde, arquivos de despesas do Portal da Transparência da PJF, relatórios de gestão da Secretaria de Saúde (RAG e RDQA), atas do Conselho Municipal de Saúde, projeto da LOA 2027 (Câmara Municipal) e notas do MPMG. Imprensa: Tribuna de Minas, Acessa.com, Folha JF, Diário do Comércio, Itatiaia. O Radar mostra o que os documentos dizem; a Prefeitura e a Secretaria de Saúde podem ter explicações que não constam neles. Achou um erro? <a href="mailto:radarjflandia@gmail.com?subject=Erro%20no%20Radar">Avise aqui</a>.</p>`;
+}
+
+// Servidores na posse (dez/2020) x hoje (out/2026). Folhas de pagamento do Portal da Transparência da PJF, baixadas em 16/12/2026.
+const SERV_POSSE = {
+  antes: "dez/2020", depois: "out/2026",
+  total: [10033, 11667], pessoas: [9310, 10704], estagiarios: [0, 333],
+  vinculos: [["Temporários", 2958, 4583], ["Efetivos (concursados)", 6061, 6170], ["Comissionados", 390, 274], ["Emprego público e celetistas", 606, 601], ["Outros (Conselho Tutelar, cedidos, coordenação)", 18, 39]],
+  areas: [["Educação", 5130, 6145, 2764, 3285], ["Saúde", 3039, 3537, 194, 912]],
+};
+function pgServPosse() {
+  const S = SERV_POSSE, n = x => x.toLocaleString("pt-BR"), pct = (a, b) => (b >= a ? "+" : "") + Math.round(100 * (b - a) / a) + "%";
+  const mx = Math.max(...S.vinculos.map(v => Math.max(v[1], v[2])));
+  const sem = S.total[1] - S.estagiarios[1];
+  app.innerHTML = `
+    <h1>Servidores da Prefeitura: na posse x hoje</h1>
+    <p class="sub">Quantas pessoas trabalham na Prefeitura de Juiz de Fora hoje, comparado com o mês anterior à posse da prefeita Margarida Salomão (janeiro de 2021), segundo as folhas de pagamento oficiais.</p>
+    <div class="faixa-nums">
+      <div><b>${n(S.total[0])}</b><span>servidores ativos em ${S.antes}</span></div>
+      <div><b>${n(S.total[1])}</b><span>servidores ativos em ${S.depois}</span></div>
+      <div><b>+${n(S.total[1] - S.total[0])}</b><span>a mais (${pct(S.total[0], S.total[1])})</span></div>
+    </div>
+    <div class="aviso-forte"><b>Quase todo o aumento veio de contratos temporários:</b> de ${n(S.vinculos[0][1])} para ${n(S.vinculos[0][2])} (${pct(S.vinculos[0][1], S.vinculos[0][2])}). Os concursados (efetivos) cresceram ${pct(S.vinculos[1][1], S.vinculos[1][2]).replace("+", "")}.</div>
+    <h2>Por tipo de vínculo</h2>
+    ${S.vinculos.map(([t, a, b]) => `<div class="tp-linha"><div class="tp-tit"><b>${esc(t)}</b><span>${n(a)} › ${n(b)} (${pct(a, b)})</span></div>
+      <span class="tp-barra" style="opacity:.55"><i style="width:${100 * a / mx}%"></i></span><span class="tp-barra"><i style="width:${100 * b / mx}%"></i></span>
+      <small class="sub">barra clara: ${S.antes}; barra cheia: ${S.depois}</small></div>`).join("")}
+    <h2>Onde cresceu</h2>
+    <div style="overflow-x:auto"><table class="tab-equipe"><thead><tr><th>Área</th><th>Ativos ${S.antes}</th><th>Ativos ${S.depois}</th><th>Temporários ${S.antes}</th><th>Temporários ${S.depois}</th></tr></thead>
+      <tbody>${S.areas.map(([a, x, y, t1, t2]) => `<tr><td>${a}</td><td>${n(x)}</td><td>${n(y)} (${pct(x, y)})</td><td>${n(t1)}</td><td>${n(t2)} (${pct(t1, t2)})</td></tr>`).join("")}</tbody></table></div>
+    <p class="sub">Na Saúde, os temporários quase quintuplicaram: de ${n(S.areas[1][3])} para ${n(S.areas[1][4])}.</p>
+    <h2>Para ler com cuidado</h2>
+    <ul>
+      <li><b>Estagiários:</b> a folha de ${S.depois} traz ${n(S.estagiarios[1])} estagiários (a maioria lançada como temporário); a de ${S.antes} não traz nenhum. Sem eles, o total de hoje seria ${n(sem)}, ou seja, ${n(sem - S.total[0])} a mais (${pct(S.total[0], sem)}).</li>
+      <li><b>Pessoas x matrículas:</b> uma pessoa pode ter duas matrículas (por exemplo, professor com dois cargos). Contando nomes diferentes, foram de ${n(S.pessoas[0])} para ${n(S.pessoas[1])} (${pct(S.pessoas[0], S.pessoas[1])}).</li>
+      <li><b>Aposentados e pensionistas</b> ficaram fora da conta: a folha de 2020 incluía os dois grupos e a de 2026 não traz nenhum deles.</li>
+      <li><b>Comissionados:</b> em janeiro de 2021, mês da posse, eram 580 na folha (troca de equipe); em ${S.depois}, ${n(S.vinculos[2][2])}.</li>
+      <li>Contratar temporário é permitido por lei para necessidade temporária, como substituição de professores e reforço da saúde. O que a lei exige é concurso para vagas permanentes.</li>
+    </ul>
+    <h2>Perguntas que precisam de resposta</h2>
+    <ul><li>Quantos dos ${n(S.vinculos[0][2])} temporários ocupam funções permanentes que deveriam ser de concurso?</li><li>Há concurso previsto para a Saúde e a Educação?</li><li>Quanto custa por mês a folha dos temporários?</li></ul>
+    <p class="sub fonte-linha">Fonte: ${fonteLink("Portal da Transparência da Prefeitura")}, consulta de remuneração dos servidores (órgão PJF), planilhas das competências ${S.antes} e ${S.depois}, baixadas em 16/12/2026. Contagem de linhas da folha com vínculo ativo; áreas pela lotação (Educação inclui SE e SE/Fundeb; Saúde, SS). A planilha de nov/2026 ainda não estava publicada.</p>`;
 }
