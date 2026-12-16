@@ -31853,5 +31853,87 @@
 "id": 149027,
 "data": "2026-12-15",
 "num": "18.121"
+},
+"149084": {
+"tipo": "suplementar",
+"valor": 728294.57,
+"para": [
+[
+"RH",
+728294.57,
+{
+"12": 728294.57
+}
+]
+],
+"de": [],
+"fontes": [
+"Arrecadação acima do previsto"
+],
+"id": 149084,
+"data": "2026-12-16",
+"num": "18.123"
+},
+"149085": {
+"tipo": "suplementar",
+"valor": 558049.07,
+"para": [
+[
+"Secretaria de Saúde",
+415449.07,
+{
+"10": 415449.07
+}
+],
+[
+"Fundo Municipal Especial de Calamidade Publica",
+142600.0,
+{
+"06": 142600.0
+}
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+415449.07,
+{
+"10": 415449.07
+}
+],
+[
+"Fundo Municipal Especial de Calamidade Publica",
+142600.0,
+{
+"06": 142600.0
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149085,
+"data": "2026-12-16",
+"num": "18.124"
+},
+"149112": {
+"tipo": "suplementar",
+"valor": 4581865.0,
+"para": [
+[
+"RH",
+4581865.0,
+{
+"10": 4581865.0
+}
+]
+],
+"de": [],
+"fontes": [
+"Saldo do ano anterior (superávit financeiro)"
+],
+"id": 149112,
+"data": "2026-12-16",
+"num": "18.125"
 }
 }
