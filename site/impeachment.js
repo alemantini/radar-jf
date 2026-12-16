@@ -103,10 +103,10 @@ function pgImpeachment() {
   <p>"Impeachment" de prefeito, no nome técnico, é o processo de <b>cassação por infração político-administrativa</b>. Quem julga é a Câmara, não a Justiça. As regras estão na lei federal (${lk(DL201, "Decreto-Lei 201/1967, art. 5º")}) ${ofi}:</p>
   <ol class="im-passos">
     <li><b>Leitura:</b> o presidente da Câmara manda ler a denúncia na primeira sessão depois do protocolo.</li>
-    <li><b>Recebimento:</b> o plenário vota se aceita a denúncia. Basta a <b>maioria dos vereadores presentes</b> (maioria simples), não um número fixo. O vereador que denunciou não vota nem participa da comissão.</li>
+    <li><b>Recebimento:</b> o plenário vota se aceita a denúncia. Basta a <b>maioria dos vereadores presentes</b> (maioria simples), não um número fixo. O vereador que denunciou não vota nem participa da comissão. <b>Aceitar a denúncia não afasta a prefeita:</b> ela continua no cargo durante todo o processo.</li>
     <li><b>Comissão processante:</b> se aceita, três vereadores sorteados investigam. A prefeita tem 10 dias para a defesa prévia e pode indicar até 10 testemunhas.</li>
     <li><b>Instrução:</b> depoimentos, documentos e alegações finais por escrito.</li>
-    <li><b>Julgamento:</b> uma votação nominal para cada acusação. A cassação exige dois terços de todos os vereadores.</li>
+    <li><b>Julgamento:</b> uma votação nominal para cada acusação. A cassação exige dois terços de todos os vereadores. Só aí, se cassada, ela deixa o cargo de forma definitiva.</li>
     <li><b>Prazo:</b> se o julgamento não acontecer em 90 dias depois que a prefeita for notificada, o processo é arquivado (e pode ser apresentada nova denúncia).</li>
   </ol>
   <h3>E a Lei Orgânica de Juiz de Fora?</h3>
