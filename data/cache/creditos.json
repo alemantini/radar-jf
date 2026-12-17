@@ -31935,5 +31935,101 @@
 "id": 149112,
 "data": "2026-12-16",
 "num": "18.125"
+},
+"149132": {
+"tipo": "suplementar",
+"valor": 335000.0,
+"para": [
+[
+"Secretaria de Educação",
+335000.0,
+{
+"12": 335000.0
+}
+]
+],
+"de": [
+[
+"Secretaria de Educação",
+335000.0,
+{
+"12": 335000.0
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149132,
+"data": "2026-12-17",
+"num": "18.126"
+},
+"149133": {
+"tipo": "suplementar",
+"valor": 270903.6,
+"para": [
+[
+"Secretaria de Segurança Urbana e Cidadania",
+270903.6,
+{
+"06": 270903.6
+}
+]
+],
+"de": [
+[
+"Secretaria de Obras",
+270903.6,
+{
+"04": 270903.6
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149133,
+"data": "2026-12-17",
+"num": "18.127"
+},
+"149134": {
+"tipo": "suplementar",
+"valor": 5900000.0,
+"para": [
+[
+"Aposentados e Pensionistas",
+5900000.0,
+{
+"09": 5900000.0
+}
+]
+],
+"de": [],
+"fontes": [
+"Saldo do ano anterior (superávit financeiro)"
+],
+"id": 149134,
+"data": "2026-12-17",
+"num": "18.128"
+},
+"149135": {
+"tipo": "extraordinario",
+"valor": 1037766.97,
+"para": [
+[
+"Secretaria de Obras",
+1037766.97,
+{
+"15": 1037766.97
+}
+]
+],
+"de": [],
+"fontes": [
+"Arrecadação acima do previsto"
+],
+"id": 149135,
+"data": "2026-12-17",
+"num": "18.129"
 }
 }
