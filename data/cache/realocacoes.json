@@ -12726,5 +12726,63 @@
 ],
 "id": 148936,
 "data": "2026-12-11"
+},
+"149152": {
+"num": "255",
+"valor": 731807.7,
+"para": [
+[
+"RH",
+"Operacionalização da Atenção Básica",
+"3.1.90.11",
+697512.0
+],
+[
+"RH",
+"Serviços de Coleta de Resíduos",
+"3.1.90.92",
+24877.74
+],
+[
+"RH",
+"Limpeza Urbana",
+"3.1.90.92",
+5417.96
+],
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+4000.0
+]
+],
+"de": [
+[
+"RH",
+"Operacionalização da Atenção Básica",
+"3.1.90.16",
+697512.0
+],
+[
+"RH",
+"Serviços de Coleta de Resíduos",
+"3.1.90.11",
+24877.74
+],
+[
+"RH",
+"Limpeza Urbana",
+"3.1.90.11",
+5417.96
+],
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+4000.0
+]
+],
+"id": 149152,
+"data": "2026-12-17"
 }
 }
