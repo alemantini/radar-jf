@@ -32287,5 +32287,33 @@
 "id": 149190,
 "data": "2026-12-17",
 "num": "18.133"
+},
+"149207": {
+"tipo": "suplementar",
+"valor": 1361817.0,
+"para": [
+[
+"Secretaria de Educação",
+1361817.0,
+{
+"12": 1361817.0
+}
+]
+],
+"de": [
+[
+"Secretaria de Educação",
+1361817.0,
+{
+"12": 1361817.0
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149207,
+"data": "2026-12-18",
+"num": "18.134"
 }
 }
