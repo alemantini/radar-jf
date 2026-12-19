@@ -504,6 +504,7 @@ def main():
         "apuracao": "Contratação direta: apuração do Radar",
         "pac": "Obra do PAC: pagamento travado",
         "contrato": "Contrato em acompanhamento",
+        "convenio": "Convênio com obra parada",
     }
     alertas.sort(key=lambda a: -a["valor"])
     # data em que cada alerta apareceu pela primeira vez (para o resumo do dia e o canal no WhatsApp)

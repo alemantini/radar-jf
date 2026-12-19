@@ -725,7 +725,7 @@ async function pgPlacarFiscal(medida0) {
 
 // Sinais de alerta organizados por assunto, com uma frase curta e a regra completa de cada um
 const SINAIS_GRUPOS = [
-  ["compra", "🧾", "Como a compra foi feita", "Licitação, dispensa, emergência e contratos que mudaram", ["fracionamento", "direta", "emergencia", "apuracao", "acima", "desconto", "aditivo", "contrato", "pac"]],
+  ["compra", "🧾", "Como a compra foi feita", "Licitação, dispensa, emergência e contratos que mudaram", ["fracionamento", "direta", "emergencia", "apuracao", "acima", "desconto", "aditivo", "contrato", "pac", "convenio"]],
   ["empresa", "🏢", "Quem é a empresa", "Cadastro na Receita, tamanho, ramo e ligações com outros fornecedores", ["nova", "situacao", "capital", "atividade", "concentracao", "socio_comum", "endereco"]],
   ["politica", "🤝", "Ligações com política e governo", "Sócios que doaram em campanha ou têm cargo de confiança", ["doador", "comissionado"]],
   ["punicao", "⛔", "Histórico de punição", "Empresas nos cadastros de punidos da CGU", ["punida", "punida_outro"]],
@@ -740,6 +740,7 @@ const SINAL_CURTO = {
   aditivo: "Contrato que passou de 25% do valor inicial",
   contrato: "Contrato que mudou de prazo ou valor várias vezes",
   pac: "Dinheiro federal reservado e parado",
+  convenio: "Dinheiro do Estado na conta e obra sem começar",
   nova: "Aberta menos de um ano antes de receber",
   situacao: "CNPJ que não está ativo na Receita",
   capital: "Capital muito pequeno para o que recebe",
@@ -771,6 +772,7 @@ const SINAL_COMO = {
   socio_comum: "duas empresas diferentes (não filiais) com pelo menos um sócio igual no cadastro da Receita (mesmo nome e mesmos dígitos do CPF), do mesmo ramo segundo a Receita, as duas pagas pela mesma secretaria, com R$ 50 mil ou mais cada. Hospitais, clínicas e laboratórios credenciados ao SUS ficam de fora, porque não disputam preço entre si. Não é ilegal, mas se as duas disputaram a mesma licitação a concorrência pode ter sido de fachada.",
   apuracao: "casos conferidos um a um na lista de dispensas e inexigibilidades publicada pela Prefeitura, cruzada com os empenhos, o cadastro da Receita Federal e as doações de 2024 do TSE. Entram empresas abertas pouco antes de ganhar contrato sem licitação e sócios que doaram para campanhas ou foram candidatos. O site não mostra o nome de pessoas físicas.",
   pac: "obras pagas com dinheiro federal do PAC em que o valor reservado ficou meses sem pagamento ou foi cortado ou cancelado, conferidas uma a uma nos empenhos. Não quer dizer irregularidade: o PAC só paga depois de medição aprovada pela Caixa. Detalhes na página <a href=\"#/prefeitura/pac\">PAC em Juiz de Fora</a>.",
+  convenio: "convênios de outros governos com a Prefeitura conferidos um a um pelo Radar no extrato do convênio, no Diário Oficial e nos anúncios oficiais, em que o dinheiro já foi repassado e a obra prometida ainda não tem licitação publicada. Não quer dizer irregularidade: o sinal mostra o prazo prometido e o que falta para quem quiser perguntar.",
   contrato: "contratos conferidos um a um pelo Radar nos extratos do Diário Oficial (termos aditivos) e nos empenhos, que mudaram de prazo ou de valor mais de uma vez. Prorrogar, acrescentar até 25% e reajustar preços é permitido; o sinal mostra o histórico para quem quiser perguntar.",
   endereco: "empresas diferentes, sem sócio em comum, do mesmo ramo, registradas na Receita no mesmo CEP, número e complemento, pagas pela mesma secretaria. Pode ser um prédio comercial ou um escritório de contabilidade; vale conferir se disputaram a mesma compra."
 };
