@@ -171,8 +171,10 @@ def main():
             ok = 0
         print(f"Atos: teste de busca trouxe {ok} atos")
         if not ok:
-            print("Atos: página de busca não respondeu como esperado")
-            sys.exit(1)
+            # A PJF às vezes bloqueia o robô (HTTP 403). Em vez de parar, publica o que já está no
+            # cache (que pode ter sido atualizado por coleta manual) e tenta coletar de novo na próxima rodada.
+            print("Atos: página de busca não respondeu como esperado; publicando só o que já está no cache")
+            hoje = INICIO - dt.timedelta(days=1)
     inicio_t = time.time()
     semana = INICIO
     novas = 0

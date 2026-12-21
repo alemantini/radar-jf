@@ -282,6 +282,26 @@ function seloViagens(V) {
     </div></div></div>`;
 }
 
+// Aviso do momento na página inicial (tragédias, emergências). Some sozinho depois de "ate".
+// Só fatos de fonte oficial; trocar ou deixar null quando não houver.
+const AVISO_HOME = {
+  ate: "2027-01-10",
+  titulo: "Luto oficial: desabamentos de 20 de dezembro no Granbery e no Borboleta",
+  texto: "Depois da chuva forte de domingo, 20/12, a Prefeitura decretou luto oficial de três dias pelas vidas perdidas nos desabamentos dos bairros Granbery e Borboleta. As causas ainda dependem de avaliação técnica. Aqui no Radar você acompanha, com dados oficiais, o dinheiro das chuvas e os pedidos de drenagem do seu bairro.",
+  fontes: [["https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id=149243", "Decreto nº 18.135, de 21/12/2026"], ["https://pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=90222", "nota da Prefeitura de 21/12"], ["https://pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=90218", "Defesa Civil: 309 demolições de imóveis em risco (18/12)"]],
+  links: [["#/prefeitura/chuvas", "O dinheiro das chuvas"], ["#/bueiros", "Bueiros e chuvas no seu bairro"]],
+};
+function avisoHome() {
+  const A = AVISO_HOME;
+  if (!A || new Date().toISOString().slice(0, 10) > A.ate) return "";
+  return `<div class="aviso-forte" role="note" style="margin:16px 0">
+    <b>${esc(A.titulo)}</b>
+    <p style="margin:6px 0">${esc(A.texto)}</p>
+    <p style="margin:6px 0">${A.links.map(([h, t]) => `<a href="${h}"><b>${esc(t)} ›</b></a>`).join(" · ")}</p>
+    <p class="sub" style="margin:0">Fontes: ${A.fontes.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(", ")}.</p>
+  </div>`;
+}
+
 function pgInicio() {
   const R = RESUMO, t = R.totais;
   const atuais = R.vereadores.filter(v => !v.fora_da_lista);
@@ -877,6 +897,7 @@ function pgEscolha() {
       </div>
       </div>
     </section>
+    ${avisoHome()}
     <section class="dest" id="destaques" hidden aria-label="Destaques sobre Juiz de Fora"></section>
     <a class="selo-home" id="selo-home" href="#/prefeitura/alertas"><span class="sh-selo" aria-hidden="true"><span class="sh-miolo">${ic("alerta")}<b>ALERTA</b><small>DADOS<br>OFICIAIS</small></span></span>
       <span class="sh-tx"><small class="sh-k">Prefeitura de Juiz de Fora</small>
