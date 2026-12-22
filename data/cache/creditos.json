@@ -32315,5 +32315,95 @@
 "id": 149207,
 "data": "2026-12-18",
 "num": "18.134"
+},
+"149276": {
+"tipo": "suplementar",
+"valor": 380000.0,
+"para": [
+[
+"Secretaria de Governo",
+30000.0,
+{
+"04": 30000.0
+}
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+350000.0,
+{
+"13": 350000.0
+}
+]
+],
+"de": [
+[
+"Secretaria de Governo",
+30000.0,
+{
+"04": 30000.0
+}
+],
+[
+"Secretaria de Assistência Social",
+350000.0,
+{
+"08": 350000.0
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149276,
+"data": "2026-12-22",
+"num": "18.136"
+},
+"149278": {
+"tipo": "suplementar",
+"valor": 1609857.83,
+"para": [
+[
+"Secretaria da Fazenda",
+1609857.83,
+{
+"28": 1609857.83
+}
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+1609857.83,
+{
+"04": 1609857.83
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149278,
+"data": "2026-12-22",
+"num": "18.138"
+},
+"149279": {
+"tipo": "extraordinario",
+"valor": 8272.0,
+"para": [
+[
+"Fundo Municipal Especial de Calamidade Publica",
+8272.0,
+{
+"06": 8272.0
+}
+]
+],
+"de": [],
+"fontes": [
+"Arrecadação acima do previsto"
+],
+"id": 149279,
+"data": "2026-12-22",
+"num": "18.139"
 }
 }
