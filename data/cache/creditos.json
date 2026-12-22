@@ -32405,5 +32405,89 @@
 "id": 149279,
 "data": "2026-12-22",
 "num": "18.139"
+},
+"149295": {
+"tipo": "suplementar",
+"valor": 15303678.43,
+"para": [
+[
+"Secretaria da Fazenda",
+8803108.53,
+{
+"04": 8803108.53
+}
+],
+[
+"Secretaria de Saúde",
+6085879.67,
+{
+"10": 6085879.67
+}
+],
+[
+"Secretaria de Assistência Social",
+114476.87,
+{
+"08": 114476.87
+}
+],
+[
+"Secretaria de Educação",
+275000.0,
+{
+"12": 275000.0
+}
+],
+[
+"Secretaria de Turismo",
+25213.36,
+{
+"23": 25213.36
+}
+]
+],
+"de": [
+[
+"Secretaria de Obras",
+8803108.53,
+{
+"15": 8803108.53
+}
+],
+[
+"Secretaria de Saúde",
+6085879.67,
+{
+"10": 6085879.67
+}
+],
+[
+"Secretaria de Assistência Social",
+114476.87,
+{
+"08": 114476.87
+}
+],
+[
+"Secretaria de Educação",
+275000.0,
+{
+"12": 275000.0
+}
+],
+[
+"Secretaria de Turismo",
+25213.36,
+{
+"23": 25213.36
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149295,
+"data": "2026-12-22",
+"num": "18.141"
 }
 }
