@@ -237,6 +237,31 @@ function painelCobrar(r, ps) {
 }
 
 let _relogio = null;
+// Pausa de fim de ano e recesso oficial da Câmara (conferido em 23/12/2026). Muda de fase pela data e some sozinho.
+// Agora NÃO é recesso oficial: pelo Regimento (art. 2º, § 1º) ele vai de 16 a 31 de janeiro. No próximo recesso, trocar datas e textos (ou null).
+const RECESSO = {
+  inicio: "2026-12-17", janeiro: "2027-01-01", recesso: "2027-01-16", fim: "2027-01-31",
+  fontes: [["https://www.camarajf.mg.gov.br/anexos/nregimento.pdf", "Regimento Interno, art. 2º"], ["https://www.camarajf.mg.gov.br/www/agenda-de-reunioes", "calendário oficial da Câmara"], ["https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5211", "pauta de 14/12"], ["https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5221", "pauta de 16/12"]],
+};
+function faseRecesso(hoje) {
+  if (!RECESSO || hoje < RECESSO.inicio || hoje > RECESSO.fim) return null;
+  if (hoje >= RECESSO.recesso) return {titulo: "Câmara em recesso oficial até 31 de janeiro", curto: "Sem reuniões ordinárias no plenário. Veja as datas"};
+  if (hoje >= RECESSO.janeiro) return {titulo: "Câmara: recesso oficial de 16 a 31 de janeiro", curto: "Antes dele, o Regimento prevê as reuniões de janeiro"};
+  return {titulo: "Câmara sem reuniões neste fim de ano", curto: "Recesso oficial: 16 a 31 de janeiro. Veja as datas"};
+}
+function avisoRecesso(hoje) {
+  const f = faseRecesso(hoje); if (!f) return "";
+  const l = (d, t) => `<div class="hj-dia"><span class="hj-d"><b>${d}</b></span><span>${t}</span></div>`;
+  return `<section class="hj" id="recesso">
+    <h2 class="hj-tit">${f.titulo}</h2>
+    ${l("14/12/2026", "Última reunião ordinária do ano.")}
+    ${l("16/12/2026", `Última reunião com pauta publicada: a extraordinária que rejeitou o <a href="#/impeachment">pedido de impeachment da prefeita</a>.`)}
+    ${l("1ª quinzena de janeiro", "O Regimento prevê 10 reuniões ordinárias. A Câmara ainda não tinha publicado o calendário de 2027 na conferência de 23/12.")}
+    ${l("16 a 31/01/2027", "<b>Recesso oficial</b> dos vereadores, pelo Regimento.")}
+    ${l("Fevereiro", "Volta das reuniões ordinárias, em datas que dependem do calendário de 2027.")}
+    <p class="sub hj-pe">Pode haver reunião extraordinária se for convocada. O Radar confere a pauta todo dia: se sair reunião ou audiência, ela aparece aqui. Fontes: ${RECESSO.fontes.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(", ")}.</p>
+  </section>`;
+}
 // faixa "Hoje no plenário" (Câmara e página inicial)
 async function faixaHoje(alvo) {
   const A = await fetch("dados/agenda.json").then(r => r.ok ? r.json() : null).catch(() => null);
@@ -244,7 +269,11 @@ async function faixaHoje(alvo) {
   if (!A || !el) return;
   const hoje = new Date().toLocaleDateString("sv-SE", {timeZone: "America/Sao_Paulo"});
   const ps = (A.pautas || []).filter(p => p.data >= hoje);
-  if (!ps.length) return;
+  if (!ps.length) {
+    const f = faseRecesso(hoje);
+    if (f) el.innerHTML = `<a class="faixa-hoje" href="#/agenda">${ic("agenda")}<span><b>${f.titulo}</b><small>${f.curto}</small></span><span class="fh-seta" aria-hidden="true">›</span></a>`;
+    return;
+  }
   const d = ps[0].data, doDia = ps.filter(p => p.data === d), itens = doDia.flatMap(p => p.itens);
   const [y, m, dd] = d.split("-").map(Number);
   const quando = d === hoje ? "Hoje" : ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"][new Date(y, m - 1, dd).getDay()] + ", " + dd + "/" + String(m).padStart(2, "0");
@@ -1466,6 +1495,7 @@ async function pgAgenda() {
   app.innerHTML = `
     <h1>Agenda da Câmara</h1>
     ${blocoHoje}
+    ${avisoRecesso(hoje)}
     ${blocoPauta ? `<details class="pt-det" id="pt-det"><summary>Pauta completa do plenário${diaP === hoje ? " de hoje" : ` (${quando(diaP).toLowerCase()})`}: ${nItens} ${nItens === 1 ? "item" : "itens"}</summary>${blocoPauta}</details>` : ""}
     <div class="botoes-ag"><a class="btn-ag" href="webcal://jflandia.com.br/agenda.ics">${ic("agenda")} Assinar a agenda no celular</a><a class="btn-ag sec" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent("webcal://jflandia.com.br/agenda.ics")}" target="_blank" rel="noopener">Assinar no Google Agenda</a></div>
     <h2 id="ag-aud">Próximas audiências</h2>
@@ -1585,6 +1615,8 @@ async function pgResumo() {
     const dest = itens.filter(i => i.temas.length && !i.temas.includes("Homenagens")).slice(0, 4);
     dest.forEach(i => linhas.push(`• ${i.temas[0]}: ${curto(i.ementa, 95)}${/veto/i.test(i.fase) ? " (veto da Prefeitura)" : ""}`));
     linhas.push("Pauta completa: jflandia.com.br/#/agenda", "");
+  } else if (faseRecesso(hoje)) {
+    linhas.push(`🏛️ *${faseRecesso(hoje).titulo}.* Datas: jflandia.com.br/#/agenda`, "");
   }
   const futuras = ((AG && AG.eventos) || []).filter(e => e.data >= hoje).slice(0, 2);
   futuras.forEach(e => linhas.push(`🎤 *Audiência pública ${e.data.split("-").reverse().slice(0, 2).join("/")}${e.hora ? " às " + e.hora.replace(":00", "h").replace(":", "h") : ""}:* ${curto(e.tema, 110)}`));

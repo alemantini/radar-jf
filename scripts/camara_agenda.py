@@ -239,7 +239,7 @@ def main():
         "atualizado": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "eventos": eventos,
         "pautas": lista_pautas,
-        "ordinarias": "Reuniões ordinárias de segunda a quinta às 17h30 e às sextas às 10h30, fora dos recessos (17 a 31 de janeiro e 16 de julho a 15 de agosto).",
+        "ordinarias": "Reuniões ordinárias de segunda a quinta às 17h30 e às sextas às 10h30, fora dos recessos (no calendário de 2026: 17 a 31 de janeiro e 16 de julho a 15 de agosto).",
         "fontes": [FONTE, "https://www.camarajf.mg.gov.br/www/agenda-de-reunioes"],
     }, ensure_ascii=False), encoding="utf-8")
     ICS.write_text(ics(eventos), encoding="utf-8")
