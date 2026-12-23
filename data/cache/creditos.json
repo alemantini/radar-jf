@@ -32489,5 +32489,84 @@
 "id": 149295,
 "data": "2026-12-22",
 "num": "18.141"
+},
+"149333": {
+"tipo": "suplementar",
+"valor": 81000.0,
+"para": [
+[
+"Secretaria da Fazenda",
+81000.0,
+{
+"28": 81000.0
+}
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+81000.0,
+{
+"04": 8858.88,
+"11": 557.0,
+"19": 70985.0,
+"28": 599.12
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149333,
+"data": "2026-12-23",
+"num": "18.142"
+},
+"149335": {
+"tipo": "suplementar",
+"valor": 11000.0,
+"para": [
+[
+"RH",
+11000.0,
+{
+"09": 11000.0
+}
+]
+],
+"de": [
+[
+"RH",
+11000.0,
+{
+"13": 11000.0
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149335,
+"data": "2026-12-23",
+"num": "18.144"
+},
+"149336": {
+"tipo": "suplementar",
+"valor": 1246405.0,
+"para": [
+[
+"Secretaria de Assistência Social",
+1246405.0,
+{
+"08": 1246405.0
+}
+]
+],
+"de": [],
+"fontes": [
+"Saldo do ano anterior (superávit financeiro)"
+],
+"id": 149336,
+"data": "2026-12-23",
+"num": "18.145"
 }
 }
