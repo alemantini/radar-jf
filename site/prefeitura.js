@@ -1995,8 +1995,8 @@ const PAC_JF = {
      d: "Contrato assinado em 19/03/2026, com prazo de 12 meses: ampliar a canalização entre a linha férrea e a Av. Brasil, trocar travessias e fazer reservatório com bombeamento na Rua Feliciano Pena. As obras começaram em março, segundo a imprensa, mas até 19/11 nenhum pagamento aparece no arquivo oficial. A 2ª fase (Democrata, Vale do Ipê e Borboleta) chegou a ter R$ 36,7 milhões reservados para o Consórcio Córrego São Pedro em abril, também sem licitação, e o empenho foi anulado no mesmo ano."},
     {g: "drenagem", t: "Macrodrenagem e esgoto de Santa Luzia (bacia do Ipiranga)", bairro: "Santa Luzia, Zona Sul", forn: "Consórcio Macrodrenagem Santa Luzia", cnpj: "66425436000130",
      e: 13225511.41, p: 0, emp: "2026NE00193", busca: "Macrodrenagem Santa Luzia", como: "Concorrência 026/2025",
-     pac: "O empenho diz \"PAC Drenagem\"",
-     d: "Projeto anunciado em três etapas e mais de R$ 160 milhões, com reservatório no Teixeiras e alargamento de 2,2 km do córrego. Em 2026 foram reservados R$ 13,2 milhões e nada foi pago até 19/11."},
+     pac: "O empenho diz \"PAC Drenagem\"", ato: [149298, "22/12/2026"],
+     d: "Contrato RESCINDIDO em 22/12/2026, sem a obra começar. O contrato n.º 01.2026.050, de R$ 161,7 milhões, foi assinado em 27/04/2026 para projeto e obra (contratação integrada). Segundo a decisão da Secretaria de Obras publicada no PNCP, o consórcio não concluiu a fase de projetos no prazo de um mês que ofereceu na licitação; a rescisão foi feita em comum acordo, com multa de no máximo R$ 202,3 mil, e até 23/12 a obra não tinha sido contratada de novo. Em 2026 foram reservados R$ 13,2 milhões e nada foi pago até 19/11. Veja o sinal de alerta."},
     {g: "social", t: "Trabalho social da obra do Bairro Industrial", bairro: "Industrial", forn: "EMCASA (empresa municipal de habitação)", cnpj: "23871429000150",
      e: 710387.20, p: 270269.55, emp: "2026NE00052", busca: "trabalho social industrial", como: "Dispensa 110/2025 (sem licitação, por ser empresa do próprio município)",
      pac: "O empenho e o Diário Oficial dizem \"com recursos do PAC\"", ato: [136095, "04/11/2025"],
@@ -2029,6 +2029,7 @@ const PAC_JF = {
     [125823, "01/01/2025", "Decreto 16.965 cria o Comitê de Gestão Institucional do PAC, para ajudar a prefeita nas decisões sobre o programa."],
     [135897, "29/10/2025", "Convênio com a Cesama no PAC 3 (termo de compromisso 968373/2024), para as duas fazerem juntas as obras de saneamento."],
     [140448, "21/03/2026", "Decreto 17.738 cria um grupo de trabalho para o acompanhamento social das obras de drenagem e contenção de encostas do Novo PAC."],
+    [149298, "22/12/2026", "Rescisão em comum acordo do contrato da macrodrenagem e do esgoto de Santa Luzia (n.º 01.2026.050, R$ 161,7 milhões), com o Consórcio Macrodrenagem Santa Luzia, a partir da publicação no PNCP."],
   ],
   noticias: [
     ["https://tmc.com.br/brasil/r-216-mi-do-pac-para-encostas-em-juiz-de-fora-seguem-bloqueados-ha-11-meses/", "TMC, 25/02/2026", "R$ 21,6 mi do PAC para encostas seguem bloqueados há 11 meses"],
