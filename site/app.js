@@ -941,6 +941,7 @@ function pgEscolha() {
     <div id="instalar-app"></div>
     <p class="sec-t">Novidades no Radar</p>
     <div class="novos">
+      <a href="#/retrospectiva" class="pref"><span class="nv-ic">${ic("agenda")}</span><b>Vídeo: retrospectiva 2026 em números</b><small>Prefeitura e Câmara em 1min51, com a fonte de cada número.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/servidores-posse" class="pref"><span class="nv-ic">${ic("pessoas")}</span><b>Servidores da Prefeitura: na posse x hoje</b><small>+1.634 na folha desde dez/2020. Temporários subiram 55%; concursados, 2%.</small>${SELO_NOVO}</a>
       <a href="#/impeachment" class="pref"><span class="nv-ic">${ic("balanca")}</span><b>Impeachment rejeitado: 5 a 13. Veja quem votou a favor</b><small>André Mariano, Negro Bússola, Natália Paletta, Roberta Lopes e Vitinho votaram para abrir o processo. Placar completo e números da saúde.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/merenda" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Merenda escolar: a agricultura familiar ficou de fora</b><small>A lei manda 45% do dinheiro federal da merenda para agricultores familiares. Até novembro, a Prefeitura pagou 5,5%.</small>${SELO_NOVO}</a>
@@ -1409,6 +1410,7 @@ async function rota() {
     else if (pag === "diarias") await pgDiarias(arg);
     else if (pag === "prefeita") await pgExecutivo(arg);
     else if (pag === "impeachment") pgImpeachment();
+    else if (pag === "retrospectiva") pgRetrospectiva();
     else if (pag === "imoveis") pgImoveis();
     else if (pag === "resumo") await pgResumo();
     else if (pag === "rankings") pgRankings();
