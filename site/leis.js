@@ -26,6 +26,18 @@ function pgLeis() {
     [15382, "Segurança na vacinação de cães e gatos", "60 dias", "17/06/2026", "sancionada pela prefeita"],
     [15438, "Uso do espaço público e população em situação de rua", "60 dias", "07/09/2026", "veto derrubado pela Câmara"],
   ];
+  // Projetos ainda em tramitação sobre assunto que já tem lei: textos lidos em 25/12/2026. Rever quando forem votados.
+  const proj = (id, t) => lk(`https://www.camarajf.mg.gov.br/sal/proposicaon.php?num=${id}`, t);
+  const verea = (id, n) => `<a href="#/v/${id}">${n}</a>`;
+  // [assunto, leis que já existem, projetos, o que acrescenta, situação]
+  const tempo = [
+    ["Veterinário gratuito, pela terceira vez", `${lei(12943)} (2014) e ${lei(15388)} (abril de 2026)`, `${proj(154708, "PL 456/2025")}, de ${verea(30, "Protetora Kátia Franco")}`, "distribuição de ração, atendimento em casa e uso do Cadastro Único.", "Pronto para votação desde 12/03/2026"],
+    ["Selo para empresa inclusiva: já há um, e tramitam mais dois", `${lei(15515)} (novembro de 2026)`, `${proj(163714, "PL 261/2026")}, de ${verea(40, "Letícia Delgado")}, e ${proj(163829, "PL 266/2026")}, de ${verea(10, "Zé Márcio-Garotinho")}`, "o primeiro olha a acessibilidade do prédio; o segundo seria entregue pela própria Câmara.", "PL 261 aprovado em 1ª votação em 11/12/2026, com pedido de vista em 14/12. PL 266 no início"],
+    ["Cão comunitário", `${lei(15492)} (setembro de 2026)`, `${proj(157696, "PL 105/2026")}, de ${verea(4, "Cido Reis")}`, "ações que o Município \"poderá\" fazer, como cadastro e vacinação, e prazo de 90 dias para regulamentar.", "Pronto para votação desde 20/05/2026"],
+    ["Coleta de remédio vencido nas farmácias", `${lei(13442)} (2016), que já obriga a coleta e prevê multa de R$ 2 mil`, `${proj(159454, "PL 147/2026")}, de ${verea(40, "Letícia Delgado")}`, "embalagens, seringas e agulhas usadas em casa.", "Em análise. A autora foi chamada a se manifestar em 21/05/2026"],
+    ["Primeiros socorros nas escolas", `${lei(15358)} (março de 2026), que já obriga a treinar professores e funcionários`, `${proj(146643, "PL 110/2025")}, de ${verea(43, "Vitinho")}`, "aulas de primeiros socorros também para os alunos.", "Pronto para votação desde 20/05/2025"],
+    ["Saúde mental nas escolas", `${lei(15469)} (agosto de 2026)`, `${proj(148816, "PL 209/2025")}, de ${verea(43, "Vitinho")}`, "aconselhamento psicológico para alunos e funcionários.", "Pronto para votação desde 08/07/2025"],
+  ];
   const lista = v => v.map(n => lei(n, String(n).replace(/(\d{2})(\d{3})/, "$1.$2"))).join(", ");
   app.innerHTML = `
   <style>
@@ -39,6 +51,7 @@ function pgLeis() {
     .le-placar{background:#0b2545;color:#fff;border-radius:16px;padding:18px;margin:12px 0;text-align:center}.le-placar b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:52px;line-height:1;color:#f5c518}.le-placar span{display:block;margin-top:6px}.le-placar small{display:block;margin-top:8px;opacity:.9}
     .le-prazo{display:grid;grid-template-columns:1fr auto;gap:4px 12px;background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;box-shadow:0 1px 3px rgba(11,37,69,.1)}.le-prazo small{color:var(--apoio)}.le-prazo div:last-child{text-align:right}.le-prazo em{font-style:normal;font-weight:700;color:#b42318;display:block}
     .le-bom{background:var(--verde-claro);border-left:6px solid var(--verde);border-radius:12px;padding:14px 16px;margin:12px 0}
+    .le-tempo{border-top:4px solid #f5c518}.le-tempo>p{margin:6px 0 0}.le-sit{display:inline-block;background:#13315c;color:#fff;border-radius:8px;padding:5px 10px;font-size:14px!important;margin-top:10px!important}
     @media (max-width:560px){.le-dois{grid-template-columns:1fr}}
   </style>
   <div class="le-hero">
@@ -78,7 +91,14 @@ function pgLeis() {
     <p>${lei(15470)} (2026): autoriza um selo voluntário para as escolas.</p>
     <p><b>A pergunta:</b> a lei de 2011, que é a mais forte, está sendo cumprida?</p></div>
 
-  <h2 class="le-cap"><span>3</span>A lei mandou. E aí?</h2>
+  <h2 class="le-cap" id="ainda-da-tempo"><span>3</span>Ainda dá tempo</h2>
+  <p>Estes projetos <b>ainda não viraram lei</b> e tratam de assunto que já tem lei em Juiz de Fora. A Câmara ainda pode juntar, melhorar ou mudar a lei que existe, em vez de criar mais uma.</p>
+  ${tempo.map(([t, j, p, m, s]) => `<div class="le-par le-tempo"><h3>${t}</h3><p><b>Já existe:</b> ${j}.</p><p><b>Está tramitando:</b> ${p}.</p><p><b>O que o projeto acrescenta:</b> ${m}</p><p class="le-sit">${s}.</p></div>`).join("")}
+  <div class="info"><b>Para ser justo:</b> com exceção do projeto das farmácias e do veterinário, estes foram apresentados antes de a lei parecida ser aprovada. O autor não tinha como citá-la. Mas agora ela existe, e dá para ajustar.</div>
+  <div class="le-bom"><b>Um bom exemplo:</b> o ${proj(167521, "PL 308/2026")}, do Dr. Marcelo Condé, sobre uso consciente da mídia e da inteligência artificial nas escolas, diz no art. 1º que complementa a ${lei(15190)} e vale junto com ela.</div>
+  <p><b>Como cobrar:</b> toque no nome do vereador, veja os contatos e pergunte: por que não mudar a lei que já existe?</p>
+
+  <h2 class="le-cap"><span>4</span>A lei mandou. E aí?</h2>
   <p>Aqui é o contrário: leis que mandam, com prazo ou dever claro para a Prefeitura.</p>
   <div class="le-placar"><b>0 de 73</b><span>decretos de crédito suplementar trazem a justificativa que a ${lei(15507).replace("<a ", '<a style="color:#fff" ')} manda publicar</span><small>Publicados de 24/10 a 24/12/2026. Somam R$ 302,9 milhões.</small></div>
   <p><b>O que a lei pede:</b> quando a prefeita abre crédito suplementar (coloca mais dinheiro em uma área do orçamento), o Diário Oficial deve trazer, no mesmo dia, os motivos, as consequências dos cortes em outras áreas e quanto do limite já foi usado. Vale desde 23/10/2026.</p>
@@ -89,15 +109,15 @@ function pgLeis() {
   <p>Das 89 leis, só três dão prazo obrigatório para a Prefeitura regulamentar. Não encontramos decreto de nenhuma até 24/12/2026.</p>
   ${prazos.map(([n, a, p, v, c]) => `<div class="le-prazo"><div><b>${a}</b><br><small>${lei(n)}, ${c}</small></div><div><small>prazo de ${p}</small><em>venceu em ${v}</em></div></div>`).join("")}
 
-  <h2 class="le-cap"><span>4</span>O jeito certo</h2>
+  <h2 class="le-cap"><span>5</span>O jeito certo</h2>
   <div class="le-bom"><b>${lei(15130)}, contra o furto de cabos e fios (2025).</b> Diz quem tem que cumprir, prevê multa de R$ 5 mil a R$ 10 mil e <b>revoga quatro leis antigas</b> sobre o assunto. Autores: Letícia Delgado, Julinho Rossignoli e Marlon Siqueira.</div>
   <p>Em Belo Horizonte, a Câmara criou uma comissão para limpar a legislação. O trabalho virou a Lei 11.520/2023, que revogou centenas de leis que já não tinham efeito (${lk("https://cmbh.mg.gov.br/print/comunica%C3%A7%C3%A3o/not%C3%ADcias/2023/06/nova-norma-revoga-quase-900-leis-que-n%C3%A3o-mais-produzem-efeitos", "Câmara de BH")}). Juiz de Fora pode fazer o mesmo.</p>
 
-  <h2 class="le-cap"><span>5</span>Três perguntas para toda lei nova</h2>
+  <h2 class="le-cap"><span>6</span>Três perguntas para toda lei nova</h2>
   <ul>
     <li>Já existe lei sobre isso? Se existe, por que não mudar a antiga?</li>
     <li>Ela muda alguma coisa: dever, prazo, multa ou dinheiro?</li>
     <li>Quem vai cumprir, e quem vai conferir?</li>
   </ul>
-  <p class="sub fonte-linha">Como foi feito: as 451 leis vêm da base do Radar (projetos de lei de 2025 e 2026 marcados como "Transformado em Norma Jurídica" no site da Câmara). A divisão por tipo foi feita pelo resumo oficial de cada lei, por programa de computador, e pode variar um pouco. O texto das 89 leis de programa, política, campanha ou autorização foi baixado do site da Câmara e pesquisado por palavras; as leis citadas aqui foram lidas. Das 89, 41 foram sancionadas pela prefeita, 28 viraram lei por sanção tácita (sem resposta no prazo) e 20 tiveram o veto total derrubado pela Câmara. A busca de decretos usou todos os decretos numerados de 17.000 a 18.141, pelo título e início do texto. Quando dizemos "não encontramos", é isso mesmo: se existir em outro lugar, <a href="mailto:radarjflandia@gmail.com?subject=Lei%20que%20n%C3%A3o%20manda%20em%20nada">avise aqui</a> que a gente corrige.</p>`;
+  <p class="sub fonte-linha">Projetos em "Ainda dá tempo": texto completo e andamento lidos no site da Câmara em 25/12/2026. "Pronto para votação" é o que a Câmara chama de "concluso para a Ordem do Dia". Como foi feito: as 451 leis vêm da base do Radar (projetos de lei de 2025 e 2026 marcados como "Transformado em Norma Jurídica" no site da Câmara). A divisão por tipo foi feita pelo resumo oficial de cada lei, por programa de computador, e pode variar um pouco. O texto das 89 leis de programa, política, campanha ou autorização foi baixado do site da Câmara e pesquisado por palavras; as leis citadas aqui foram lidas. Das 89, 41 foram sancionadas pela prefeita, 28 viraram lei por sanção tácita (sem resposta no prazo) e 20 tiveram o veto total derrubado pela Câmara. A busca de decretos usou todos os decretos numerados de 17.000 a 18.141, pelo título e início do texto. Quando dizemos "não encontramos", é isso mesmo: se existir em outro lugar, <a href="mailto:radarjflandia@gmail.com?subject=Lei%20que%20n%C3%A3o%20manda%20em%20nada">avise aqui</a> que a gente corrige.</p>`;
 }
