@@ -262,7 +262,9 @@ def vereadores():
     atuais = [v for v in R["vereadores"] if not v.get("fora_da_lista")]
     pos, notas = placar(atuais, gab, tse, emendas)
     urls = []
-    for v in atuais:
+    # quem já encerrou o mandato mantém a página, sem posição no ranking
+    for v in atuais + [v for v in R["vereadores"] if v.get("mandato_ate")]:
+        saiu = v.get("mandato_ate")
         c = v.get("contagem") or {}
         g = (gab or {}).get("vereadores", {}).get(str(v["id"]))
         t = (tse or {}).get("vereadores", {}).get(str(v["id"]))
@@ -270,20 +272,21 @@ def vereadores():
         numeros = [(n_br(c.get("total")), "propostas")]
         if g:
             numeros.append((reais(g["media"], True), "gabinete por mês"))
-        numeros.append((f"{pos[v['id']]}º", "no placar padrão"))
+        if not saiu:
+            numeros.append((f"{pos[v['id']]}º", "no placar padrão"))
         caminho = f"v/{v['id']}/"
         card_vereador(v, numeros, SITE / caminho / "card.jpg")
         partido = f", {v['partido']}" if v.get("partido") else ""
         desc = (f"{v['apelido']}{partido}: {n_br(c.get('total'))} propostas na Câmara de Juiz de Fora"
                 + (f", gabinete com custo médio de {reais(g['media'], True)} por mês" if g else "")
-                + f", {pos[v['id']]}º no placar padrão do Radar. Dados oficiais.")
+                + (". Dados oficiais." if saiu else f", {pos[v['id']]}º no placar padrão do Radar. Dados oficiais."))
         foto = f'<img class="foto" src="/fotos/{v["id"]}.jpg" alt="Foto oficial de {e(v["apelido"])}">' if (SITE / "fotos" / f"{v['id']}.jpg").exists() else ""
-        corpo = f"""{foto}<p class="sub">Vereador(a) de Juiz de Fora</p>
+        corpo = f"""{foto}<p class="sub">{e(v["observacao"][0].upper() + v["observacao"][1:]) if saiu else "Vereador(a) de Juiz de Fora"}</p>
 <h1>{e(v['apelido'])}</h1>
 <p class="sub">{e(v.get('nome'))}{e(partido)}</p>
 <div class="nums">
 <span><b>{n_br(c.get('total'))}</b>propostas apresentadas</span>
-<span><b>{pos[v['id']]}º de {len(atuais)}</b>no placar padrão do Radar</span>
+{"" if saiu else f"<span><b>{pos[v['id']]}º de {len(atuais)}</b>no placar padrão do Radar</span>"}
 {f"<span><b>{reais(g['media'], True)}</b>custo médio do gabinete por mês</span>" if g else ""}
 {f"<span><b>{n_br(t.get('votos'))}</b>votos em 2024</span>" if t and t.get('votos') else ""}
 </div><!--ZAP-->
@@ -306,7 +309,8 @@ def vereadores():
             pessoa["affiliation"] = {"@type": "Organization", "name": v["partido"]}
         if (SITE / "fotos" / f"{v['id']}.jpg").exists():
             pessoa["image"] = URL + f"fotos/{v['id']}.jpg"
-        LISTA_VER.append((v, c, g, pos[v["id"]], len(atuais)))
+        if not saiu:
+            LISTA_VER.append((v, c, g, pos[v["id"]], len(atuais)))
         msg = f"Veja o que {v['apelido']} fez na Câmara de Juiz de Fora: {n_br(c.get('total'))} propostas, custo do gabinete e posição no placar. Dados oficiais no Radar JFlândia."
         (SITE / caminho / "index.html").write_text(pagina(caminho, f"{v['apelido']}: o que fez na Câmara de Juiz de Fora | Radar JFlândia",
                                                            desc, URL + caminho + "card.jpg", corpo, msg,
