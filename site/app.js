@@ -873,12 +873,12 @@ async function pgBueiros(arg) {
 // ---------- rotas ----------
 const SELO_NOVO = `<span class="selo-novo" aria-label="novo em 2026"><b>novo</b><small>2026</small></span>`;
 // itens recém-lançados ganham o selo "novo 2026" no menu (tirar daqui depois de algumas semanas)
-const NOVOS = new Set(["#/prefeitura/servidores-posse", "#/impeachment", "#/prefeitura/merenda", "#/prefeitura/sabin", "#/prefeitura/passagem6", "#/prefeitura/caos-saude", "#/prefeitura/loa2027", "#/prefeitura/subsidio", "#/prefeitura/beneficios", "#/prefeitura/saude", "#/prefeitura/tablets", "#/prefeitura/polemicos", "#/prefeitura/viagens", "#/prefeitura/pac", "#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
+const NOVOS = new Set(["#/leis", "#/prefeitura/servidores-posse", "#/impeachment", "#/prefeitura/merenda", "#/prefeitura/sabin", "#/prefeitura/passagem6", "#/prefeitura/caos-saude", "#/prefeitura/loa2027", "#/prefeitura/subsidio", "#/prefeitura/beneficios", "#/prefeitura/saude", "#/prefeitura/tablets", "#/prefeitura/polemicos", "#/prefeitura/viagens", "#/prefeitura/pac", "#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
 const SUBNAV = {
   camara: [
-    ["novo", [["#/impeachment", "Pedido de impeachment da prefeita", "balanca"], ["#/prefeita", "Com a prefeita ou contra?", "balanca"], ["#/votacoes", "Como votaram", "balanca"], ["#/diarias", "Diárias de viagem", "pin"], ["#/imoveis", "Imóveis alugados", "predios"], ["#/custo", "Custo por morador", "dinheiro"]]],
+    ["novo", [["#/leis", "Lei que não manda em nada", "livro"], ["#/impeachment", "Pedido de impeachment da prefeita", "balanca"], ["#/prefeita", "Com a prefeita ou contra?", "balanca"], ["#/votacoes", "Como votaram", "balanca"], ["#/diarias", "Diárias de viagem", "pin"], ["#/imoveis", "Imóveis alugados", "predios"], ["#/custo", "Custo por morador", "dinheiro"]]],
     ["alerta", [["#/impeachment", "Impeachment: o que está em jogo", "alerta"], ["#/bueiros", "Bueiros e chuvas", "alerta"], ["#/combustivel", "Combustível", "carro"], ["#/obra", "O pedido virou obra?", "predios"], ["#/repetidos", "Pedidos que voltam", "repete"]]],
-    ["olha", [["#/quente", "Assunto do mês", "alerta"], ["#/defende", "Quem defende o quê", "fala"], ["#/placar", "Ranking", "placar"]]],
+    ["olha", [["#/leis", "Lei que não manda em nada", "livro"], ["#/quente", "Assunto do mês", "alerta"], ["#/defende", "Quem defende o quê", "fala"], ["#/placar", "Ranking", "placar"]]],
     ["consulte", [["#/teste", "Teste: qual vereador combina com você?", "balanca"], ["#/camara", "Vereadores", "pessoas"], ["#/busca", "Meu bairro", "pin"], ["#/agenda", "Agenda", "agenda"], ["#/atas", "Atas", "lupa"]]],
   ],
   prefeitura: [
@@ -1375,7 +1375,7 @@ async function rota() {
   const h = location.hash.replace(/^#\/?/, "");
   const partes = h.split("/").map(decodeURIComponent);
   const pag = partes[0], arg = partes.slice(1).join("/");
-  const area = pag === "prefeitura" ? "prefeitura" : ["camara", "v", "busca", "repetidos", "grupo", "placar", "agenda", "atas", "defende", "votacoes", "quente", "obra", "combustivel", "imoveis", "diarias", "prefeita", "bueiros", "teste", "impeachment"].includes(pag) ? "camara" : pag === "sobre" ? "sobre" : "";
+  const area = pag === "prefeitura" ? "prefeitura" : ["camara", "v", "busca", "repetidos", "grupo", "placar", "agenda", "atas", "defende", "votacoes", "quente", "obra", "combustivel", "imoveis", "diarias", "prefeita", "bueiros", "teste", "impeachment", "leis"].includes(pag) ? "camara" : pag === "sobre" ? "sobre" : "";
   document.querySelectorAll("nav.areas a").forEach(a => a.classList.toggle("ativo", a.dataset.area === area));
   const sub = document.getElementById("subnav");
   const atual = "#/" + h;
@@ -1412,6 +1412,7 @@ async function rota() {
     else if (pag === "diarias") await pgDiarias(arg);
     else if (pag === "prefeita") await pgExecutivo(arg);
     else if (pag === "impeachment") pgImpeachment();
+    else if (pag === "leis") pgLeis();
     else if (pag === "retrospectiva") pgRetrospectiva();
     else if (pag === "imoveis") pgImoveis();
     else if (pag === "resumo") await pgResumo();
