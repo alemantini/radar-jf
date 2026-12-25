@@ -11,7 +11,7 @@ function pgLeis() {
     [15141, "Divulgação da telemedicina do Samu", "não implicam obrigação ao Poder Executivo", "art. 3º", "Dr. Marcelo Condé", "sancionada em 16/07/2025"],
     [15470, "Selo Escola sem Bullying", "caráter educativo, preventivo e simbólico", "art. 2º", "Fiote", "sanção tácita, 04/08/2026"],
   ];
-  const semObrigacao = [15141, 15246, 15316, 15423, 15432, 15455, 15469, 15470, 15471, 15474, 15481, 15482, 15512, 15520, 15525, 15552];
+  const semObrigacao = [15141, 15246, 15316, 15423, 15432, 15455, 15469, 15470, 15471, 15474, 15481, 15482, 15486, 15512, 15520, 15525, 15552];
   const autoriza = [15110, 15157, 15188, 15199, 15204, 15225, 15256, 15260, 15284, 15285, 15292, 15310, 15316, 15354, 15357, 15365, 15374, 15383, 15393, 15410, 15412, 15419, 15420, 15427, 15428, 15432, 15469, 15470, 15481, 15482, 15483, 15485, 15521, 15539];
   // [assunto, [antiga: nº, ano, o que diz], [nova: nº, ano, o que diz], o que muda]
   const pares = [
@@ -54,7 +54,7 @@ function pgLeis() {
   </div>
   <div class="faixa-nums">
     <div><b>35 de 89</b><span>começam só "autorizando" alguma coisa, em vez de mandar fazer</span></div>
-    <div><b>16 de 89</b><span>avisam no próprio texto que não criam despesa ou obrigação</span></div>
+    <div><b>17 de 89</b><span>avisam no próprio texto que não criam despesa ou obrigação</span></div>
     <div><b>Nenhum decreto</b><span>encontrado regulamentando qualquer uma das 89</span></div>
   </div>
   <div class="info"><b>Atenção:</b> não ter decreto não prova que a lei está parada. Muitas leis não precisam de decreto, e um programa pode funcionar sem ele. Quem pode dizer o que saiu do papel é a Prefeitura.</div>
@@ -62,7 +62,7 @@ function pgLeis() {
   <h2 class="le-cap"><span>1</span>É a própria lei que diz</h2>
   <p>Trechos copiados do texto oficial:</p>
   ${frases.map(([n, a, f, art, au, c]) => `<div class="le-frase"><small>${a}</small><q>${f}</q><small>${lei(n)}, ${art}. Autor: ${au}. ${c[0].toUpperCase() + c.slice(1)}.</small></div>`).join("")}
-  <details class="mais"><summary>Ver as 16 que dizem não criar despesa ou obrigação</summary><p>${lista(semObrigacao)}.</p></details>
+  <details class="mais"><summary>Ver as 17 que dizem não criar despesa ou obrigação</summary><p>${lista(semObrigacao)}.</p></details>
   <details class="mais"><summary>Ver as 35 que começam autorizando</summary><p>${lista(autoriza)} e ${lk("https://www.camarajf.mg.gov.br/sal/proposicaon.php?num=151726", "Lei Complementar 284")}.</p></details>
   <h3>Por que fazem lei assim?</h3>
   <p>O vereador tem limite para criar tarefa ou gasto para a Prefeitura. Quando passa desse limite, a lei pode ser vetada ou derrubada na Justiça. Escrever "fica autorizado" costuma ser um jeito de evitar isso. E há casos em que autorizar é necessário: perdoar ou reduzir imposto, por exemplo, só pode ser feito com lei.</p>
