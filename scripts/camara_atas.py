@@ -154,7 +154,42 @@ def interpretar(cod, bruto):
 FALA = (r"(?:,? (?!que |o qual |a qual |autora? |relatora? )[^,.]{0,40},?)? (?:comentou|falou|disse|afirmou|mencionou|pediu|solicitou|parabenizou|agradeceu|"
         r"questionou|destacou|ressaltou|explicou|registrou|cobrou|lembrou|informou|defendeu|criticou|relatou|"
         r"apresentou|reclamou|denunciou|sugeriu|manifestou|declarou|enfatizou|esclareceu|argumentou|justificou|"
-        r"fez (?!a abertura|a leitura|o encerramento)|usou|ocupou|se manifestou|discursou)")
+        r"contou|cumprimentou|reforcou|concordou|discordou|reiterou|saudou|elogiou|enalteceu|discorreu|perguntou|indagou|"
+        r"citou|pontuou|corroborou|respondeu|iniciou sua|deu boas|desejou|avisou|leu|convidou|expressou|anunciou|relembrou|"
+        r"recordou|abordou|ponderou|dirigiu-se|apontou|alegou|alertou|assegurou|frisou|salientou|reafirmou|complementou|"
+        r"lamentou|considerou|repetiu|observou|contextualizou|rebateu|garantiu|corrigiu|elucidou|finalizou|acrescentou|"
+        r"orientou|retificou|revelou|comemorou|contestou|avaliou|demonstrou|apelou|retomou|voltou a|mandou abraco|deixou um abraco|"
+        r"fez (?!a abertura|a leitura|o encerramento)|usou|ocupou|se manifestou|discursou)\b")
+
+# Outras formas como as atas escrevem o nome (conferido em 25/12/2026)
+OUTRAS_FORMAS = {13: ["sargento melo casal"], 24: ["andre luiz viera"]}
+TRATAMENTO = re.compile(r"^(?:protetora|dra?\.?) ")  # a ata diz "Kátia Franco", a ficha diz "Protetora Kátia Franco"
+
+# Licenças do mandato. Tiago Bonecão: ata de 20/08/2026 (cod 5542), de 20/08 a 01/10/2026.
+LICENCAS = {35: [("2026-08-20", "2026-10-01")]}
+
+
+def periodo_do_mandato(observacao):
+    """Período que a ficha oficial informa para quem já saiu: "exerceu o mandato de 20/08/2026 a 1º/10/2026"."""
+    m = re.search(r"exerceu o mandato de (\d+)º?/(\d+)/(\d{4}) a (\d+)º?/(\d+)/(\d{4})", observacao or "")
+    if not m:
+        return None
+    d1, m1, a1, d2, m2, a2 = map(int, m.groups())
+    return f"{a1}-{m1:02d}-{d1:02d}", f"{a2}-{m2:02d}-{d2:02d}"
+
+
+def mandatos_encerrados():
+    try:
+        vs = json.loads(VEREADORES.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return {v["id"]: p for v in vs if (p := periodo_do_mandato(v.get("observacao")))}
+
+
+def em_exercicio(vid, data, encerrados):
+    if vid in encerrados and not encerrados[vid][0] <= data <= encerrados[vid][1]:
+        return False
+    return not any(a <= data <= z for a, z in LICENCAS.get(vid, []))
 
 
 def nomes_vereadores():
@@ -165,6 +200,7 @@ def nomes_vereadores():
     saida = []
     for v in vs:
         formas = {sem_acento(v.get("nome") or ""), sem_acento(v.get("apelido") or "").replace("-", " ")}
+        formas |= {TRATAMENTO.sub("", f) for f in formas} | set(OUTRAS_FORMAS.get(v["id"], []))
         formas = sorted((f for f in formas if len(f) >= 4), key=len, reverse=True)
         if formas:
             nome = r"(?:" + "|".join(re.escape(f) for f in formas) + r")"
@@ -272,10 +308,13 @@ def gerar_falas(atas, vereadores):
                       key=lambda a: (a["data"], a["cod"]))
     citado, falou, trechos, homen = {}, {}, {}, {}
     temas, exemplos = {}, {}
+    encerrados = mandatos_encerrados()
     for a in reunioes:
         texto = sem_rodape(a["texto"])
         norm, pos = mapa_sem_acento(texto)
         for vid, rx_fala, rx_nome in vereadores:
+            if not em_exercicio(vid, a["data"], encerrados):
+                continue
             if rx_nome.search(norm):
                 citado.setdefault(vid, []).append(a["data"])
             segs = list(falas_na_ata(norm, rx_fala))
@@ -302,8 +341,9 @@ def gerar_falas(atas, vereadores):
                     temas[vid][t] += 1
     resumo, detalhe = {}, {}
     for vid, datas in citado.items():
-        de, ate = min(datas), max(datas)  # período em que aparece nas atas = período no mandato
-        no_periodo = [a for a in reunioes if de <= a["data"] <= ate]
+        # quem já saiu: período da ficha oficial; os demais: da primeira à última ata em que aparecem, sem as licenças
+        de, ate = encerrados.get(vid) or (min(datas), max(datas))
+        no_periodo = [a for a in reunioes if de <= a["data"] <= ate and em_exercicio(vid, a["data"], encerrados)]
         todos = sorted(temas.get(vid, {}).items(), key=lambda x: (-x[1], x[0]))
         top = todos[:TEMAS_POR_VEREADOR]
         resumo[vid] = {"de": de, "ate": ate, "reunioes": len(no_periodo), "falou": len(falou.get(vid, [])),

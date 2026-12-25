@@ -271,6 +271,13 @@ def main():
 
     # vereadores fora da lista atual (suplentes que saíram, ex-vereadores da legislatura)
     lista = [{k: v for k, v in x.items() if not k.startswith("_")} for x in vereadores]
+    # a ficha da Câmara diz "exerceu o mandato de 20/08/2026 a 1º/10/2026": mandato encerrado, fica fora dos rankings
+    for v in lista:
+        m = re.search(r"exerceu o mandato de (\d+)º?/(\d+)/(\d{4}) a (\d+)º?/(\d+)/(\d{4})", v.get("observacao") or "")
+        if m:
+            d1, m1, a1, d2, m2, a2 = map(int, m.groups())
+            v["mandato_de"], v["mandato_ate"] = f"{a1}-{m1:02d}-{d1:02d}", f"{a2}-{m2:02d}-{d2:02d}"
+            v["fora_da_lista"] = True
     for nome, vid in externos.items():
         lista.append({"id": vid, "nome": nome[2:], "apelido": nome[2:], "partido": "",
                       "email_gabinete": "", "telefone_gabinete": "", "ficha": "",

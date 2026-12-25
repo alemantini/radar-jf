@@ -189,7 +189,7 @@ function cracha(v) {
   const sal = v.fora_da_lista ? 0 : subsidioMes(new Date().getFullYear());
   return `<a class="cracha${v.fora_da_lista ? " fora" : ""}" href="#/v/${v.id}">
     <span class="cr-topo">${avatar(v)}
-      <span class="cx"><span class="nome">${esc(v.apelido)}</span><span class="partido">${esc(v.partido || "não está na lista atual da Câmara")}</span>${cargoCurto(v) ? `<span class="cargo">${esc(cargoCurto(v))}</span>` : ""}</span></span>
+      <span class="cx"><span class="nome">${esc(v.apelido)}</span><span class="partido">${esc(v.partido || "não está na lista atual da Câmara")}</span>${cargoCurto(v) ? `<span class="cargo">${esc(cargoCurto(v))}</span>` : ""}${v.mandato_ate ? `<span class="cargo">mandato encerrado (${dataBR(v.mandato_de)} a ${dataBR(v.mandato_ate)})</span>` : ""}</span></span>
     <span class="cr-nums">
       <span><b>${fmt(c.total)}</b>propostas</span>
       ${sal ? `<span><b>${"R$ " + Math.round(sal).toLocaleString("pt-BR")}</b>salário por mês</span>` : ""}
@@ -388,7 +388,7 @@ function pgInicio() {
     <div class="info">Em ordem alfabética. O site não dá nota nem faz ranking: mostra os números para você tirar suas conclusões.</div>
     <input type="search" id="fv" placeholder="Buscar por nome ou partido" autocomplete="off">
     <div class="crachas" id="crachas">${atuais.map(cracha).join("")}</div>
-    ${fora.length ? `<h2>Outros autores nesta legislatura</h2><p class="sub">Apresentaram propostas mas não estão hoje na lista oficial de vereadores (por exemplo, suplentes que já saíram).</p><div class="crachas">${fora.map(cracha).join("")}</div>` : ""}`;
+    ${fora.length ? `<h2>Outros autores nesta legislatura</h2><p class="sub">Apresentaram propostas, mas não exercem mandato hoje (por exemplo, suplentes que já saíram). Ficam fora dos rankings.</p><div class="crachas">${fora.map(cracha).join("")}</div>` : ""}`;
 
   // contador de salário: atualiza a cada segundo (a cada minuto se a pessoa prefere menos movimento)
   clearInterval(_relogio);
@@ -572,6 +572,7 @@ async function pgVereador(id) {
     <div class="cr-topo grande">${avatar(v)}
       <span class="cx"><h1>${esc(v.apelido)}</h1><span class="partido">${esc(v.nome)}${v.partido ? ", " + esc(v.partido) : ""}</span></span></div>
     ${v.observacao ? `<p class="sub">${esc(v.observacao[0].toUpperCase() + v.observacao.slice(1))}</p>` : ""}
+    ${v.mandato_ate ? `<div class="info"><b>Mandato encerrado.</b> ${NOTA_MANDATO[v.id] || ""} Os números desta página são só do período em que exerceu o cargo. Por isso não entra nos rankings, que comparam quem tem pelo menos 6 meses de mandato.</div>` : ""}
     ${FOTOS.has(v.id) ? `<p class="credito">${esc(CREDITO_FOTO)}</p>` : ""}
     <div class="nums">
       <span><b>${fmt(c.total)}</b>propostas</span>
@@ -593,6 +594,7 @@ async function pgVereador(id) {
     ${blocoEleicao(v)}
     <h2>O que propôs até agora</h2>
     ${c.coautoria ? `<p class="sub">${fmt(c.coautoria)} delas foram assinadas junto com outros vereadores.</p>` : ""}
+    <p class="sub">A data de cada proposta é a da tramitação no sistema da Câmara. A assinatura pode ser anterior.</p>
     <div id="grupos"></div>
     <div id="lista"></div>`;
   const grupos = document.getElementById("grupos");
@@ -1737,7 +1739,7 @@ function valorCriterio(v, k) {
 // ---------- Falas nas reuniões (contadas nas atas) ----------
 const ehPresidente = v => /^presidente$/i.test(String(v.mesa || "").trim());
 const falasDe = v => FALAS && FALAS.vereadores ? FALAS.vereadores[v.id] || null : null;
-const NOTA_FALAS = () => `Contamos, nas atas oficiais, as reuniões em que o vereador aparece falando ("o Vereador Fulano comentou, pediu, cobrou..."), desde ${FALAS ? dataBR(FALAS.desde) : ""}. Pedidos de rotina, como licença para sair ou justificar falta, não contam. A conta é feita por computador a partir do texto das atas e pode ter pequenos erros; cada número leva às atas para conferir. Falar muito não é o mesmo que trabalhar bem: a conta não mede a qualidade das falas, o trabalho nas comissões nem o trabalho no gabinete. O presidente conduz as reuniões, e as falas dele como presidente não são registradas com o nome, por isso ele fica fora da comparação.`;
+const NOTA_FALAS = () => `Contamos, nas atas oficiais, as reuniões em que o vereador aparece falando ("o Vereador Fulano comentou, pediu, cobrou..."), desde ${FALAS ? dataBR(FALAS.desde) : ""}. Pedidos de rotina, como licença para sair ou justificar falta, não contam. Reuniões durante uma licença do mandato também não entram na conta. A conta é feita por computador a partir do texto das atas e pode ter pequenos erros; cada número leva às atas para conferir. Falar muito não é o mesmo que trabalhar bem: a conta não mede a qualidade das falas, o trabalho nas comissões nem o trabalho no gabinete. O presidente conduz as reuniões, e as falas dele como presidente não são registradas com o nome, por isso ele fica fora da comparação.`;
 
 const RANKINGS = [
   {id: "geral", t: "Placar geral", d: "Nota de 0 a 10 que junta propostas de lei, fiscalização, pedidos para os bairros, emendas pagas e gabinete econômico. Propostas de lei e fiscalização valem o dobro."},
@@ -1750,9 +1752,20 @@ const RANKINGS = [
   {id: "tribuna", t: "Quem mais fala nas reuniões", d: "Em quantas reuniões da Câmara o vereador falou, do total de reuniões do período em que esteve no mandato. Contado nas atas oficiais."},
   {id: "monte", t: "Monte o seu", d: "Escolha o quanto cada assunto importa para você e veja o seu ranking."},
 ];
+// Informações conferidas à mão sobre quem já saiu (atas e fichas da Câmara, 25/12/2026)
+const NOTA_MANDATO = {
+  47: `Foi vereador substituto de Tiago Bonecão, durante a licença dele (<a href="https://www.camarajf.mg.gov.br/sal/ata.php?cod=5542" target="_blank" rel="noopener">ata da posse</a>). Três projetos dele viraram lei: PL 241/2026 (<a href="https://www.camarajf.mg.gov.br/sal/proposicaon.php?num=163086" target="_blank" rel="noopener">Lei 15.486/2026</a>), PLC 17/2026 (<a href="https://www.camarajf.mg.gov.br/sal/proposicaon.php?num=163062" target="_blank" rel="noopener">Lei Complementar 305/2026</a>) e PL 259/2026, com Letícia Delgado (<a href="https://www.camarajf.mg.gov.br/sal/proposicaon.php?num=163652" target="_blank" rel="noopener">Lei 15.544/2026</a>).`,
+};
+// Regra igual para todos: só entra nos rankings quem exerce o mandato há pelo menos 6 meses
+const MIN_DIAS_RANKING = 180;
+const noRanking = v => {
+  if (v.fora_da_lista) return false;
+  const f = falasDe(v);
+  return !(f && f.de) || (Date.now() - new Date(f.de + "T12:00:00")) / 864e5 >= MIN_DIAS_RANKING;
+};
 const NIVEIS = ["Não conta", "Pouco", "Importante", "Muito"];
 function pgPlacar(arg) {
-  const atuais = RESUMO.vereadores.filter(v => !v.fora_da_lista);
+  const atuais = RESUMO.vereadores.filter(noRanking);
   const custom = /^\d(-\d)+$/.test(arg || "");
   let aba = custom ? "monte" : (RANKINGS.some(r => r.id === arg) ? arg : "geral");
   const pesos = {};
@@ -1779,7 +1792,7 @@ function pgPlacar(arg) {
         <span class="rk-nota">${valor}</span></a>`;
   app.innerHTML = `
     <h1>Ranking dos vereadores</h1>
-    <p class="sub">Escolha o ranking que você quer ver. Todos os vereadores são contados com a mesma regra, a partir de dados oficiais.</p>
+    <p class="sub">Escolha o ranking que você quer ver. Todos os vereadores são contados com a mesma regra, a partir de dados oficiais. Entra quem exerce o mandato há pelo menos 6 meses.</p>
     <div class="chips rk-abas" id="rk-abas">${RANKINGS.map(r => `<a href="javascript:void 0" data-a="${r.id}">${r.t}</a>`).join("")}</div>
     <p class="rk-expl" id="rk-expl"></p>
     <div id="rk-ctrl"></div>
