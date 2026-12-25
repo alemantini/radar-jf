@@ -7,7 +7,7 @@ self.addEventListener("activate", e => e.waitUntil(
 ));
 self.addEventListener("fetch", e => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin || /\.mp4$/.test(new URL(req.url).pathname)) return; // vídeo vai direto, sem guardar cópia
   e.respondWith(
     fetch(req).then(res => {
       if (res.ok) { const c = res.clone(); caches.open(CACHE).then(cache => cache.put(req, c)); }
