@@ -12784,5 +12784,69 @@
 ],
 "id": 149152,
 "data": "2026-12-17"
+},
+"149376": {
+"num": "257",
+"valor": 603142.79,
+"para": [
+[
+"RH",
+"Limpeza Urbana",
+"3.1.90.16",
+5506.69
+],
+[
+"RH",
+"Serviços de Coleta de Resíduos",
+"3.1.90.16",
+20806.0
+],
+[
+"RH",
+"Limpeza Urbana",
+"3.1.90.11",
+558232.93
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.39",
+18597.17
+]
+],
+"de": [
+[
+"RH",
+"Limpeza Urbana",
+"3.1.90.11",
+5506.69
+],
+[
+"RH",
+"Serviços de Coleta de Resíduos",
+"3.1.90.11",
+4058.93
+],
+[
+"RH",
+"Serviços de Coleta de Resíduos",
+"3.1.90.94",
+16747.07
+],
+[
+"RH",
+"Limpeza Urbana",
+"3.1.90.04",
+558232.93
+],
+[
+"Fundação Cultural Alfredo Ferreira Lage",
+"Atividades Administrativas",
+"3.3.90.99",
+18597.17
+]
+],
+"id": 149376,
+"data": "2026-12-24"
 }
 }

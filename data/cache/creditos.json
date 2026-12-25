@@ -32568,5 +32568,48 @@
 "id": 149336,
 "data": "2026-12-23",
 "num": "18.145"
+},
+"149383": {
+"tipo": "suplementar",
+"valor": 2190957.27,
+"para": [
+[
+"RH",
+2150957.27,
+{
+"15": 2150957.27
+}
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+40000.0,
+{
+"16": 40000.0
+}
+]
+],
+"de": [
+[
+"RH",
+2150957.27,
+{
+"09": 313328.92,
+"15": 1837628.35
+}
+],
+[
+"Secretaria de Desenvolvimento Urbano com Participação Popular",
+40000.0,
+{
+"04": 40000.0
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149383,
+"data": "2026-12-24",
+"num": "18.149"
 }
 }
