@@ -11,6 +11,11 @@ Fontes:
     (lido uma vez e guardado em data/cache/creditos.json);
   - Siconfi (Tesouro Nacional), RREO Anexo 02: orçamento inicial x atualizado por área (função).
 
+Cuidados para não contar dinheiro duas vezes:
+  - errata não é decreto novo: ela troca o valor, o tipo ou as linhas do decreto que corrige;
+  - decreto revogado sai da conta (o decreto que revoga diz isso no próprio texto).
+As erratas lidas ficam em data/cache/creditos_erratas.json.
+
 Saída: site/dados/prefeitura/creditos.json
 """
 import argparse
@@ -29,6 +34,7 @@ import requests
 RAIZ = Path(__file__).resolve().parent.parent
 ATOS = RAIZ / "data" / "cache" / "atos"
 CACHE = RAIZ / "data" / "cache" / "creditos.json"
+CACHE_ERR = RAIZ / "data" / "cache" / "creditos_erratas.json"
 SAIDA = RAIZ / "site" / "dados" / "prefeitura" / "creditos.json"
 LINK = "https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id="
 SICONFI = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo"
@@ -114,8 +120,57 @@ def interpretar(texto):
         fontes.append("Empréstimo (operação de crédito)")
     if not fontes and art2:
         fontes.append("Outra fonte")
-    return {"tipo": tipo, "valor": num(m_valor.group(1)) if m_valor else None,
-            "para": destino, "de": origem, "fontes": fontes}
+    d = {"tipo": tipo, "valor": num(m_valor.group(1)) if m_valor else None,
+         "para": destino, "de": origem, "fontes": fontes}
+    revoga = re.findall(r"(?i)(?:revogad[oa]s?|sem efeito)\s+(?:integralmente\s+)?o\s+Decreto\s+n[º°o.]*\s*([\d\.]*\d)", t)
+    if revoga:
+        d["revoga"] = revoga
+    return d
+
+
+ERRATA = re.compile(r"\W*ERRATA D[OE] DECRETO N[º°o.]*\s*([\d\.]*\d)")
+
+
+def interpretar_errata(texto):
+    """O que a errata muda no decreto: só vale o que vem depois de 'Leia-se'."""
+    i = texto.find("Leia-se")
+    novo = texto[i:] if i >= 0 else ""
+    s = sa(novo[:400])
+    d = {}
+    m = re.search(r"no valor de R\$\s?([\d\.]+,\d{2})", novo)
+    abre = re.search(r"abre credito (suplementar|especial|extraordinario)", s)
+    if abre:
+        d["tipo"] = abre.group(1)
+        if m:
+            d["valor"] = num(m.group(1))
+    elif re.search(r"insere no (o )?orcamento", s):
+        d["tipo"] = "nenhum"  # deixou de ser abertura de crédito
+    a1, a2 = re.search(r"Art\. 1", novo), re.search(r"Art\. 2", novo)
+    if "valor" in d and a1 and a2:
+        d["para"], d["de"] = blocos(novo[a1.start():a2.start()]), blocos(novo[a2.start():])
+    return d
+
+
+def valer(cache, lista, erratas):
+    """Decretos que valem hoje: aplica as erratas e tira os revogados. Devolve (lista, cache corrigido, revogados)."""
+    corr = {}
+    for e in sorted(erratas.values(), key=lambda e: (e["data"], e["id"])):
+        if "tipo" in e:
+            corr.setdefault(e["num"], {}).update({k: e[k] for k in ("tipo", "valor", "para", "de") if e.get(k) is not None})
+    revogados = {n for d in cache.values() for n in d.get("revoga", [])}
+    fica, novo = [], {}
+    for a in lista:
+        k = str(a["id"])
+        n = (cache.get(k) or {}).get("num") or (re.search(r"DECRETO N[º°o]\s*([\d\.]+)", a.get("texto") or "") or [None, ""])[1]
+        c = corr.get(n)
+        if n in revogados or (c and c.get("tipo") == "nenhum"):
+            continue
+        fica.append(a)
+        if k in cache:
+            novo[k] = {**cache[k], **c} if c else cache[k]
+            if c and not cache[k].get("de"):
+                novo[k]["de"] = []
+    return fica, novo, revogados
 
 
 # ---------------- coleta ----------------
@@ -124,6 +179,8 @@ def decretos_de_credito():
     for f in sorted(ATOS.glob("20*.json")):
         for a in json.loads(f.read_text(encoding="utf-8")).values():
             t = sa(a.get("texto"))
+            if ERRATA.match(a.get("texto") or ""):
+                continue  # errata corrige um decreto, não é dinheiro novo (ver valer)
             if a.get("tipo") == "Decreto" and re.search(r"(abre|insere|abertura de) credito (suplementar|especial|extraordinario)", t):
                 atos.append(a)
     return sorted(atos, key=lambda a: (a["data"], a["id"]))
@@ -163,6 +220,33 @@ def coletar(minutos, amostra=None):
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
     return cache, lista
+
+
+def coletar_erratas(minutos, cache):
+    erratas = json.loads(CACHE_ERR.read_text(encoding="utf-8")) if CACHE_ERR.exists() else {}
+    nums = {d.get("num") for d in cache.values()}
+    faltam = []
+    for f in sorted(ATOS.glob("20*.json")):
+        for a in json.loads(f.read_text(encoding="utf-8")).values():
+            m = ERRATA.match(a.get("texto") or "")
+            if m and m.group(1) in nums and not erratas.get(str(a["id"]), {}).get("lida"):
+                faltam.append((a, m.group(1)))
+    print(f"Erratas de crédito: {len(erratas)} guardadas, {len(faltam)} a ler")
+    sessao, ini = requests.Session(), time.time()
+    for a, n in faltam:
+        if (time.time() - ini) / 60 > minutos:
+            break
+        try:
+            texto = texto_do_ato(sessao, a["id"])
+        except Exception as e:
+            print("  erro", a["id"], e, file=sys.stderr)
+            break
+        if "Leia-se" not in texto:
+            continue
+        erratas[str(a["id"])] = {"id": a["id"], "data": a["data"], "num": n, "lida": True, **interpretar_errata(texto)}
+        time.sleep(PAUSA)
+    CACHE_ERR.write_text(json.dumps(erratas, ensure_ascii=False, indent=0), encoding="utf-8")
+    return erratas
 
 
 # ---------------- realocações por portaria da Secretaria da Fazenda ----------------
@@ -417,6 +501,9 @@ def main():
     args = ap.parse_args()
     ini = time.time()
     cache, lista = coletar(args.minutos, args.amostra)
+    erratas = coletar_erratas(max(3.0, args.minutos - (time.time() - ini) / 60), cache)
+    lista, cache, revogados = valer(cache, lista, erratas)
+    print(f"Créditos que valem hoje: {len(lista)} decretos (fora os revogados: {', '.join(sorted(revogados)) or 'nenhum'})")
     try:
         realoc = coletar_realocacoes(max(1.0, args.minutos - (time.time() - ini) / 60))
     except Exception as e:  # as portarias são um extra: se falharem, os decretos saem do mesmo jeito

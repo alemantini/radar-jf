@@ -1280,29 +1280,34 @@ async function pgHospitais(ano) {
     <p class="sub fonte-linha">Fontes: arquivos de despesas do ${fonteLink("Portal da Transparência da Prefeitura")} (dados até ${dataBR(D.dados_ate)}), despesas da área da Saúde com hospitais, santas casas, maternidades e institutos de tratamento; e Diário Oficial do Município. Um mesmo hospital pode aparecer duas vezes quando tem mais de um CNPJ.</p>`;
 }
 
-// Quadro do salário de novembro/2026 (PL 4740/2026). Atualizar "situacao" com o resultado da votação; null esconde o quadro.
+// Quadro do limite de 2026 e do atraso do salário de novembro (Lei 15.527/2026). Conferido em 26/12/2026; null esconde o quadro.
 const QUADRO_FOLHA = {
   ano: "2026",
-  situacao: "Na noite de 1º de dezembro, nas três reuniões extraordinárias, a Câmara aprovou a Mensagem 4740/2026 em 1ª, 2ª e 3ª discussão, com uma emenda, e a Mensagem 4742/2026 nas três discussões, segundo as pautas oficiais (reuniões 5197, 5194 e 5195). O texto da emenda e o placar ainda não foram publicados. Pelo rito, os projetos seguem para a redação final e a sanção da prefeita. Antes da votação, a Câmara negou em nota ser responsável pelo atraso: disse que o projeto amplia o limite de suplementação de 20% para 30% (cerca de R$ 476 milhões a mais), não trata da folha e chegou sem pedido de urgência (Acessa.com, 01/12). Até a noite de 1º/12, a Prefeitura não tinha informado a nova data de pagamento dos salários",
-  ultimo_decreto: ["18.091", "2026-11-30"],
+  despesa: 4766374160.17,  // despesa total do art. 1º da Lei 15.300/2025: é sobre ela que a lei calcula o limite
+  limite_antigo: 20, limite: 30,
+  loa: "https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id=138060",
+  lei: "https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id=148551",
   pauta30: "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5192",
   pauta01: "https://www.camarajf.mg.gov.br/sal/ordemdodia.php?cod=5195",
-  fontes: [["https://www.pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=90093", "nota da Prefeitura, 01/12"], ["https://www.acessa.com/cidade/2026/12/345284-camara-nega-relacao-entre-projeto-orcamentario-e-atraso-nos-salarios-dos-servidores-de-juiz-de-fora.html", "resposta da Câmara (Acessa.com, 01/12)"], ["https://tribunademinas.com.br/noticias/cidade/01-12-2026/prefeitura-de-juiz-de-fora-diz-que-salarios-de-servidores-nao-serao-pagos-nesta-terca.html", "Tribuna de Minas, 01/12"], ["https://folhajf.com.br/prefeitura-juiz-de-fora-atraso-salario-servidores/", "Folha JF, 01/12"]],
+  fontes: [["https://www.pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=90093", "nota da Prefeitura, 01/12"], ["https://www.acessa.com/cidade/2026/12/345284-camara-nega-relacao-entre-projeto-orcamentario-e-atraso-nos-salarios-dos-servidores-de-juiz-de-fora.html", "resposta da Câmara (Acessa.com, 01/12)"], ["https://tribunademinas.com.br/noticias/politica/02-12-2026/apos-impasse-camara-aprova-projetos-e-pjf-realiza-pagamento-de-servidores.html", "pagamento feito em 02/12 (Tribuna de Minas)"]],
 };
 
-function quadroFolha(A, O, ano) {
+function quadroFolha(A, ano, D) {
   const Q = QUADRO_FOLHA;
-  if (!Q || ano !== Q.ano || !A.por_tipo || !A.por_tipo.suplementar || !O || !O.total || !O.total.ini) return "";
-  const sup = A.por_tipo.suplementar[1], ini = O.total.ini, pct = 100 * sup / ini;
-  const pctTx = pct.toLocaleString("pt-BR", {maximumFractionDigits: 1});
+  if (!Q || ano !== Q.ano || !A.por_tipo || !A.por_tipo.suplementar) return "";
+  const sup = A.por_tipo.suplementar[1], pct = 100 * sup / Q.despesa;
+  const n1 = v => v.toLocaleString("pt-BR", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const ult = (D.recentes || []).filter(x => x.tipo === "suplementar" && x.d.startsWith(ano)).sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id)[0];
+  const fora = (u, x) => `<a href="${u}" target="_blank" rel="noopener">${x}</a>`;
   return `
     <div class="aviso-forte" style="margin:16px 0">
-      <h2 style="margin-top:0">Por que o salário de novembro dos servidores atrasou</h2>
-      <p>A Prefeitura não pagou os salários de novembro no dia 1º de dezembro, como previsto, e disse em nota que o pagamento "depende de votação a ser realizada pela Câmara Municipal". O que está em votação é a <b>Mensagem do Executivo 4740/2026</b>, que muda o percentual do art. 4º, inciso II, da Lei do Orçamento de 2026 (Lei nº 15.300/2025). É esse inciso que autoriza a prefeita a reforçar despesas por decreto (crédito suplementar): todos os decretos de suplementação de 2026 citam esse artigo. Segundo a imprensa, a proposta sobe o limite de 20% para 30%. Junto veio a <b>Mensagem 4742/2026</b>, que muda o art. 23 da Lei de Diretrizes Orçamentárias de 2026, artigo usado pela Secretaria da Fazenda para remanejar dinheiro por portaria.</p>
-      <p><b>Quanto do limite já foi usado.</b> Pela conta do Radar, em ${ano} a Prefeitura abriu ${reais(sup)} em créditos suplementares, o equivalente a <b>${pctTx}%</b> do orçamento aprovado no início do ano (${reais(ini)}). O último decreto de suplementação publicado no Diário Oficial foi o ${esc(Q.ultimo_decreto[0])}, de ${dataBR(Q.ultimo_decreto[1])}. Esta é uma estimativa: a lei define exatamente o que entra na conta do limite, e o Radar soma todos os decretos de crédito suplementar do ano.</p>
-      <p><b>Na Câmara.</b> Os dois projetos estavam na <a href="${Q.pauta30}" target="_blank" rel="noopener">pauta de 30 de novembro</a>, em 1ª discussão, e o vereador Luiz Otávio Fernandes Coelho (Pardal) pediu vista. A aprovação exige maioria absoluta com a presença de dois terços dos vereadores. ${esc(Q.situacao)} (<a href="${Q.pauta01}" target="_blank" rel="noopener">pauta</a>)</p>
+      <h2 style="margin-top:0">Quanto a prefeita já mudou por decreto</h2>
+      <p>A lei do orçamento deixa a prefeita reforçar despesas por decreto, até um limite. Em 2026 ele era de ${Q.limite_antigo}% da despesa total (${fora(Q.loa, "Lei 15.300/2025")}, art. 4º). Em 1º de dezembro, subiu para ${Q.limite}% (${fora(Q.lei, "Lei 15.527/2026")}).</p>
+      <p><b>Pela conta do Radar, já foram usados cerca de ${n1(pct)}%</b>: ${reais(sup)} em créditos suplementares, de uma despesa total de ${reais(Q.despesa)}.${ult ? ` O último decreto é o ${esc(ult.num)}, de ${dataBR(ult.d)}.` : ""} É uma estimativa: a lei tira algumas mudanças dessa conta, e o Radar soma todas.</p>
+      <p><b>O aumento do limite tem regras.</b> Os 10 pontos a mais só podem ir para salários e encargos, educação, saúde, assistência social, reconstrução da cidade, defesa civil, limpeza urbana, decisões da Justiça, emendas parlamentares e subsídio do ônibus. A lei também proíbe usar essa folga para tirar dinheiro da previdência dos servidores e gastar em outra coisa.</p>
+      <p><b>O atraso dos salários de novembro.</b> A Prefeitura não pagou no dia 1º de dezembro e disse que dependia dessa votação. A Câmara negou ser responsável pelo atraso e disse que o projeto não tratava da folha. O tema estava na ${fora(Q.pauta30, "pauta de 30 de novembro")}, foi aprovado na noite de ${fora(Q.pauta01, "1º de dezembro")} e os salários foram pagos no dia 2.</p>
       <p><b>O alerta já tinha sido feito.</b> Em 22 de outubro e 17 de novembro, pedidos de informação da vereadora <a href="#/v/42">Roberta Lopes (PL)</a>, aprovados na Câmara, perguntaram à Prefeitura se havia dinheiro para a folha até dezembro e para o 13º, por causa dos decretos que, em pouco mais de um mês, retiraram R$ 88,4 milhões das dotações que pagam os salários da Saúde. Em 28 de outubro, o Decreto nº 18.051 proibiu novas despesas não obrigatórias para ajustar os gastos ao dinheiro em caixa.</p>
-      <p class="sub" style="margin-bottom:0">Fontes: pautas oficiais da Câmara, decretos do Diário Oficial do Município lidos pelo Radar e ${Q.fontes.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(", ")}.</p>
+      <p class="sub" style="margin-bottom:0">Fontes: leis e decretos do Diário Oficial, pautas da Câmara e ${Q.fontes.map(([u, x]) => fora(u, esc(x))).join(", ")}.</p>
     </div>`;
 }
 
@@ -1758,7 +1763,7 @@ async function pgCreditos(ano) {
   app.innerHTML = `
     <h1>Orçamento que muda de lugar</h1>
     <p class="sub">O orçamento é aprovado pela Câmara no fim do ano anterior, mas muda durante o ano. Por decreto, a prefeita coloca dinheiro em uma área e, quase sempre, tira de outra. A Lei do Orçamento já autoriza parte dessas mudanças; elas são legais, mas mostram como as prioridades mudam no caminho.</p>
-    ${quadroFolha(A, O, ano)}
+    ${quadroFolha(A, ano, D)}
     <div class="anos">${anos.map(a => `<button class="${a === ano ? "on" : ""}" onclick="location.hash='#/prefeitura/creditos/${a}'">${a}</button>`).join("")}</div>
     <div class="faixa-nums">
       <div><b>${reais(A.valor)}</b><span>mexidos por ${fmt(A.n)} decretos em ${ano}</span></div>
@@ -1788,7 +1793,7 @@ async function pgCreditos(ano) {
       ${x.de.length ? `<p><b>De:</b> ${x.de.map(([n, v]) => `${esc(n)} (${reais(v)})`).join("; ")}</p>` : ""}
       ${x.fontes && x.fontes.length ? `<small class="sub">Fonte do dinheiro: ${esc(x.fontes.join(", ").toLowerCase())}</small>` : ""}
       <div class="ag-bt"><a href="${D.link_ato}${x.id}" target="_blank" rel="noopener">ver no Diário Oficial</a></div></div>`).join("")}
-    <p class="sub fonte-linha">Fontes: decretos publicados no Diário Oficial do Município (${fmt(D.decretos_lidos)} de ${fmt(D.decretos_total)} já lidos por inteiro) e Tesouro Nacional (Siconfi), Relatório Resumido da Execução Orçamentária, Anexo 2. Atualizado em ${esc(D.atualizado)}.</p>`;
+    <p class="sub fonte-linha">Fontes: decretos publicados no Diário Oficial do Município (${fmt(D.decretos_lidos)} de ${fmt(D.decretos_total)} já lidos por inteiro), já com as erratas aplicadas e sem os decretos revogados, e Tesouro Nacional (Siconfi), Relatório Resumido da Execução Orçamentária, Anexo 2. Atualizado em ${esc(D.atualizado)}.</p>`;
 }
 
 async function pgAditivos(aba) {

@@ -58,7 +58,7 @@ function pgLeis() {
     <h1>Lei que não manda em nada</h1>
     <p>Juiz de Fora aprova muita lei. Mas quantas obrigam alguém a fazer alguma coisa? O Radar foi ler. Aqui a gente avalia a lei, não o vereador.</p>
   </div>
-  <p class="sub">Conferido em 25/12/2026, nos textos publicados pela Câmara e no Diário Oficial da Prefeitura.</p>
+  <p class="sub">Conferido em 26/12/2026, nos textos publicados pela Câmara e no Diário Oficial da Prefeitura.</p>
 
   <div class="faixa-nums">
     <div><b>451 leis</b><span>nasceram de projetos apresentados em 2025 e 2026</span></div>
@@ -111,8 +111,8 @@ function pgLeis() {
   <h3>Mudou o orçamento? Tem que explicar</h3>
   <p>Durante o ano, a prefeita pode reforçar o dinheiro de uma área por decreto. O nome disso é crédito suplementar. Muitas vezes, o dinheiro sai de outra área.</p>
   <p><b>O que a lei pede:</b> desde 23/10/2026, junto com o decreto, o Diário Oficial tem que explicar o motivo, o que acontece com a área que perdeu dinheiro e quanto do limite do ano já foi usado.</p>
-  <div class="le-placar"><b>0 de 73</b><span>decretos trazem a explicação que a ${lei(15507).replace("<a ", '<a style="color:#fff" ')} manda publicar</span><small>Publicados de 24/10 a 24/12/2026. Somam R$ 302,9 milhões.</small></div>
-  <p><b>Como conferimos:</b> lemos os 73 decretos inteiros. Para ver se a explicação saiu em separado, lemos também tudo o que foi publicado em seis edições do Diário (24 e 29/10, 11/11, 2, 17 e 24/12), 311 publicações. Não encontramos. Os três maiores: ${ato(147433, "decreto 18.054, R$ 36,5 milhões")}, ${ato(147820, "decreto 18.074, R$ 24,9 milhões")} e ${ato(147431, "decreto 18.053, R$ 20,3 milhões")}.</p>
+  <div class="le-placar"><b>0 de 72</b><span>decretos trazem a explicação que a ${lei(15507).replace("<a ", '<a style="color:#fff" ')} manda publicar</span><small>Publicados de 24/10 a 24/12/2026. Somam R$ 288,8 milhões.</small></div>
+  <p><b>Como conferimos:</b> lemos os 72 decretos inteiros. Outro, o 18.093, foi publicado e cancelado no mesmo dia, e ficou fora da conta. Para ver se a explicação saiu em separado, lemos também tudo o que foi publicado em seis edições do Diário (24 e 29/10, 11/11, 2, 17 e 24/12), 311 publicações. Não encontramos. Os três maiores: ${ato(147433, "decreto 18.054, R$ 36,5 milhões")}, ${ato(147820, "decreto 18.074, R$ 24,9 milhões")} e ${ato(147431, "decreto 18.053, R$ 20,3 milhões")}.</p>
   <p><b>O que a Prefeitura diz:</b> a prefeita vetou o projeto. Nas ${ato(146391, "razões do veto")}, ela afirma que a regra é inconstitucional, porque o orçamento é tarefa da Prefeitura, e que cumprir exigiria mudanças caras nos sistemas. A Câmara derrubou o veto e a lei passou a valer. Até 25/12/2026, a página da lei não mostrava ação na Justiça contra ela.</p>
   <div class="info">Mudar o orçamento por decreto é permitido e comum. O ponto aqui é só a explicação. Outros 7 decretos do período, de crédito extraordinário (usado em urgências), ficaram fora da conta, porque a lei não fala deles. Veja também <a href="#/prefeitura/creditos">o dinheiro que muda de lugar</a>.</div>
   <h3>Três prazos que venceram</h3>
@@ -133,7 +133,7 @@ function pgLeis() {
     <p><b>As 451 leis:</b> são os projetos de lei de 2025 e 2026 que aparecem no site da Câmara como "Transformado em Norma Jurídica".</p>
     <p><b>A divisão por tipo:</b> foi feita por computador, pelo resumo oficial de cada lei. Pode variar um pouco.</p>
     <p><b>As 89 leis:</b> o texto completo de cada uma foi baixado do site da Câmara e pesquisado por palavras. As leis citadas nesta página foram lidas. Das 89, 41 foram assinadas pela prefeita, 28 viraram lei porque ela não respondeu no prazo (sanção tácita) e 20 porque a Câmara derrubou o veto.</p>
-    <p><b>Os decretos:</b> procuramos em todos os numerados de 17.000 a 18.141, pelo título e pelo começo do texto.</p>
+    <p><b>Os decretos:</b> procuramos em todos os numerados de 17.000 a 18.149, pelo título e pelo começo do texto.</p>
     <p><b>Os projetos de "Ainda dá tempo":</b> texto e andamento lidos no site da Câmara em 25/12/2026. "Pronto para votação" é o que a Câmara chama de "concluso para a Ordem do Dia".</p>
   </details>
   <p class="sub fonte-linha">"Não encontramos" quer dizer só isso. Se você souber de algo que faltou, <a href="mailto:radarjflandia@gmail.com?subject=Lei%20que%20n%C3%A3o%20manda%20em%20nada">avise aqui</a> que a gente corrige.</p>`;

@@ -142,12 +142,21 @@ def gerar_chuvas(empenhos, atos):
         if x["e"] > 0 and (x["d"] < it["d"] or not it["h"]):
             it["d"], it["h"] = x["d"], x["h"] or it["h"]
     # atos: decretos de emergência e calamidade, comitê, isenções e créditos extraordinários
+    # errata não é crédito novo, e pode mudar o tipo do decreto que corrige (cache de prefeitura_creditos.py)
+    try:
+        arq = Path(__file__).resolve().parent.parent / "data" / "cache" / "creditos_erratas.json"
+        deixou = {e["num"] for e in json.loads(arq.read_text(encoding="utf-8")).values() if e.get("tipo") in ("nenhum", "suplementar", "especial")}
+    except (OSError, ValueError):
+        deixou = set()
     marcos, creditos = [], []
     for a in atos:
         t = sa(a.get("texto"))
         if a["data"] < "2025-12-01":
             continue
         if "credito extraordinario" in t:
+            n = re.search(r"decreto n\D{0,3}([\d.]*\d)", t)
+            if t.strip().startswith("errata") or (n and n.group(1) in deixou):
+                continue
             creditos.append(ato_curto(a))
         elif a["tipo"] in ("Decreto", "Lei") and re.search(r"calamidade|situacao de emergencia|chuvas|enchentes|luto oficial", t):
             marcos.append(ato_curto(a))
