@@ -9,6 +9,11 @@ Fonte: data/cache/atos/ (resumos dos atos do Diário Oficial, de prefeitura_atos
 traz o número do contrato com o número do aditivo (01.2014.236/14 = 14º aditivo do contrato
 01.2014.236), as partes, o objeto e, às vezes, o valor.
 
+Cuidados:
+  - cada autarquia ou fundação numera os próprios contratos: o 01.2024.001 do Demlurb não é o 01.2024.001 do
+    Procon. Por isso o contrato é identificado pela entidade e pelo número;
+  - errata não é aditivo novo: ela corrige um extrato já publicado.
+
 Saída: site/dados/prefeitura/aditivos.json
 """
 import datetime as dt
@@ -67,6 +72,22 @@ def ler():
     return sorted(atos, key=lambda a: (a["data"], a["id"]))
 
 
+ENTIDADES = ("DEMLURB", "PROCON", "JFPREV", "MAPRO", "FUNALFA", "CESAMA", "EMPAV", "EMCASA", "PAS-JF")
+ORDINAIS = {"primeiro": 1, "segundo": 2, "terceiro": 3, "quarto": 4, "quinto": 5, "sexto": 6, "setimo": 7, "oitavo": 8, "nono": 9,
+            "decimo": 10, "decimo primeiro": 11, "decimo segundo": 12, "decimo terceiro": 13, "decimo quarto": 14, "decimo quinto": 15}
+
+
+def entidade(texto, fim):
+    """Quem numerou o contrato: autarquia ou fundação com numeração própria, ou "" para a administração direta."""
+    depois = re.match(r"\s*[-–]\s*([A-ZÀ-Ú][A-ZÀ-Ú\-/]+)", texto[fim:fim + 30])
+    if depois:
+        for e in ENTIDADES:
+            if e in depois.group(1):
+                return e
+    antes = re.split(r"\s[–-]\s", texto, maxsplit=1)[0].strip()
+    return next((e for e in ENTIDADES if antes in (e, e + "/JF", e + "-JF", "SRH/" + e)), "")
+
+
 def interpretar(a):
     t = re.sub(r"\s+", " ", a.get("texto") or "")
     m = re.search(r"CONTRATO N[.º°o\s]*([\d]{2}\.\d{4}\.\d{3,4})(?:/(\d{1,3}))?", t, re.I)
@@ -78,19 +99,60 @@ def interpretar(a):
     v = re.search(r"VALOR(?: GLOBAL)?(?: ANUAL)?(?: ESTIMADO)?(?: TOTAL)?(?: DO ADITIVO)?:\s*R\$\s*([\d\.]+,\d{2})", t, re.I)
     vm = re.search(r"VALOR MENSAL:\s*R\$\s*([\d\.]+,\d{2})", t, re.I)
     objeto = obj.group(1).strip() if obj else ""
-    return {"id": a["id"], "d": a["data"], "contrato": m.group(1), "seq": int(m.group(2)) if m.group(2) else None,
+    ordem = re.search(r"((?:decimo )?[a-z]+) termo aditivo", sa(t[:200]))
+    seq = int(m.group(2)) if m.group(2) else ORDINAIS.get(ordem.group(1)) or ORDINAIS.get(ordem.group(1).split()[-1]) if ordem else None
+    proc = re.search(r"(?:PROCESSO|Eletr[oô]nico)[^\d]{0,45}([\d\.]+/\d{2,4})", t, re.I)
+    return {"id": a["id"], "d": a["data"], "contrato": m.group(1), "ent": entidade(t, m.end()), "seq": seq,
+            "errata": bool(re.search(r"\berrata\b", t[:200], re.I)), "proc": re.sub(r"\D", "", proc.group(1))[:-2] if proc else "",
             "ano_contrato": int(m.group(1).split(".")[1]), "orgao": orgao, "empresa": empresa_ou_pessoa((emp.group(1).strip() if emp else "")[:90]),
             "objeto": objeto[:200], "tipos": tipo_aditivo(objeto or t),
             "valor": num(v.group(1)) if v else None, "mensal": num(vm.group(1)) if vm else None}
 
 
+def dias(a, b):
+    return abs((dt.date.fromisoformat(a) - dt.date.fromisoformat(b)).days)
+
+
+def sem_repeticao(itens):
+    """Tira as erratas (corrigem um extrato que já está na lista) e a republicação do mesmo aditivo em poucos dias."""
+    fica = [x for x in itens if not x["errata"]]
+    for e in (x for x in itens if x["errata"]):
+        cands = [x for x in fica if x["ent"] == e["ent"] and x["contrato"] == e["contrato"] and x["d"] <= e["d"]]
+        mesmo = [x for x in cands if x["seq"] == e["seq"] or e["seq"] is None]
+        perto = [x for x in cands if dias(x["d"], e["d"]) <= 35]  # a errata pode corrigir o próprio número do aditivo
+        if mesmo:
+            continue
+        if perto:
+            perto[-1]["seq"] = e["seq"]
+        else:
+            fica.append(e)
+    fica.sort(key=lambda x: (x["d"], x["id"]))
+    saida = []
+    for x in fica:
+        rep = next((y for y in saida if x["seq"] and (y["ent"], y["contrato"], y["seq"]) == (x["ent"], x["contrato"], x["seq"]) and dias(x["d"], y["d"]) <= 5), None)
+        if rep:
+            saida.remove(rep)
+        saida.append(x)
+    return saida
+
+
+def por_empresa(itens):
+    """Junta as grafias da mesma empresa (maiúsculas, acentos, Ltda., ME) e mostra a mais usada."""
+    grafias = defaultdict(Counter)
+    for x in itens:
+        if x["empresa"] and not x["empresa"].startswith("Pessoa física"):
+            chave = re.sub(r"[^a-z0-9]+", " ", sa(x["empresa"])).strip()
+            grafias[re.sub(r"( (ltda|me|epp|eireli|s a))+$", "", chave)][x["empresa"]] += 1
+    return sorted(([g.most_common(1)[0][0], sum(g.values())] for g in grafias.values()), key=lambda x: -x[1])[:20]
+
+
 def main():
-    itens = [x for x in (interpretar(a) for a in ler()) if x]
+    itens = sem_repeticao([x for x in (interpretar(a) for a in ler()) if x])
     por_contrato = defaultdict(list)
     for x in itens:
-        por_contrato[x["contrato"]].append(x)
+        por_contrato[(x["ent"], x["contrato"])].append(x)
     contratos = []
-    for c, xs in por_contrato.items():
+    for (_, c), xs in por_contrato.items():
         xs.sort(key=lambda x: (x["d"], x["seq"] or 0))
         ult = xs[-1]
         seqs = [x["seq"] for x in xs if x["seq"]]
@@ -112,7 +174,7 @@ def main():
         "quantitativos": sorted(({k: x[k] for k in ("id", "d", "contrato", "seq", "empresa", "orgao", "objeto", "valor")}
                                  for x in itens if "Acréscimo ou supressão de quantidade" in x["tipos"]),
                                 key=lambda x: x["d"], reverse=True)[:60],
-        "por_empresa": [[e, n] for e, n in Counter(x["empresa"] for x in itens if x["empresa"] and not x["empresa"].startswith("Pessoa física")).most_common(20)],
+        "por_empresa": por_empresa(itens),
     }
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

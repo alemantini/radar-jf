@@ -158,7 +158,7 @@ def gerar_chuvas(empenhos, atos):
             if t.strip().startswith("errata") or (n and n.group(1) in deixou):
                 continue
             creditos.append(ato_curto(a))
-        elif a["tipo"] in ("Decreto", "Lei") and re.search(r"calamidade|situacao de emergencia|chuvas|enchentes|luto oficial", t):
+        elif a["tipo"] in ("Decreto", "Lei") and not t.strip().startswith("errata") and re.search(r"calamidade|situacao de emergencia|chuvas|enchentes|luto oficial", t):
             marcos.append(ato_curto(a))
     tot_cred = sum(c["v"] or 0 for c in creditos)
     saida = {
