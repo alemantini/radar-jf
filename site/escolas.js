@@ -10,6 +10,9 @@ const ES_ETAPA = {
   en: {t: "Enem 2025", s: "3º ano do médio", ind: "Enem"},
 };
 const esNota = x => x.toLocaleString("pt-BR", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const esPt = x => (x > 0 ? "+" : "") + x.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+// as duas partes da mudança do Ideb: prova e aprovação (max = valor que enche a barra)
+const esPartes = (da, dp, max) => `<div class="es-pt">${[["prova", dp], ["aprovação", da]].map(([t, v]) => `<div class="${v < 0 ? "neg" : t === "prova" ? "prova" : "aprov"}"><small>${t}</small><span><i style="width:${Math.max(1.5, Math.min(100, Math.abs(v) / max * 100)).toFixed(1)}%"></i></span><b>${esPt(v)}</b></div>`).join("")}</div>`;
 // notas iguais ficam na mesma posição
 function esPosicoes(lista, valor) {
   const o = [...lista].sort((a, b) => valor(b) - valor(a) || a.n.localeCompare(b.n, "pt-BR"));
@@ -42,6 +45,7 @@ async function pgEscolas(aba) {
   const nd = k => M.filter(x => x[k] && x[k].st === "nd").length;
   const subiram = k => nota(M, k).filter(x => x[k].i23 != null).map(x => [Math.round((x[k].i25 - x[k].i23) * 10) / 10, x]).sort((a, b) => b[0] - a[0] || a[1].n.localeCompare(b[1].n, "pt-BR"));
   const sAi = subiram("ai"), corte = sAi[4] ? sAi[4][0] : 0, top = sAi.filter(([d]) => d >= corte && d > 0);
+  const subiuAi = nota(M, "ai").map(x => x.ai).filter(e => e.i23 != null && e.i25 > e.i23), pelaProva = subiuAi.filter(e => e.dp > e.da).length, provaCaiu = subiuAi.filter(e => e.dp < 0).length;
   const abas = [["", "municipal", "Escolas municipais", "da Prefeitura"], ["/estaduais", "publica", "Estaduais e federais", "públicas"], ["/particulares", "particular", "Particulares", "só ensino médio"]];
 
   app.innerHTML = `<div class="es">
@@ -85,11 +89,15 @@ async function pgEscolas(aba) {
     .es-mais{display:block;width:100%;font:inherit;font-weight:700;color:var(--es-noite);background:var(--es-sol);border:0;border-radius:14px;padding:14px;margin:14px 0;cursor:pointer;min-height:50px}
     .es-sem{background:var(--calcada);border-radius:16px;padding:12px 16px;margin:14px 0}.es-sem summary{font-weight:700;cursor:pointer;min-height:32px}.es-sem li{margin:8px 0;line-height:1.3}.es-sem li small{display:block;color:var(--apoio);font-size:14px}.es-sem ul{list-style:none;padding:0;margin:8px 0 0}
     .es-sobe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:14px 0}.es-sobe em{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;color:#0b5a3e;line-height:1.1}
-    .es-sobe span{grid-column:1/-1;position:relative;height:14px;border-radius:7px;background:var(--calcada)}.es-sobe i{position:absolute;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#9ed8bf,#14895f)}.es-sobe small{grid-column:1/-1;color:var(--apoio);font-size:14px}
+    .es-sobe>small{grid-column:1/-1;color:var(--apoio);font-size:14px}
+    .es-pt div{display:grid;grid-template-columns:76px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:5px 0}.es-pt small{font-size:14px;color:var(--tinta)}.es-pt span{height:12px;border-radius:6px;background:rgba(11,37,69,.09);overflow:hidden}.es-pt i{display:block;height:100%;border-radius:6px;background:#14895f}.es-pt .aprov i{background:#e9b400}.es-pt .neg i{background:#c9353b}.es-pt b{font-family:"Barlow Condensed",sans-serif;font-size:19px;text-align:right;color:var(--es-noite)}.es-pt .neg b{color:#a32227}
+    .es-pq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.es-pq>div{background:#fff;border:1px solid #d9e6f2;border-radius:18px;padding:16px}.es-pq h3{margin:0 0 4px;font-size:18px}.es-pq h4{margin:14px 0 4px;font-size:15px;font-weight:700}.es-pq h4 em{font-style:normal;font-weight:500;color:var(--apoio)}.es-pq p{margin:8px 0 0;font-size:15px;line-height:1.4}
+    .es-placar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.es-placar div{background:var(--es-ceu);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.3}.es-placar b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:36px;line-height:1;color:var(--es-noite)}
+    .es-d .es-pt{grid-column:1/-1}.es-d .es-pt div{background:none;padding:0;border-radius:0;font-size:inherit}.es-d .es-pt div b{display:block;font-size:19px}.es-sobe .es-pt{grid-column:1/-1}
     .es-falta{background:#fff1f0;border-radius:20px;padding:20px;margin:30px 0}.es-falta h2{margin:0 0 6px}.es-falta .g{display:flex;gap:14px;align-items:center}.es-falta .g strong{font-family:"Barlow Condensed",sans-serif;font-size:76px;line-height:.85;color:#c9353b}.es-falta p{margin:10px 0 0}
     .es-perg{counter-reset:q;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.es-perg li{background:var(--es-noite);color:#fff;border-radius:18px 18px 18px 4px;padding:16px;font-size:16px;line-height:1.35}
     .es-cuida{border-radius:18px;background:var(--verde-claro);padding:16px 18px;margin:18px 0}
-    @media (max-width:600px){.es-duo,.es-perg{grid-template-columns:1fr}.es-abas{grid-template-columns:1fr 1fr}.es-abas a.princ{grid-column:1/-1}.es-pod{grid-template-columns:1fr 1fr}.es-pod button.p1:first-child{grid-column:1/-1;min-height:0}}
+    @media (max-width:600px){.es-duo,.es-perg,.es-pq{grid-template-columns:1fr}.es-placar{grid-template-columns:1fr}.es-placar div{display:flex;gap:12px;align-items:center}.es-placar b{min-width:42px}.es-abas{grid-template-columns:1fr 1fr}.es-abas a.princ{grid-column:1/-1}.es-pod{grid-template-columns:1fr 1fr}.es-pod button.p1:first-child{grid-column:1/-1;min-height:0}}
     @media (prefers-reduced-motion:no-preference){.es-sol{animation:es-sobe 1s ease-out both}@keyframes es-sobe{from{transform:translateY(26px);opacity:0}}}
   </style>
   <div class="es-hero"><h1>Ranking das escolas de Juiz de Fora</h1>
@@ -102,6 +110,10 @@ async function pgEscolas(aba) {
   <div class="es-duo">${["ai", "af"].map(k => `<div class="es-cmp"><h3>${ES_ETAPA[k].t}</h3>${[["", "JF em 2023", D.rede_municipal[k][0]], ["jf", "JF em 2025", D.rede_municipal[k][1]], ["br", "Brasil 2025", D.publica_brasil[k]]].map(([c, t, v]) => `<div class="${c}">${t}<span><i style="width:${v * 10}%"></i></span><b>${esNota(v)}</b></div>`).join("")}</div>`).join("")}</div>
   <p class="sub" style="margin-top:8px">JF é a rede municipal. Brasil é a média de todas as escolas públicas do país.</p>
   <div class="es-oque"><strong>Ideb</strong><span>É a nota oficial do Governo Federal, de 0 a 10. Junta a prova de português e matemática com quantos alunos passaram de ano.</span></div>
+  <h2>O que fez a nota subir?</h2>
+  <p>O Ideb sobe de dois jeitos: quando os alunos <b>vão melhor na prova</b> ou quando <b>mais alunos passam de ano</b>. O Radar separou quanto veio de cada um.</p>
+  <div class="es-pq">${[["ai", "Desde 2023, a melhora veio principalmente da prova. Mas, em relação a 2019, a prova só voltou ao nível de antes da pandemia: o ganho veio quase todo da aprovação."], ["af", "Desde 2023, metade veio da prova e metade da aprovação. Em relação a 2019, a nota da prova ainda está menor. O Ideb só ficou maior porque mais alunos passam de ano."]].map(([k, t]) => `<div><h3>${ES_ETAPA[k].t}</h3>${["2023", "2019"].map(a => { const e = D.partes_rede[k][a]; return `<h4>Desde ${a} <em>aprovação: de ${esNota(e.ap[0])}% para ${esNota(e.ap[1])}%</em></h4>${esPartes(e.da, e.dp, .4)}`; }).join("")}<p>${t}</p></div>`).join("")}</div>
+  <div class="info"><b>Passar mais alunos é ruim?</b> Não necessariamente. Pode ser reforço, recuperação ou menos abandono. O dado mostra de onde veio o ponto, não o motivo. Por isso vale perguntar: os alunos que passaram estão aprendendo?</div>
 ` : rede === "particular" ? `
   <div class="aviso"><b>Aqui a nota é outra.</b> Nenhuma escola particular da cidade tem Ideb próprio divulgado, porque a prova federal só é aplicada em uma amostra delas. Por isso usamos a média do Enem, que só vale para o ensino médio. Não dá para comparar com o Ideb das municipais.</div>
   <p class="sub">Das ${D.particulares_medio} particulares com ensino médio em 2025, ${daRede.filter(x => x.en).length} tiveram pelo menos 10 alunos com nota nas cinco provas. As outras não entram na lista. Para o ensino fundamental particular, não encontramos nota oficial por escola.</p>` : `
@@ -109,9 +121,10 @@ async function pgEscolas(aba) {
   <div class="es-et" role="group" aria-label="Etapa">${etapas.length > 1 ? etapas.map(k => `<button type="button" data-k="${k}">${ES_ETAPA[k].t}</button>`).join("") : ""}</div>
   <div id="es-lista" style="scroll-margin-top:240px"></div>
   ${rede === "municipal" ? `
-  <h2>Quem mais subiu do 1º ao 5º ano</h2>
-  <p class="sub">Diferença entre o Ideb de 2023 e o de 2025, nas ${sAi.length} escolas municipais que têm as duas notas.</p>
-  ${top.map(([d, x]) => `<div class="es-sobe"><b>${esc(x.n)}</b><em>+${esNota(d)}</em><span><i style="left:${x.ai.i23 * 10}%;width:${d * 10}%"></i></span><small>${x.b ? esc(x.b) + ". " : ""}De ${esNota(x.ai.i23)} para ${esNota(x.ai.i25)}</small></div>`).join("")}
+  <h2>Quem mais subiu do 1º ao 5º ano, e por quê</h2>
+  <p class="sub">Compara o Ideb de 2023 e o de 2025, nas ${sAi.length} escolas municipais que têm as duas notas.</p>
+  <div class="es-placar"><div><b>${pelaProva}</b><span>escolas subiram mais pela prova</span></div><div><b>${subiuAi.length - pelaProva}</b><span>subiram mais pela aprovação</span></div><div><b>${provaCaiu}</b><span>delas subiram mesmo com a prova pior que em 2023</span></div></div>
+  ${top.map(([d, x]) => `<div class="es-sobe"><b>${esc(x.n)}</b><em>+${esNota(d)}</em><small>${x.b ? esc(x.b) + ". " : ""}De ${esNota(x.ai.i23)} para ${esNota(x.ai.i25)}</small>${esPartes(x.ai.da, x.ai.dp, 1.5)}</div>`).join("")}
   <div class="es-falta"><h2>Por que tantas escolas estão sem nota?</h2>
     <div class="g"><strong>${nd("af")}</strong><span>escolas municipais do 6º ao 9º ano, e mais ${nd("ai")} do 1º ao 5º, ficaram sem Ideb em 2025 porque <b>poucos alunos fizeram a prova</b>.</span></div>
     <p>É o que diz a planilha do Inep: número de participantes insuficiente. As outras sem nota têm turmas muito pequenas ou não aparecem com resultado.</p>
@@ -121,6 +134,7 @@ async function pgEscolas(aba) {
   <div class="es-cuida"><b>Nota baixa não é culpa do professor nem do aluno.</b> Mostra onde é preciso mais apoio. Quem cuida da rede municipal é a Secretaria de Educação. Veja também <a href="#/prefeitura/educacao">a educação da cidade em números</a>.</div>` : ""}
   <details class="mais"><summary>Como o Radar fez esta lista</summary>
     <p><b>Municipais, estaduais e federais:</b> a ordem é a do Ideb 2025, publicado pelo Inep em agosto de 2026. Uma lista para cada etapa. Escolas com a mesma nota ficam na mesma posição.</p>
+    <p><b>Prova e aprovação:</b> o Ideb é a multiplicação da nota da prova (Saeb) pelo indicador de aprovação. Esta divisão é conta do Radar, com os números do Inep. Para cada parte, calculamos a mudança dela e multiplicamos pela média da outra. As duas partes somadas dão a mudança do Ideb antes do arredondamento, por isso pode haver diferença pequena em relação à nota publicada.</p>
     <p><b>Enem 2025:</b> esta conta é do Radar, não do Inep. Usamos os dados abertos do exame. Entram só os alunos com nota nas cinco provas. Somamos as cinco notas, dividimos por cinco e tiramos a média da escola. Só aparecem escolas com 10 alunos ou mais e com 3º ano do ensino médio regular.</p>
     <p><b>Cuidado com o Enem:</b> o Inep parou de divulgar o Enem por Escola em 2015, por entender que ele não serve para medir sozinho a qualidade do ensino. Um colégio pode ter mais de uma unidade registrada, e os alunos de nota mais alta podem estar em uma delas. Por isso mostramos quantos alunos entraram na conta.</p>
     <p><b>Realidade parecida:</b> é o Indicador de Nível Socioeconômico (Inse) de 2023, do Inep, que vai de I a VIII. Considera a escolaridade dos pais e o que a família tem em casa. Quanto maior, melhor a condição das famílias. O de 2025 ainda não foi encontrado.</p>
@@ -128,7 +142,7 @@ async function pgEscolas(aba) {
     <p><b>O que a nota não mostra:</b> inclusão, acolhimento, estrutura, projetos e segurança. Visite a escola antes de decidir.</p>
     <p><b>Bairros:</b> vieram da lista de escolas do projeto Aprender em Rede, da UFJF. Quando não encontramos, o bairro não aparece.</p>
   </details>
-  <p class="sub fonte-linha">Fontes: <a href="https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_escolas_2025.zip">Ideb 2025, 1º ao 5º ano</a> · <a href="https://download.inep.gov.br/ideb/resultados/divulgacao_anos_finais_escolas_2025.zip">6º ao 9º ano</a> · <a href="https://download.inep.gov.br/ideb/resultados/divulgacao_ensino_medio_escolas_2025.zip">ensino médio</a> · <a href="https://download.inep.gov.br/microdados/microdados_enem_2025.zip">Enem 2025 (1 GB)</a> · <a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2023/nivel_socioeconomico/INSE_2023_escolas.xlsx">Nível socioeconômico 2023</a> · <a href="https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip">Censo Escolar 2025</a> · <a href="https://folhaestado.com.br/confira-como-acessar-os-resultados-do-ideb-por-escola/" target="_blank" rel="noopener">média pública do Brasil (imprensa)</a> · <a href="https://www2.ufjf.br/projetoaprenderemrede/escolas-participantes/" target="_blank" rel="noopener">bairros (UFJF)</a>. Apuração de ${esc(D.apurado_em)}. Achou um erro? <a href="mailto:radarjflandia@gmail.com?subject=Ranking%20das%20escolas">Avise aqui</a>.</p></div>`;
+  <p class="sub fonte-linha">Fontes: <a href="https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_escolas_2025.zip">Ideb 2025, 1º ao 5º ano</a> · <a href="https://download.inep.gov.br/ideb/resultados/divulgacao_anos_finais_escolas_2025.zip">6º ao 9º ano</a> · <a href="https://download.inep.gov.br/ideb/resultados/divulgacao_anos_iniciais_municipios_2025.zip">Ideb da rede, 1º ao 5º</a> · <a href="https://download.inep.gov.br/ideb/resultados/divulgacao_anos_finais_municipios_2025.zip">e 6º ao 9º</a> · <a href="https://download.inep.gov.br/ideb/resultados/divulgacao_ensino_medio_escolas_2025.zip">ensino médio</a> · <a href="https://download.inep.gov.br/microdados/microdados_enem_2025.zip">Enem 2025 (1 GB)</a> · <a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/2023/nivel_socioeconomico/INSE_2023_escolas.xlsx">Nível socioeconômico 2023</a> · <a href="https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2025_.zip">Censo Escolar 2025</a> · <a href="https://folhaestado.com.br/confira-como-acessar-os-resultados-do-ideb-por-escola/" target="_blank" rel="noopener">média pública do Brasil (imprensa)</a> · <a href="https://www2.ufjf.br/projetoaprenderemrede/escolas-participantes/" target="_blank" rel="noopener">bairros (UFJF)</a>. Apuração de ${esc(D.apurado_em)}. Achou um erro? <a href="mailto:radarjflandia@gmail.com?subject=Ranking%20das%20escolas">Avise aqui</a>.</p></div>`;
 
   const q = document.getElementById("es-q"), alvo = document.getElementById("es-lista");
   const bots = [...app.querySelectorAll(".es-et button")];
@@ -142,7 +156,7 @@ async function pgEscolas(aba) {
     const cx = (t, n) => `<div><b>${n}</b>${t}</div>`;
     const det = enem
       ? cx("redação", esNota(d.p[4])) + cx("matemática", esNota(d.p[3])) + cx("linguagens", esNota(d.p[2])) + cx("ciências humanas", esNota(d.p[1])) + cx("ciências da natureza", esNota(d.p[0])) + `<p>Entraram na conta ${fmt(d.q)} alunos. A escola tinha ${fmt(d.al)} matriculados no 3º ano em 2025.</p>`
-      : cx("em português (Saeb)", esNota(d.lp)) + cx("em matemática (Saeb)", esNota(d.mt)) + cx("passaram de ano", esNota(d.ap) + "%") + cx("Ideb em 2023", d.i23 != null ? esNota(d.i23) : "sem nota") + cx(`alunos no ${ES_ETAPA[k].s}`, fmt(d.al)) + (d.al < 20 ? "<p>Turma pequena: a nota pode variar muito de um ano para outro.</p>" : "");
+      : cx("em português (Saeb)", esNota(d.lp)) + cx("em matemática (Saeb)", esNota(d.mt)) + cx("passaram de ano", esNota(d.ap) + "%") + cx("Ideb em 2023", d.i23 != null ? esNota(d.i23) : "sem nota") + cx(`alunos no ${ES_ETAPA[k].s}`, fmt(d.al)) + (d.da != null ? `<p><b>O que mudou a nota desde 2023</b> (aprovação: de ${esNota(d.ap23)}% para ${esNota(d.ap)}%)</p>${esPartes(d.da, d.dp, 1.5)}` : "") + (d.al < 20 ? "<p>Turma pequena: a nota pode variar muito de um ano para outro.</p>" : "");
     const bom = !enem && D.publica_brasil[k] && v >= D.publica_brasil[k];
     return `<details class="es-l" id="es-${x.c}"><summary><span class="es-p">${p}º</span><span class="es-n"><b>${esc(x.n)}</b><small>${onde ? `<span>${esc(onde)}</span>` : ""}${selo}</small></span><span class="es-anel${bom ? " ok" : ""}${enem ? " enem" : ""}" style="--v:${enem ? v / 10 : v * 10}">${esNota(v)}</span></summary><div class="es-d">${det}${x.ns ? `<p>Nível socioeconômico dos alunos: ${esc(x.ns)}, em uma escala de I a VIII (2023).</p>` : ""}</div></details>`;
   };

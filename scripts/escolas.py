@@ -4,7 +4,7 @@ Não roda no robô: o Ideb sai a cada dois anos e o Enem uma vez por ano. Uso:
 
   python scripts/escolas.py --ideb PASTA --enem jf.csv --inse INSE_2023_escolas.xlsx --censo PASTA
 
---ideb   pasta com as três planilhas divulgacao_<etapa>_escolas_2025.xlsx
+--ideb   pasta com divulgacao_<etapa>_escolas_2025.xlsx (três) e divulgacao_<etapa>_municipios_2025.xlsx (duas)
 --enem   linhas de Juiz de Fora (CO_MUNICIPIO_ESC = 3136702) do RESULTADOS_2025.csv
 --censo  pasta com mg_Escola.json e mg_Matricula.json (linhas de MG do Censo Escolar 2025)
 """
@@ -84,12 +84,36 @@ def ler_ideb(pasta, etapa):
             continue
         g = lambda c: num(l[ix[c]])
         ideb = g("VL_OBSERVADO_2025")
+        antes = [g(c) for c in ("VL_INDICADOR_REND_2023", "VL_NOTA_MEDIA_2023", "VL_INDICADOR_REND_2025", "VL_NOTA_MEDIA_2025")]
+        da, dp = partes(*antes) if ideb is not None and g("VL_OBSERVADO_2023") is not None else (None, None)
         yield int(num(l[3])), l[4], str(l[5]).lower().replace("privada", "particular"), {
-            "i25": ideb, "i23": g("VL_OBSERVADO_2023"),
+            "i25": ideb, "i23": g("VL_OBSERVADO_2023"), "da": da, "dp": dp, "ap23": g("VL_APROVACAO_2023_SI_4") if da is not None else None,
             "ap": g("VL_APROVACAO_2025_SI_4"), "mt": g("VL_NOTA_MATEMATICA_2025"), "lp": g("VL_NOTA_PORTUGUES_2025"),
             # ND = participação insuficiente para divulgar (nota da planilha); traço = sem resultado
             "st": "ok" if ideb is not None else "nd" if str(l[ix["VL_NOTA_MATEMATICA_2025"]]).startswith("ND") else "sem",
         }
+
+
+def partes(p0, n0, p1, n1):
+    """Divide a mudança do Ideb (aprovação x prova) em duas partes que somam o total: (aprovação, prova)."""
+    return round((p1 - p0) * (n0 + n1) / 2, 3), round((n1 - n0) * (p0 + p1) / 2, 3)
+
+
+def ler_rede(pasta, etapa):
+    """Rede municipal na planilha por município: partes da mudança desde 2023 e desde 2019."""
+    from python_calamine import CalamineWorkbook
+    arq = next(Path(pasta).rglob(f"divulgacao_{etapa}_municipios_2025.xlsx"))
+    linhas = CalamineWorkbook.from_path(arq).get_sheet_by_index(0).to_python()
+    cab = next(l for l in linhas if "VL_OBSERVADO_2025" in l)
+    ix = {c: i for i, c in enumerate(cab) if c}
+    l = next(l for l in linhas if num(l[1]) == MUNICIPIO and "Municipal" in l)
+    g = lambda c, a: num(l[ix[f"{c}_{a}"]])
+    out = {}
+    for ano in (2023, 2019):
+        da, dp = partes(g("VL_INDICADOR_REND", ano), g("VL_NOTA_MEDIA", ano), g("VL_INDICADOR_REND", 2025), g("VL_NOTA_MEDIA", 2025))
+        ap = lambda a: num(l[ix[f"VL_APROVACAO_{a}_SI_4"]])
+        out[str(ano)] = {"da": da, "dp": dp, "ap": [ap(ano), ap(2025)], "mt": [g("VL_NOTA_MATEMATICA", ano), g("VL_NOTA_MATEMATICA", 2025)], "lp": [g("VL_NOTA_PORTUGUES", ano), g("VL_NOTA_PORTUGUES", 2025)]}
+    return out
 
 
 def medias_enem(caminho):
@@ -163,6 +187,7 @@ def main():
     saida = {
         "apurado_em": "28/12/2026",
         "rede_municipal": {"ai": [4.9, 5.3], "af": [4.2, 4.4]},
+        "partes_rede": {k: ler_rede(a.ideb, ETAPAS[k][0]) for k in ("ai", "af")},
         "publica_brasil": {"ai": 6.1, "af": 5.0},
         "particulares_medio": len(particulares),
         "enem_abaixo_do_minimo": poucos,

@@ -41,3 +41,22 @@ def test_sem_nota_nao_vira_zero():
         for k in ("ai", "af", "em"):
             if x.get(k, {}).get("st") in ("nd", "sem"):
                 assert "i25" not in x[k]
+
+
+def test_partes_somam_a_mudanca():
+    a, p = escolas.partes(0.842, 5.08, 0.995, 5.626)
+    assert abs((a + p) - (0.995 * 5.626 - 0.842 * 5.08)) < 0.002
+
+
+def test_partes_da_rede_e_das_escolas():
+    r = D["partes_rede"]
+    assert [round(r["ai"]["2023"][k], 2) for k in ("da", "dp")] == [0.07, 0.34]
+    assert [round(r["ai"]["2019"][k], 2) for k in ("da", "dp")] == [0.16, 0.03]
+    assert [round(r["af"]["2019"][k], 2) for k in ("da", "dp")] == [0.26, -0.07]
+    up = [x["ai"] for x in L if x["r"] == "municipal" and x.get("ai", {}).get("i23") is not None and x["ai"].get("i25", 0) > x["ai"]["i23"]]
+    assert (len(up), sum(e["dp"] > e["da"] for e in up), sum(e["dp"] < 0 for e in up)) == (30, 22, 3)
+    for x in L:
+        for k in ("ai", "af", "em"):
+            e = x.get(k, {})
+            if "da" in e:
+                assert abs(e["da"] + e["dp"] - (e["i25"] - e["i23"])) < 0.11
