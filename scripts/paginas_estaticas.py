@@ -406,6 +406,7 @@ TEMAS = [
     ]),
     ("Prefeitura", [
         ("#/prefeitura", "Gastos por secretaria", "Para onde vai o dinheiro da Prefeitura de Juiz de Fora, secretaria por secretaria."),
+        ("#/prefeitura/escolas", "Ranking das escolas", "Notas oficiais das escolas municipais de Juiz de Fora (Ideb 2025), com busca por nome e bairro. Particulares, estaduais e federais em listas separadas."),
         ("#/prefeitura/fornecedores", "Quem recebe", "Empresas e entidades que mais recebem da Prefeitura."),
         ("#/prefeitura/busca", "Buscar gasto", "Pesquise qualquer gasto da Prefeitura por palavra, empresa ou órgão."),
         ("#/prefeitura/alertas", "Sinais de alerta", "Compras fatiadas, dispensas repetidas, empresas punidas, sócios doadores de campanha e outros sinais que merecem uma pergunta."),

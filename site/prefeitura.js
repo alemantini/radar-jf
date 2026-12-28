@@ -586,6 +586,7 @@ async function rotaPrefeitura(p) {
   if (sub === "eventos") return pgEventosEmendas(a);
   if (sub === "captacao") return pgCaptacao();
   if (sub === "educacao") return pgEducacao();
+  if (sub === "escolas") return pgEscolas(a);
   if (sub === "beneficios") return pgBeneficios();
   if (sub === "diario") return pgDiario(a, b);
   if (sub === "s") return pgPrefSecretaria(a, +b);
