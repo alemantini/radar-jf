@@ -918,7 +918,7 @@ const SUBNAV = {
     ]],
   ],
 };
-const GRUPOS = {novo: ["novo", "Novo 2026"], alerta: ["alerta", "Alerta"], olha: ["olho", "Olha isso"], consulte: ["lupa", "Consulte"]};
+const GRUPOS = {novo: ["novo", "Novo 2026", "Acabou de sair"], alerta: ["alerta", "Alerta", "Merece atenção"], olha: ["olho", "Olha isso", "Você não sabia"], consulte: ["lupa", "Consulte", "Faça a sua busca"]};
 // abre (ou fecha, com null) o painel de uma aba do menu
 let ABRIR_MENU = false;
 function abreMenu(g) {
@@ -1428,7 +1428,7 @@ async function rota() {
   const ativoEm = href => atual === href || (atual.startsWith(href + "/") && href !== "#/prefeitura") || (href === "#/prefeitura" && /^#\/prefeitura\/(ano|s)\b/.test(atual)) || (href === "#/camara" && (atual.startsWith("#/v/") || atual.startsWith("#/grupo")));
   const grupos = SUBNAV[area] || [];
   const gAt = (grupos.find(([, temas]) => temas.some(([, itens]) => itens.some(([href]) => ativoEm(href)))) || [])[0];
-  sub.innerHTML = grupos.length ? `<div class="sn-abas">${grupos.map(([g]) => `<button type="button" class="sn-aba g-${g}${g === gAt ? " on" : ""}" data-g="${g}" aria-expanded="false" aria-controls="sn-${g}">${ic(GRUPOS[g][0])}<b>${GRUPOS[g][1]}</b></button>`).join("")}</div>` + grupos.map(([g, temas]) => `<div class="sn-painel g-${g}" id="sn-${g}" data-g="${g}" hidden>${temas.map(([t, itens]) => `<section><h2>${t}</h2><ul>${itens.map(([href, tx]) => `<li><a href="${href}"${ativoEm(href) ? ' class="ativo" aria-current="page"' : ""}>${tx}</a></li>`).join("")}</ul></section>`).join("")}</div>`).join("") : "";
+  sub.innerHTML = grupos.length ? `<div class="sn-abas">${grupos.map(([g]) => `<button type="button" class="sn-aba g-${g}${g === gAt ? " on" : ""}" data-g="${g}" aria-expanded="false" aria-controls="sn-${g}"><span class="sn-ic">${ic(GRUPOS[g][0])}</span><span class="sn-tx"><b>${GRUPOS[g][1]}</b><small>${GRUPOS[g][2]}</small></span></button>`).join("")}</div>` + grupos.map(([g, temas]) => `<div class="sn-painel g-${g}" id="sn-${g}" data-g="${g}" hidden>${temas.map(([t, itens]) => `<section><h2>${t}</h2><ul>${itens.map(([href, tx]) => `<li><a href="${href}"${ativoEm(href) ? ' class="ativo" aria-current="page"' : ""}>${tx}</a></li>`).join("")}</ul></section>`).join("")}</div>`).join("") : "";
   sub.querySelectorAll(".sn-aba").forEach(b => b.onclick = () => abreMenu(b.getAttribute("aria-expanded") === "true" ? null : b.dataset.g));
   if (ABRIR_MENU) { ABRIR_MENU = false; if (grupos.length) abreMenu("novo"); }
   document.getElementById("selo").innerHTML = SELO[area] ? SELO[area]() : "";
