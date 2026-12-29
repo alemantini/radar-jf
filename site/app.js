@@ -40,6 +40,8 @@ const TIPOS = {REQ: "Requerimento", IND: "Indicação", PEDIF: "Pedido de Inform
 
 // ícones simples (traço), usados nos botões
 const ICONE = {
+  novo: '<path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  olho: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   livro: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
   carro: '<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 16v2M17 16v2M7 12.5h.01M17 12.5h.01"/>',
   coracao: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
@@ -874,27 +876,69 @@ async function pgBueiros(arg) {
 const SELO_NOVO = `<span class="selo-novo" aria-label="novo em 2026"><b>novo</b><small>2026</small></span>`;
 // itens recém-lançados ganham o selo "novo 2026" no menu (tirar daqui depois de algumas semanas)
 const NOVOS = new Set(["#/prefeitura/escolas", "#/leis", "#/prefeitura/servidores-posse", "#/impeachment", "#/prefeitura/merenda", "#/prefeitura/sabin", "#/prefeitura/passagem6", "#/prefeitura/caos-saude", "#/prefeitura/loa2027", "#/prefeitura/subsidio", "#/prefeitura/beneficios", "#/prefeitura/saude", "#/prefeitura/tablets", "#/prefeitura/polemicos", "#/prefeitura/viagens", "#/prefeitura/pac", "#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
+// Menu: cada página aparece uma vez só. Aba > tema > páginas.
 const SUBNAV = {
   camara: [
-    ["novo", [["#/leis", "Lei que não manda em nada", "livro"], ["#/impeachment", "Pedido de impeachment da prefeita", "balanca"], ["#/prefeita", "Com a prefeita ou contra?", "balanca"], ["#/votacoes", "Como votaram", "balanca"], ["#/diarias", "Diárias de viagem", "pin"], ["#/imoveis", "Imóveis alugados", "predios"], ["#/custo", "Custo por morador", "dinheiro"]]],
-    ["alerta", [["#/impeachment", "Impeachment: o que está em jogo", "alerta"], ["#/bueiros", "Bueiros e chuvas", "alerta"], ["#/combustivel", "Combustível", "carro"], ["#/obra", "O pedido virou obra?", "predios"], ["#/repetidos", "Pedidos que voltam", "repete"]]],
-    ["olha", [["#/leis", "Lei que não manda em nada", "livro"], ["#/quente", "Assunto do mês", "alerta"], ["#/defende", "Quem defende o quê", "fala"], ["#/placar", "Ranking", "placar"]]],
-    ["consulte", [["#/teste", "Teste: qual vereador combina com você?", "balanca"], ["#/camara", "Vereadores", "pessoas"], ["#/busca", "Meu bairro", "pin"], ["#/agenda", "Agenda", "agenda"], ["#/atas", "Atas", "lupa"]]],
+    ["novo", [
+      ["Leis e votações", [["#/leis", "Lei que não manda em nada"], ["#/impeachment", "Impeachment da prefeita"], ["#/prefeita", "Com a prefeita ou contra?"], ["#/votacoes", "Como votaram"]]],
+      ["Para você responder", [["#/teste", "Qual vereador combina com você?"]]],
+    ]],
+    ["alerta", [
+      ["Gastos da Câmara", [["#/combustivel", "Combustível"], ["#/diarias", "Diárias de viagem"], ["#/imoveis", "Imóveis alugados"], ["#/custo", "Custo por morador"]]],
+      ["Pedidos nos bairros", [["#/bueiros", "Bueiros e chuvas"], ["#/obra", "O pedido virou obra?"], ["#/repetidos", "Pedidos que voltam"]]],
+    ]],
+    ["olha", [
+      ["Quem faz e quem fala", [["#/placar", "Ranking dos vereadores"], ["#/defende", "Quem defende o quê"], ["#/quente", "Assunto do mês"]]],
+    ]],
+    ["consulte", [
+      ["Vereadores", [["#/camara", "Todos os vereadores"], ["#/busca", "Meu bairro"]]],
+      ["Reuniões", [["#/agenda", "Agenda"], ["#/atas", "Atas"]]],
+    ]],
   ],
   prefeitura: [
-    ["novo", [["#/prefeitura/escolas", "Ranking das escolas", "livro"], ["#/prefeitura/servidores-posse", "Servidores: na posse x hoje", "pessoas"], ["#/prefeitura/caos-saude", "O Caos na Saúde", "coracao"], ["#/prefeitura/loa2027", "Orçamento de 2027", "dinheiro"], ["#/prefeitura/beneficios", "Bolsa Família e BPC em JF", "pessoas"], ["#/prefeitura/onibus", "Subsídio dos ônibus", "dinheiro"], ["#/prefeitura/empregos", "Empregos em JF", "maleta"], ["#/prefeitura/pac", "PAC: obras federais em JF", "predios"], ["#/prefeitura/educacao", "Educação em números", "livro"], ["#/prefeitura/captacao", "Quem capta emendas", "alerta"], ["#/prefeitura/eventos", "Emendas que pagaram eventos", "dinheiro"], ["#/prefeitura/previdencia", "Previdência: multas e atrasos", "alerta"], ["#/prefeitura/obras", "Obras: previsto x feito", "predios"], ["#/prefeitura/alugueis", "Imóveis alugados", "predios"], ["#/prefeitura/hospitais", "Hospitais", "coracao"]]],
-    ["alerta", [["#/prefeitura/merenda", "Merenda escolar", "alerta"], ["#/prefeitura/sabin", "Instituto Albert Sabin: R$ 15,8 mi federais", "alerta"], ["#/prefeitura/passagem6", "Ônibus a R$ 6,00: a conta não bate", "alerta"], ["#/prefeitura/caos-saude", "O Caos na Saúde Pública", "alerta"], ["#/prefeitura/subsidio", "Subsídio dos ônibus: pago x previsto 2027", "alerta"], ["#/prefeitura/alertas", "Sinais de alerta", "alerta"], ["#/prefeitura/saude", "Saúde: siga o dinheiro", "coracao"], ["#/prefeitura/polemicos", "Gastos que deram o que falar", "alerta"], ["#/prefeitura/tablets", "Tablets das escolas", "alerta"], ["#/prefeitura/viagens", "Viagens", "pin"], ["#/prefeitura/combustivel", "Combustível", "carro"], ["#/prefeitura/chuvas", "Dinheiro das chuvas", "alerta"], ["#/prefeitura/emprestimos", "Empréstimos", "dinheiro"], ["#/prefeitura/aditivos", "Aditivos de contratos", "jornal"], ["#/prefeitura/supersalarios", "Supersalários", "dinheiro"], ["#/prefeitura/creditos", "Orçamento que muda", "repete"]]],
-    ["olha", [["#/prefeitura/curiosas", "Coisas curiosas", "lupa"], ["#/prefeitura/lupa", "Na lupa", "lupa"], ["#/prefeitura/comissionados", "Cargos de confiança", "pessoas"], ["#/prefeitura/impostometro", "Impostômetro", "dinheiro"], ["#/prefeitura/placar", "Placar fiscal", "balanca"], ["#/prefeitura/emendas", "Emendas dos vereadores", "pessoas"], ["#/prefeitura/fornecedores", "Quem recebe", "maleta"]]],
-    ["consulte", [["#/prefeitura", "Gastos por secretaria", "predios"], ["#/prefeitura/escolas", "Ranking das escolas", "livro"], ["#/prefeitura/busca", "Buscar gasto", "lupa"], ["#/prefeitura/iptu", "Calculadora do IPTU", "dinheiro"]]],
+    ["novo", [
+      ["Escola e saúde", [["#/prefeitura/escolas", "Ranking das escolas"], ["#/prefeitura/merenda", "Merenda escolar"], ["#/prefeitura/caos-saude", "O Caos na Saúde"]]],
+      ["Dinheiro e pessoal", [["#/prefeitura/loa2027", "Orçamento de 2027"], ["#/prefeitura/servidores-posse", "Servidores: na posse x hoje"], ["#/prefeitura/sabin", "Instituto Albert Sabin"]]],
+      ["Ônibus", [["#/prefeitura/passagem6", "Passagem a R$ 6,00"], ["#/prefeitura/onibus", "Subsídio, ano a ano"], ["#/prefeitura/subsidio", "Subsídio previsto para 2027"]]],
+    ]],
+    ["alerta", [
+      ["Compras e gastos", [["#/prefeitura/alertas", "Sinais de alerta"], ["#/prefeitura/polemicos", "Gastos que deram o que falar"], ["#/prefeitura/tablets", "Tablets das escolas"], ["#/prefeitura/aditivos", "Aditivos de contratos"], ["#/prefeitura/viagens", "Viagens"], ["#/prefeitura/combustivel", "Combustível"]]],
+      ["Contas da cidade", [["#/prefeitura/creditos", "Orçamento que muda"], ["#/prefeitura/previdencia", "Previdência: multas e atrasos"], ["#/prefeitura/emprestimos", "Empréstimos"], ["#/prefeitura/chuvas", "Dinheiro das chuvas"]]],
+      ["Saúde e obras", [["#/prefeitura/saude", "Saúde: siga o dinheiro"], ["#/prefeitura/hospitais", "Hospitais"], ["#/prefeitura/obras", "Obras: previsto x feito"]]],
+    ]],
+    ["olha", [
+      ["Cargos e salários", [["#/prefeitura/supersalarios", "Supersalários"], ["#/prefeitura/comissionados", "Cargos de confiança"]]],
+      ["Emendas", [["#/prefeitura/emendas", "Emendas dos vereadores"], ["#/prefeitura/captacao", "Quem capta emendas"], ["#/prefeitura/eventos", "Emendas que pagaram eventos"]]],
+      ["Você não sabia", [["#/prefeitura/curiosas", "Coisas curiosas"], ["#/prefeitura/lupa", "Na lupa"], ["#/prefeitura/alugueis", "Imóveis alugados"]]],
+    ]],
+    ["consulte", [
+      ["Para onde vai", [["#/prefeitura", "Gastos por secretaria"], ["#/prefeitura/busca", "Buscar um gasto"], ["#/prefeitura/fornecedores", "Quem recebe"]]],
+      ["Impostos e contas", [["#/prefeitura/iptu", "Calculadora do IPTU"], ["#/prefeitura/impostometro", "Impostômetro"], ["#/prefeitura/placar", "Placar fiscal"]]],
+      ["A cidade em números", [["#/prefeitura/empregos", "Empregos"], ["#/prefeitura/educacao", "Educação"], ["#/prefeitura/beneficios", "Bolsa Família e BPC"], ["#/prefeitura/pac", "PAC: obras federais"]]],
+    ]],
   ],
 };
-const GRUPO_ESCOLHIDO = {};
-const GRUPOS = {
-  novo: ["🆕", "Novo 2026", "acabou de sair"],
-  alerta: ["🚨", "Alerta", "merece uma pergunta"],
-  olha: ["👀", "Olha isso", "você não sabia"],
-  consulte: ["🔎", "Consulte", "ferramentas"],
-};
+const GRUPOS = {novo: ["novo", "Novo 2026"], alerta: ["alerta", "Alerta"], olha: ["olho", "Olha isso"], consulte: ["lupa", "Consulte"]};
+// abre (ou fecha, com null) o painel de uma aba do menu
+let ABRIR_MENU = false;
+function abreMenu(g) {
+  const sub = document.getElementById("subnav");
+  sub.querySelectorAll(".sn-aba").forEach(b => b.setAttribute("aria-expanded", b.dataset.g === g));
+  sub.querySelectorAll(".sn-painel").forEach(d => {
+    d.hidden = d.dataset.g !== g;
+    if (!d.hidden) d.style.maxHeight = Math.max(200, innerHeight - d.getBoundingClientRect().top - 12) + "px";
+  });
+}
+document.addEventListener("click", e => {
+  const area = e.target.closest("nav.areas a");
+  if (area && SUBNAV[area.dataset.area] && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    if (location.hash === area.getAttribute("href")) abreMenu("novo"); else ABRIR_MENU = true;
+  } else if (!e.target.closest(".sn-aba") && (e.target.closest(".sn-painel a") || !e.target.closest("#subnav"))) abreMenu(null);
+});
+document.addEventListener("keydown", e => {
+  const aberta = e.key === "Escape" && document.querySelector('.sn-aba[aria-expanded="true"]');
+  if (aberta) { abreMenu(null); aberta.focus(); }
+});
 const SELO = {
   camara: () => `<div class="placa camara">${ic("camara")}<span class="tx"><span class="tt">Câmara Municipal de Juiz de Fora</span><span class="ds">O que os vereadores apresentam. Fonte: sistema oficial da Câmara.</span></span></div>`,
   prefeitura: () => `<div class="placa prefeitura">${ic("dinheiro")}<span class="tx"><span class="tt">Prefeitura de Juiz de Fora</span><span class="ds">Quanto entra e para onde vai o dinheiro. Fontes: Portal da Transparência e Tesouro Nacional.</span></span></div>`,
@@ -1376,24 +1420,18 @@ async function rota() {
   const h = location.hash.replace(/^#\/?/, "");
   const partes = h.split("/").map(decodeURIComponent);
   const pag = partes[0], arg = partes.slice(1).join("/");
-  const area = pag === "prefeitura" ? "prefeitura" : ["camara", "v", "busca", "repetidos", "grupo", "placar", "agenda", "atas", "defende", "votacoes", "quente", "obra", "combustivel", "imoveis", "diarias", "prefeita", "bueiros", "teste", "impeachment", "leis"].includes(pag) ? "camara" : pag === "sobre" ? "sobre" : "";
+  const area = pag === "prefeitura" ? "prefeitura" : ["camara", "v", "busca", "repetidos", "grupo", "placar", "agenda", "atas", "defende", "votacoes", "quente", "obra", "combustivel", "imoveis", "diarias", "prefeita", "bueiros", "teste", "impeachment", "leis", "custo"].includes(pag) ? "camara" : pag === "sobre" ? "sobre" : "";
   document.querySelectorAll("nav.areas a").forEach(a => a.classList.toggle("ativo", a.dataset.area === area));
   const sub = document.getElementById("subnav");
   const atual = "#/" + h;
   sub.className = area;
   const ativoEm = href => atual === href || (atual.startsWith(href + "/") && href !== "#/prefeitura") || (href === "#/prefeitura" && /^#\/prefeitura\/(ano|s)\b/.test(atual)) || (href === "#/camara" && (atual.startsWith("#/v/") || atual.startsWith("#/grupo")));
   const grupos = SUBNAV[area] || [];
-  let gAb = (grupos.find(([, itens]) => itens.some(([href]) => ativoEm(href))) || [])[0];
-  if (!gAb) gAb = (GRUPO_ESCOLHIDO[area] && grupos.some(([g]) => g === GRUPO_ESCOLHIDO[area])) ? GRUPO_ESCOLHIDO[area] : (grupos[0] || [])[0];
-  sub.innerHTML = grupos.length ? `<div class="sn-abas" role="tablist">${grupos.map(([g, itens]) => `<button type="button" role="tab" class="sn-aba g-${g}${g === gAb ? " on" : ""}" data-g="${g}" aria-selected="${g === gAb}"><span class="sn-emo">${GRUPOS[g][0]}</span><b>${GRUPOS[g][1]}</b><span class="sn-qt">${itens.length}</span></button>`).join("")}</div>` + grupos.map(([g, itens]) => `<div class="sn-grupo g-${g}" data-g="${g}"${g === gAb ? "" : " hidden"}><div class="sn-linha">${itens.map(([href, t, i]) => `<a href="${href}" class="${ativoEm(href) ? "ativo" : ""}"><span class="sn-ic">${ic(i)}</span><span class="sn-tx">${t}</span></a>`).join("")}</div></div>`).join("") : "";
-  sub.querySelectorAll(".sn-aba").forEach(b => b.onclick = () => {
-    GRUPO_ESCOLHIDO[area] = b.dataset.g;
-    sub.querySelectorAll(".sn-aba").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
-    sub.querySelectorAll(".sn-grupo").forEach(d => d.hidden = d.dataset.g !== b.dataset.g);
-  });
+  const gAt = (grupos.find(([, temas]) => temas.some(([, itens]) => itens.some(([href]) => ativoEm(href)))) || [])[0];
+  sub.innerHTML = grupos.length ? `<div class="sn-abas">${grupos.map(([g]) => `<button type="button" class="sn-aba g-${g}${g === gAt ? " on" : ""}" data-g="${g}" aria-expanded="false" aria-controls="sn-${g}">${ic(GRUPOS[g][0])}<b>${GRUPOS[g][1]}</b></button>`).join("")}</div>` + grupos.map(([g, temas]) => `<div class="sn-painel g-${g}" id="sn-${g}" data-g="${g}" hidden>${temas.map(([t, itens]) => `<section><h2>${t}</h2><ul>${itens.map(([href, tx]) => `<li><a href="${href}"${ativoEm(href) ? ' class="ativo" aria-current="page"' : ""}>${tx}</a></li>`).join("")}</ul></section>`).join("")}</div>`).join("") : "";
+  sub.querySelectorAll(".sn-aba").forEach(b => b.onclick = () => abreMenu(b.getAttribute("aria-expanded") === "true" ? null : b.dataset.g));
+  if (ABRIR_MENU) { ABRIR_MENU = false; if (grupos.length) abreMenu("novo"); }
   document.getElementById("selo").innerHTML = SELO[area] ? SELO[area]() : "";
-  const at = sub.querySelector("a.ativo"); if (at) at.parentElement.scrollLeft = at.offsetLeft - at.parentElement.offsetLeft - 16;
-  setasSubnav();
   window.scrollTo(0, 0);
   try {
     if (pag === "v") await pgVereador(+arg);
@@ -1874,26 +1912,6 @@ function pgPlacar(arg) {
   };
   desenha();
 }
-
-// setas do menu de baixo quando as opções não cabem na tela
-function setasSubnav() {
-  const sub = document.getElementById("subnav"), w = sub.parentElement;
-  const esq = w.querySelector(".sn-seta.esq"), dir = w.querySelector(".sn-seta.dir");
-  const atualiza = () => {
-    const sobra = sub.scrollWidth - sub.clientWidth;
-    esq.hidden = !(sobra > 4 && sub.scrollLeft > 4);
-    dir.hidden = !(sobra > 4 && sub.scrollLeft < sobra - 4);
-  };
-  if (!w.dataset.ok) {
-    w.dataset.ok = 1;
-    esq.onclick = () => sub.scrollBy({left: -sub.clientWidth * 0.7, behavior: "smooth"});
-    dir.onclick = () => sub.scrollBy({left: sub.clientWidth * 0.7, behavior: "smooth"});
-    sub.addEventListener("scroll", atualiza, {passive: true});
-    window.addEventListener("resize", atualiza);
-  }
-  atualiza();
-}
-
 
 // ---------- Apoie ----------
 // Enquanto a campanha no Catarse não estiver pronta, a página só avisa. Quando houver o link, preencher APOIA_SE.
