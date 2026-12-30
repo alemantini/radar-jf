@@ -617,6 +617,7 @@ async function rotaPrefeitura(p) {
   if (sub === "merenda") return pgMerenda();
   if (sub === "loa2027") return pgLoa2027();
   if (sub === "caos-saude") return pgCaosSaude();
+  if (sub === "gentil-forn") return pgGentilForn();
   return pgPrefInicio();
 }
 

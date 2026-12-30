@@ -908,3 +908,22 @@ a.barra-l:hover .bl-t{text-decoration:underline}
 /* botões do topo maiores */
 nav.areas a{user-select:none;-webkit-user-select:none}
 @media (min-width:700px){nav.areas a{font-size:17px;min-height:46px}}
+
+/* ---------- Gentil Forn: contador da interdição ---------- */
+.gf-placar{background:var(--amarelo);color:#1c2430;border-radius:var(--raio);padding:20px 16px 18px;margin:14px 0;text-align:center;border:5px solid #1c2430;box-shadow:0 0 0 4px var(--amarelo)}
+.gf-placar>*{display:block}
+.gf-k{font-weight:700;font-size:15px}
+.gf-n{display:flex!important;justify-content:center;gap:8px;margin:12px 0 10px}
+.gf-n i{font:700 84px/1 "Barlow Condensed",sans-serif;background:#1c2430;color:#fff;border-radius:10px;min-width:66px;padding:8px 6px 12px;font-variant-numeric:tabular-nums}
+.gf-placar>b{font:700 28px/1.1 "Barlow Condensed",sans-serif}
+.gf-placar>small{font-size:14px;margin-top:6px}
+.gf-et,.gf-lt{list-style:none;padding:0;margin:10px 0}
+.gf-et li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--linha)}
+.gf-et li small{display:block;color:var(--apoio);font-size:14px}
+.gf-s{flex:none;width:104px;text-align:center;font-size:13px;font-weight:700;border-radius:6px;padding:4px 6px}
+.gf-et .ok .gf-s{background:var(--verde);color:#fff}
+.gf-et .meio .gf-s{background:var(--amarelo-claro);color:#6b4e00;box-shadow:inset 0 0 0 1px var(--amarelo)}
+.gf-et .nao .gf-s{background:#fff;color:#9a3412;box-shadow:inset 0 0 0 1px #9a3412}
+.gf-lt li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.gf-lt li b{flex:none;width:84px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.gf-lt li{flex-direction:column;gap:2px}}

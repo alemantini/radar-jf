@@ -875,7 +875,7 @@ async function pgBueiros(arg) {
 // ---------- rotas ----------
 const SELO_NOVO = `<span class="selo-novo" aria-label="novo em 2026"><b>novo</b><small>2026</small></span>`;
 // itens recém-lançados ganham o selo "novo 2026" no menu (tirar daqui depois de algumas semanas)
-const NOVOS = new Set(["#/prefeitura/escolas", "#/leis", "#/prefeitura/servidores-posse", "#/impeachment", "#/prefeitura/merenda", "#/prefeitura/sabin", "#/prefeitura/passagem6", "#/prefeitura/caos-saude", "#/prefeitura/loa2027", "#/prefeitura/subsidio", "#/prefeitura/beneficios", "#/prefeitura/saude", "#/prefeitura/tablets", "#/prefeitura/polemicos", "#/prefeitura/viagens", "#/prefeitura/pac", "#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
+const NOVOS = new Set(["#/prefeitura/gentil-forn", "#/prefeitura/escolas", "#/leis", "#/prefeitura/servidores-posse", "#/impeachment", "#/prefeitura/merenda", "#/prefeitura/sabin", "#/prefeitura/passagem6", "#/prefeitura/caos-saude", "#/prefeitura/loa2027", "#/prefeitura/subsidio", "#/prefeitura/beneficios", "#/prefeitura/saude", "#/prefeitura/tablets", "#/prefeitura/polemicos", "#/prefeitura/viagens", "#/prefeitura/pac", "#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
 // Menu: cada página aparece uma vez só. Aba > tema > páginas.
 const SUBNAV = {
   camara: [
@@ -904,7 +904,7 @@ const SUBNAV = {
     ["alerta", [
       ["Compras e gastos", [["#/prefeitura/alertas", "Sinais de alerta"], ["#/prefeitura/polemicos", "Gastos que deram o que falar"], ["#/prefeitura/tablets", "Tablets das escolas"], ["#/prefeitura/aditivos", "Aditivos de contratos"], ["#/prefeitura/viagens", "Viagens"], ["#/prefeitura/combustivel", "Combustível"]]],
       ["Contas da cidade", [["#/prefeitura/creditos", "Orçamento que muda"], ["#/prefeitura/previdencia", "Previdência: multas e atrasos"], ["#/prefeitura/emprestimos", "Empréstimos"], ["#/prefeitura/chuvas", "Dinheiro das chuvas"]]],
-      ["Saúde e obras", [["#/prefeitura/saude", "Saúde: siga o dinheiro"], ["#/prefeitura/hospitais", "Hospitais"], ["#/prefeitura/obras", "Obras: previsto x feito"]]],
+      ["Saúde e obras", [["#/prefeitura/saude", "Saúde: siga o dinheiro"], ["#/prefeitura/hospitais", "Hospitais"], ["#/prefeitura/gentil-forn", "Gentil Forn: dias fechada"], ["#/prefeitura/obras", "Obras: previsto x feito"]]],
     ]],
     ["olha", [
       ["Cargos e salários", [["#/prefeitura/supersalarios", "Supersalários"], ["#/prefeitura/comissionados", "Cargos de confiança"]]],
@@ -987,6 +987,7 @@ function pgEscolha() {
     <div id="instalar-app"></div>
     <p class="sec-t">Novidades no Radar</p>
     <div class="novos">
+      <a href="#/prefeitura/gentil-forn" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Gentil Forn: ${gfDias()} dias interditada</b><small>O empréstimo de R$ 86,4 milhões foi selecionado. Veja o que ainda falta para a obra começar.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/escolas" class="pref"><span class="nv-ic">${ic("livro")}</span><b>Ranking das escolas: como está a municipal do seu bairro?</b><small>Procure pelo nome ou bairro e veja a nota oficial. Particulares, estaduais e federais em listas separadas.</small>${SELO_NOVO}</a>
       <a href="#/retrospectiva" class="pref"><span class="nv-ic">${ic("agenda")}</span><b>Vídeo: retrospectiva 2026 em números</b><small>Prefeitura e Câmara em 1min51, com a fonte de cada número.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/servidores-posse" class="pref"><span class="nv-ic">${ic("pessoas")}</span><b>Servidores da Prefeitura: na posse x hoje</b><small>+1.634 na folha desde dez/2020. Temporários subiram 55%; concursados, 2%.</small>${SELO_NOVO}</a>
