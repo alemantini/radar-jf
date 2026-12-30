@@ -927,3 +927,25 @@ nav.areas a{user-select:none;-webkit-user-select:none}
 .gf-lt li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--linha)}
 .gf-lt li b{flex:none;width:84px;font-variant-numeric:tabular-nums}
 @media (max-width:520px){.gf-lt li{flex-direction:column;gap:2px}}
+
+/* ---------- celular: topo e menu compactos, para sobrar tela para ler ---------- */
+@media (max-width:560px){
+  /* ao rolar, a marca e os botões de área saem da tela; só as abas do menu ficam */
+  header{top:calc(-1 * var(--topo-alt,0px))}
+  .topo-h{padding:8px 12px;gap:8px}
+  .marca svg.marca-ic{width:36px;height:24px}
+  .marca-tx{flex-direction:row;gap:5px;line-height:1}
+  .marca-tx .m1,.marca-tx .m2{font-size:24px}
+  nav.areas a{min-height:40px;font-size:16px}
+  #subnav{padding:7px 10px 10px}
+  .sn-abas{gap:6px}
+  .sn-aba{min-height:44px;padding:4px 2px;border-radius:10px;box-shadow:0 3px 0 var(--gd)}
+  .sn-aba .sn-ic{display:none}
+  .sn-aba b{font-size:19px}
+  .sn-painel{gap:12px;padding:12px 12px 16px;box-shadow:0 0 0 100vmax rgba(11,37,69,.6);clip-path:inset(0 -100vmax -100vmax)}
+  .sn-painel h2{font-size:19px;margin:0 0 6px}
+  .sn-painel ul{grid-template-columns:1fr 1fr}
+  .sn-painel a{height:100%;min-height:48px;padding:7px 10px;font-size:16px}
+}
+/* com um painel aberto, só a aba dele fica marcada */
+.sn-abas:has([aria-expanded="true"]) .sn-aba.on:not([aria-expanded="true"]) b{text-decoration:none}

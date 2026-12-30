@@ -921,6 +921,8 @@ const SUBNAV = {
 const GRUPOS = {novo: ["novo", "Novo 2026", "Acabou de sair"], alerta: ["alerta", "Alerta", "Merece atenção"], olha: ["olho", "Olha isso", "Você não sabia"], consulte: ["lupa", "Consulte", "Faça a sua busca"]};
 // abre (ou fecha, com null) o painel de uma aba do menu
 let ABRIR_MENU = false;
+// altura da marca + botões de área: no celular, essa parte sai da tela ao rolar (ver estilo.css)
+new ResizeObserver(([e]) => document.documentElement.style.setProperty("--topo-alt", e.target.offsetHeight + "px")).observe(document.querySelector(".topo-h"));
 function abreMenu(g) {
   const sub = document.getElementById("subnav");
   sub.querySelectorAll(".sn-aba").forEach(b => b.setAttribute("aria-expanded", b.dataset.g === g));
@@ -932,6 +934,8 @@ function abreMenu(g) {
 document.addEventListener("click", e => {
   const area = e.target.closest("nav.areas a");
   if (area && SUBNAV[area.dataset.area] && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    // no celular o painel cobriria a página inteira: lá ele só abre pela aba
+    if (innerWidth <= 560) { abreMenu(null); return; }
     if (location.hash === area.getAttribute("href")) abreMenu("novo"); else ABRIR_MENU = true;
   } else if (!e.target.closest(".sn-aba") && (e.target.closest(".sn-painel a") || !e.target.closest("#subnav"))) abreMenu(null);
 });
