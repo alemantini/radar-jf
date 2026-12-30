@@ -12848,5 +12848,97 @@
 ],
 "id": 149376,
 "data": "2026-12-24"
+},
+"149410": {
+"num": "258",
+"valor": 53776.6,
+"para": [
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.96",
+18570.65
+],
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.96",
+170.0
+],
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.13",
+6000.0
+],
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.96",
+29035.95
+]
+],
+"de": [
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+18570.65
+],
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.92",
+170.0
+],
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.04",
+6000.0
+],
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.94",
+29035.95
+]
+],
+"id": 149410,
+"data": "2026-12-29"
+},
+"149467": {
+"num": "259",
+"valor": 2432662.41,
+"para": [
+[
+"Secretaria da Fazenda",
+"Precatórios - Art. 100 CF",
+"3.3.90.91",
+2432162.41
+],
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.96",
+500.0
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+"Precatórios - Art. 100 CF",
+"3.3.90.92",
+2432162.41
+],
+[
+"RH",
+"Gastos com Pessoal e Encargos",
+"3.1.90.11",
+500.0
+]
+],
+"id": 149467,
+"data": "2026-12-29"
 }
 }

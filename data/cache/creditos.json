@@ -32733,5 +32733,95 @@
 "id": 149405,
 "data": "2026-12-28",
 "num": "18.150"
+},
+"149464": {
+"tipo": "suplementar",
+"valor": 21548074.69,
+"para": [
+[
+"Secretaria da Fazenda",
+11572022.26,
+{
+"02": 11572022.26
+}
+],
+[
+"Secretaria de Saúde",
+9967984.38,
+{
+"10": 9967984.38
+}
+],
+[
+"RH",
+70.0,
+{
+"10": 70.0
+}
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+7998.05,
+{
+"13": 7998.05
+}
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+11572022.26,
+{
+"02": 11572022.26
+}
+],
+[
+"Secretaria de Saúde",
+2151875.51,
+{
+"10": 2151875.51
+}
+],
+[
+"RH",
+7816178.87,
+{
+"10": 7816178.87
+}
+],
+[
+"Departamento Municipal de Limpeza Urbana",
+7998.05,
+{
+"15": 7998.05
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149464,
+"data": "2026-12-29",
+"num": "18.151"
+},
+"149466": {
+"tipo": "suplementar",
+"valor": 1839152.95,
+"para": [
+[
+"RH",
+1839152.95,
+{
+"09": 1839152.95
+}
+]
+],
+"de": [],
+"fontes": [
+"Arrecadação acima do previsto"
+],
+"id": 149466,
+"data": "2026-12-29",
+"num": "18.152"
 }
 }
