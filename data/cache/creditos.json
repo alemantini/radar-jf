@@ -32823,5 +32823,132 @@
 "id": 149466,
 "data": "2026-12-29",
 "num": "18.152"
+},
+"149489": {
+"tipo": "suplementar",
+"valor": 33914.05,
+"para": [
+[
+"Secretaria de Saúde",
+32230.0,
+{
+"10": 32230.0
+}
+],
+[
+"Secretaria de Educação",
+1684.05,
+{
+"12": 1684.05
+}
+]
+],
+"de": [
+[
+"Secretaria de Saúde",
+32230.0,
+{
+"10": 32230.0
+}
+],
+[
+"Secretaria de Educação",
+1684.05,
+{
+"12": 1684.05
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149489,
+"data": "2026-12-30",
+"num": "18.153"
+},
+"149490": {
+"tipo": "suplementar",
+"valor": 238095.03,
+"para": [
+[
+"Secretaria de Assistência Social",
+238095.03,
+{
+"08": 238095.03
+}
+]
+],
+"de": [],
+"fontes": [
+"Saldo do ano anterior (superávit financeiro)"
+],
+"id": 149490,
+"data": "2026-12-30",
+"num": "18.154"
+},
+"149575": {
+"tipo": "suplementar",
+"valor": 7528133.96,
+"para": [
+[
+"Secretaria de Educação",
+6640914.84,
+{
+"12": 6640914.84
+}
+],
+[
+"Secretaria de Licitações e Gestão de Contratos",
+887219.12,
+{
+"04": 887219.12
+}
+]
+],
+"de": [],
+"fontes": [
+"Arrecadação acima do previsto"
+],
+"id": 149575,
+"data": "2026-12-30",
+"num": "18.158"
+},
+"149576": {
+"tipo": "suplementar",
+"valor": 12624238.53,
+"para": [],
+"de": [],
+"fontes": [],
+"id": 149576,
+"data": "2026-12-30",
+"num": "18.159"
+},
+"149577": {
+"tipo": "suplementar",
+"valor": 3000000.0,
+"para": [
+[
+"Secretaria da Fazenda",
+3000000.0,
+{
+"28": 3000000.0
+}
+]
+],
+"de": [
+[
+"Secretaria da Fazenda",
+3000000.0,
+{
+"28": 3000000.0
+}
+]
+],
+"fontes": [
+"Cancelamento de outras dotações"
+],
+"id": 149577,
+"data": "2026-12-30",
+"num": "18.160"
 }
 }
