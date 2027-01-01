@@ -958,3 +958,8 @@ nav.areas a{user-select:none;-webkit-user-select:none}
 .desde-l{list-style:none;padding:0;margin:8px 0 0}
 .desde-l li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--linha)}
 .desde-l time{flex:0 0 88px;color:var(--apoio);font-variant-numeric:tabular-nums}
+
+/* Autoria do Radar: linha sob o título e faixa nos contadores */
+.rj-marca{display:inline-block;margin:0 0 12px;padding:4px 11px;border:1px solid var(--linha);border-left:4px solid #ffc928;border-radius:6px;font-size:14px;color:var(--apoio)}
+.rj-marca b{color:#0b2545}
+.rj-faixa{display:block;margin-top:14px;padding:9px 12px;border-radius:8px;background:#0b2545;color:#fff;font-weight:700;font-size:15px;text-align:center}

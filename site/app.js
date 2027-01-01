@@ -1458,6 +1458,27 @@ async function bannerDestaques() {
   marca(); andar();
 }
 
+// ---------- Autoria: assinatura do Radar em todas as páginas e nos contadores ----------
+const RJ_FAIXA = '<span class="rj-faixa">Radar JFlândia · jflandia.com.br</span>';
+function assinar() {
+  const h1 = app.querySelector("h1");
+  if (h1 && !h1.closest(".hero") && !app.querySelector(".rj-marca,.pz-autor")) h1.insertAdjacentHTML("afterend", '<p class="rj-marca">Feito pelo <b>Radar JFlândia</b> · jflandia.com.br</p>');
+  app.querySelectorAll(".contador,.gf-placar").forEach(c => { if (!c.querySelector(".rj-faixa,.pz-marca")) c.insertAdjacentHTML("beforeend", RJ_FAIXA); });
+}
+new MutationObserver(assinar).observe(app, {childList: true});
+// quem copia um trecho grande leva junto o crédito (trechos curtos e campos de texto ficam como estão)
+document.addEventListener("copy", e => {
+  if (!e.clipboardData || (e.target.closest && e.target.closest("input,textarea"))) return;
+  const sel = getSelection(), txt = String(sel);
+  if (txt.trim().length < 120) return;
+  const cred = "Fonte: Radar JFlândia, " + location.href, div = document.createElement("div");
+  for (let i = 0; i < sel.rangeCount; i++) div.appendChild(sel.getRangeAt(i).cloneContents());
+  const p = document.createElement("p"); p.textContent = cred; div.appendChild(p);
+  e.clipboardData.setData("text/plain", txt + "\n\n" + cred);
+  e.clipboardData.setData("text/html", div.innerHTML);
+  e.preventDefault();
+});
+
 async function rota() {
   await carregarResumo();
   const h = location.hash.replace(/^#\/?/, "");

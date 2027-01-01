@@ -89,7 +89,7 @@ function blocoImpostometro(R, grande = true) {
   return `<div class="placa prefeitura contador impostometro">
     <span class="tx"><span class="ds">Impostômetro de Juiz de Fora: impostos e taxas municipais pagos em ${x.ano}</span>
     <span class="tt num" id="imp-valor">${reais(x.total, false)}</span>
-    <span class="ds">IPTU, ISS, ITBI e taxas da Prefeitura. Até ${mesLongo(R.ultimo_mes)}: valor oficial informado ao Tesouro Nacional. Depois disso: estimativa pela média dos últimos 12 meses, cerca de ${reais(x.porSeg * 86400)} por dia.</span></span></div>`;
+    <span class="ds">IPTU, ISS, ITBI e taxas da Prefeitura. ${x.oficial ? `Até ${mesLongo(R.ultimo_mes)}: valor oficial informado ao Tesouro Nacional. Depois disso: estimativa` : `O ano acabou de começar: por enquanto, tudo é estimativa`} pela média dos últimos 12 meses, cerca de ${reais(x.porSeg * 86400)} por dia.</span></span></div>`;
 }
 function ligarRelogioImp(R) {
   clearInterval(_relogioImp);

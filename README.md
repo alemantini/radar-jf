@@ -16,3 +16,7 @@ O que cada vereador de Juiz de Fora apresentou na Câmara Municipal, só com dad
 ## Correções
 
 Achou um erro? Abra uma issue neste repositório.
+
+## Uso do conteúdo
+
+O código está aberto para conferência, não para cópia. Veja o arquivo `LICENSE`. Crédito: "Fonte: Radar JFlândia, jflandia.com.br".

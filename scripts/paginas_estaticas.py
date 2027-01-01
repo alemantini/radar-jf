@@ -95,11 +95,28 @@ footer{max-width:760px;margin:30px auto;padding:0 18px 40px;color:#5b6573;font-s
 .lista a{display:flex;justify-content:space-between;gap:12px;background:#fff;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px;text-decoration:none;color:#1c2430}
 .lista a .vl{white-space:nowrap;font-weight:600;color:#0b2545}.lista a:hover{outline:2px solid #f2b705}
 .tema{display:block;background:#fff;border-radius:12px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#1c2430;box-shadow:0 1px 2px rgba(11,37,69,.08)}
+.rj-marca{display:inline-block;margin:0 0 12px;padding:4px 11px;border:1px solid #d9dee5;border-left:4px solid #f2b705;border-radius:6px;font-size:14px;color:#5b6573;background:#fff}.rj-marca b{color:#0b2545}
 .tema b{display:block;color:#0b2545;font-size:17px}.tema span{font-size:14px;color:#5b6573}
 """
 
 GOAT = ('<script>window.goatcounter={path:function(){return location.pathname}}</script>'
         '<script data-goatcounter="https://jflandia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
+
+
+# linha de autoria sob o título e crédito em trechos grandes copiados
+MARCA = '<p class="rj-marca">Feito pelo <b>Radar JFlândia</b> · jflandia.com.br</p>'
+COPIA = """<script>document.addEventListener("copy", e => {
+  if (!e.clipboardData || (e.target.closest && e.target.closest("input,textarea"))) return;
+  const sel = getSelection(), txt = String(sel);
+  if (txt.trim().length < 120) return;
+  const cred = "Fonte: Radar JFlândia, " + location.href, div = document.createElement("div");
+  for (let i = 0; i < sel.rangeCount; i++) div.appendChild(sel.getRangeAt(i).cloneContents());
+  const p = document.createElement("p"); p.textContent = cred; div.appendChild(p);
+  e.clipboardData.setData("text/plain", txt + "\\n\\n" + cred);
+  e.clipboardData.setData("text/html", div.innerHTML);
+  e.preventDefault();
+});
+</script>"""
 
 
 def trilha_html(trilha):
@@ -117,6 +134,7 @@ def ld_trilha(trilha, caminho, titulo):
 
 def pagina(caminho, titulo, descricao, imagem, corpo, msg_zap, trilha=None, ld=None):
     url = URL + caminho
+    corpo = corpo.replace("</h1>", "</h1>" + MARCA, 1)
     grafo = ([ld_trilha(trilha, caminho, titulo)] if trilha else []) + (ld or [])
     ld_html = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/") + "</script>") if grafo else ""
     zap = "https://wa.me/?text=" + html.escape(
@@ -142,10 +160,10 @@ def pagina(caminho, titulo, descricao, imagem, corpo, msg_zap, trilha=None, ld=N
 {corpo.replace("<!--ZAP-->", f'<div class="botoes"><a class="btn zap" href="{zap}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>', 1)}
 <div class="botoes"><a class="btn zap" href="{zap}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
 </main>
-<footer>Radar JFlândia, no ar desde 13/11/2026: Câmara e Prefeitura de Juiz de Fora com dados oficiais, atualizado todo dia. Sinal não é prova: confira sempre nos documentos oficiais.
+<footer>Radar JFlândia, no ar desde 13/11/2026: Câmara e Prefeitura de Juiz de Fora com dados oficiais, atualizado todo dia. Sinal não é prova: confira sempre nos documentos oficiais. Usou o nosso conteúdo? Cite a fonte: jflandia.com.br.
 Achou um erro? <a href="mailto:{EMAIL}">{EMAIL}</a>.
 <nav class="rodape-links"><a href="/">Página inicial</a> · <a href="/vereadores/">Vereadores</a> · <a href="/empresas/">Quem recebe da Prefeitura</a> · <a href="/temas/">Todos os temas</a></nav></footer>
-{GOAT}
+{COPIA}{GOAT}
 </body></html>"""
 
 
