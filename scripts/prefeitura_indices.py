@@ -18,7 +18,7 @@ from pathlib import Path
 import requests
 
 API = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt"
-UA = {"User-Agent": "RadarJF/1.0 (robo de transparencia; codigo aberto em https://github.com/alemantini/radar-jf)"}
+UA = {"User-Agent": "RadarJF/1.0 (robo de transparencia; https://jflandia.com.br; contato radarjflandia@gmail.com)"}
 JF = 3136702
 SAIDA = Path(__file__).resolve().parent.parent / "site" / "dados" / "prefeitura" / "indices.json"
 

@@ -23,7 +23,7 @@ import requests
 PAINEL = "https://diegorrpessoa.github.io/cgm/emendas.html"
 CSV_PADRAO = ("https://docs.google.com/spreadsheets/d/e/2PACX-1vTkqC4aoZJcALRrSITEjr57Qk8D7-my9cguXVZLbVLZcP0hA3yFWKph6sOSQl30zDO8Z-XmN5TyLJG3"
               "/pub?output=csv")
-UA = "RadarJF/1.0 (robo de transparencia; codigo aberto em https://github.com/alemantini/radar-jf)"
+UA = "RadarJF/1.0 (robo de transparencia; https://jflandia.com.br; contato radarjflandia@gmail.com)"
 SAIDA = Path(__file__).resolve().parent.parent / "site" / "dados" / "prefeitura"
 ANO_INICIAL = 2025
 

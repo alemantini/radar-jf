@@ -26,7 +26,7 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE = "https://www.pjf.mg.gov.br/e_atos"
-UA = "RadarJF/1.0 (robo de transparencia, coleta lenta; codigo aberto em https://github.com/alemantini/radar-jf)"
+UA = "RadarJF/1.0 (robo de transparencia, coleta lenta; https://jflandia.com.br; contato radarjflandia@gmail.com)"
 RAIZ = Path(__file__).resolve().parent.parent
 CACHE = RAIZ / "data" / "cache" / "atos"
 SAIDA = RAIZ / "site" / "dados" / "prefeitura"

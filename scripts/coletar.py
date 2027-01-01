@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup
 
 BASE = "https://www.camarajf.mg.gov.br"
 UA = ("RadarJF/1.0 (robo de transparencia, coleta lenta 1x por dia; "
-      "codigo aberto em https://github.com/alemantini/radar-jf)")
+      "https://jflandia.com.br; contato radarjflandia@gmail.com)")
 RAIZ = Path(__file__).resolve().parent.parent
 BRUTO = RAIZ / "data" / "bruto"
 CACHE = RAIZ / "data" / "cache"

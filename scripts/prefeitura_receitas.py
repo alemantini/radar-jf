@@ -16,7 +16,7 @@ import requests
 
 API = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo"
 IBGE_JF = 3136702
-UA = "RadarJF/1.0 (robo de transparencia; codigo aberto em https://github.com/alemantini/radar-jf)"
+UA = "RadarJF/1.0 (robo de transparencia; https://jflandia.com.br; contato radarjflandia@gmail.com)"
 SAIDA = Path(__file__).resolve().parent.parent / "site" / "dados" / "prefeitura" / "receitas.json"
 
 # contas que entram no painel (texto como aparece no RREO)

@@ -26,7 +26,7 @@ import requests
 
 BASE = "https://www.pjf.mg.gov.br/transparencia/dados_abertos"
 UA = ("RadarJF/1.0 (robo de transparencia, coleta 1x por dia; "
-      "codigo aberto em https://github.com/alemantini/radar-jf)")
+      "https://jflandia.com.br; contato radarjflandia@gmail.com)")
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / "site" / "dados" / "prefeitura"
 CONTAGEM = RAIZ / "data" / "bruto" / "prefeitura_contagem.json"

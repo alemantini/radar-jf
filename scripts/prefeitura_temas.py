@@ -32,7 +32,7 @@ ATOS = RAIZ / "data" / "cache" / "atos"
 LINK_ATO = "https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id="
 SICONFI = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/"
 IBGE_JF = 3136702
-UA = "RadarJF/1.0 (robo de transparencia; codigo aberto em https://github.com/alemantini/radar-jf)"
+UA = "RadarJF/1.0 (robo de transparencia; https://jflandia.com.br; contato radarjflandia@gmail.com)"
 FONTE_DESPESAS = "https://www.pjf.mg.gov.br/transparencia/dados_abertos/arquivos.php"
 
 

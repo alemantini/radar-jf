@@ -28,7 +28,7 @@ import requests
 
 RAIZ = Path(__file__).resolve().parent.parent
 CDN = "https://cdn.tse.jus.br/estatistica/sead/odsele/"
-UA = {"User-Agent": "RadarJF/1.0 (robo de transparencia; codigo aberto em https://github.com/alemantini/radar-jf)"}
+UA = {"User-Agent": "RadarJF/1.0 (robo de transparencia; https://jflandia.com.br; contato radarjflandia@gmail.com)"}
 UE = "47333"  # código do TSE para Juiz de Fora
 SAIDA = RAIZ / "data" / "tse.json"  # o robô diário copia para site/dados
 csv.field_size_limit(10_000_000)

@@ -21,7 +21,7 @@ import requests
 
 RAIZ = Path(__file__).resolve().parent.parent
 B = "https://www.camarajf.mg.gov.br/transparencia/"
-UA = {"User-Agent": "RadarJF/1.0 (robo de transparencia; codigo aberto em https://github.com/alemantini/radar-jf)"}
+UA = {"User-Agent": "RadarJF/1.0 (robo de transparencia; https://jflandia.com.br; contato radarjflandia@gmail.com)"}
 CACHE = RAIZ / "data" / "cache" / "gabinetes.json"
 SAIDA = RAIZ / "site" / "dados" / "gabinetes.json"
 INICIO = (2025, 1)

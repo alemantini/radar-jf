@@ -1,7 +1,7 @@
 """Custo da Câmara (função Legislativa) por habitante: JF x cidades comparáveis. Rodar 1 vez por ano (fev/mar, depois do RREO do 6º bimestre) pelo workflow Explorar e salvar o RESULTADO em data/camara_comparada.json."""
 import json, re, time, requests
 API = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt"
-UA = {"User-Agent": "RadarJF/1.0 (robo de transparencia; https://github.com/alemantini/radar-jf)"}
+UA = {"User-Agent": "RadarJF/1.0 (robo de transparencia; https://jflandia.com.br)"}
 def get(rel, **p):
     out, off = [], 0
     while True:

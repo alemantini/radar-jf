@@ -34,7 +34,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 DADOS = RAIZ / "site" / "dados" / "prefeitura"
 CACHE = RAIZ / "data" / "cache" / "cnpj.json"
 SAIDA = DADOS / "alertas.json"
-UA = {"User-Agent": "RadarJF/1.0 (robo de transparencia; codigo aberto em https://github.com/alemantini/radar-jf)"}
+UA = {"User-Agent": "RadarJF/1.0 (robo de transparencia; https://jflandia.com.br; contato radarjflandia@gmail.com)"}
 ANOS = (2025, 2026)
 # limites de dispensa por valor (Lei 14.133, art. 75, atualizados por decreto a cada ano)
 LIMITE = {2025: {"obras": 125451.15, "outros": 62725.59}, 2026: {"obras": 130984.20, "outros": 65492.11}}

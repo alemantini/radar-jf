@@ -38,7 +38,7 @@ CACHE_ERR = RAIZ / "data" / "cache" / "creditos_erratas.json"
 SAIDA = RAIZ / "site" / "dados" / "prefeitura" / "creditos.json"
 LINK = "https://www.pjf.mg.gov.br/e_atos/e_atos_vis.php?id="
 SICONFI = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo"
-UA = "RadarJF/1.0 (robo de transparencia, coleta lenta; codigo aberto em https://github.com/alemantini/radar-jf)"
+UA = "RadarJF/1.0 (robo de transparencia, coleta lenta; https://jflandia.com.br; contato radarjflandia@gmail.com)"
 PAUSA = 1.0
 
 FUNCOES = ["Legislativa", "Judiciária", "Essencial à Justiça", "Administração", "Defesa Nacional", "Segurança Pública",
