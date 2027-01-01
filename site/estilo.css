@@ -949,3 +949,12 @@ nav.areas a{user-select:none;-webkit-user-select:none}
 }
 /* com um painel aberto, só a aba dele fica marcada */
 .sn-abas:has([aria-expanded="true"]) .sn-aba.on:not([aria-expanded="true"]) b{text-decoration:none}
+
+/* Desde quando o Radar está no ar (Como funciona e rodapé) */
+.desde{background:#0b2545;color:#fff;border-radius:16px;padding:22px 20px;margin:28px 0 6px;display:flex;flex-direction:column;gap:4px;border-bottom:6px solid #ffc928}
+.desde-k{font-size:14px;font-weight:600;color:#ffc928}
+.desde-t{font-family:"Barlow Condensed",sans-serif;font-size:36px;line-height:1.05}
+.desde-d{font-size:16px}
+.desde-l{list-style:none;padding:0;margin:8px 0 0}
+.desde-l li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.desde-l time{flex:0 0 88px;color:var(--apoio);font-variant-numeric:tabular-nums}

@@ -684,6 +684,41 @@ async function pgRepetidos(filtro0) {
   mostra();
 }
 
+// ---------- Desde quando o Radar existe e como usar o conteúdo ----------
+// Datas conferidas no histórico do projeto em 31/12/2026 (primeira publicação: 13/11/2026, às 19h21).
+const NO_AR_DESDE = "2026-11-13";
+function diasNoAr() {
+  const hoje = new Intl.DateTimeFormat("en-CA", {timeZone: "America/Sao_Paulo"}).format(new Date());
+  return Math.round((Date.parse(hoje) - Date.parse(NO_AR_DESDE)) / 864e5);
+}
+const LINHA_DO_TEMPO = [
+  ["13/11/2026", "Radar no ar: vereadores e pedidos que voltam", "#/repetidos"],
+  ["13/11/2026", "Busca por bairro: o que já pediram para a sua rua", "#/busca"],
+  ["14/11/2026", "Quem recebe da Prefeitura", "#/prefeitura/fornecedores"],
+  ["14/11/2026", "Impostômetro de Juiz de Fora", "#/prefeitura/impostometro"],
+  ["15/11/2026", "Endereço próprio: jflandia.com.br", "#/"],
+  ["17/11/2026", "Resumo do dia para o WhatsApp", "#/resumo"],
+  ["17/11/2026", "Supersalários", "#/prefeitura/supersalarios"],
+  ["18/11/2026", "Calculadora do IPTU", "#/prefeitura/iptu"],
+  ["20/11/2026", "Com a prefeita ou contra?", "#/prefeita"],
+  ["24/11/2026", "Bueiros e chuvas", "#/bueiros"],
+  ["25/11/2026", "Teste: qual vereador combina com você?", "#/teste"],
+  ["03/12/2026", "Enquete: o que mais atrapalha o seu dia", "/enquete/"],
+  ["25/12/2026", "Lei que não manda em nada", "#/leis"],
+  ["28/12/2026", "Ranking das escolas", "#/prefeitura/escolas"],
+  ["29/12/2026", "Contador da Gentil Forn", "#/prefeitura/gentil-forn"],
+];
+const blocoDesde = () => `
+    <section class="desde" aria-label="Desde quando o Radar está no ar">
+      <span class="desde-k">Radar JFlândia</span>
+      <b class="desde-t">No ar desde 13/11/2026</b>
+      <span class="desde-d">${fmt(diasNoAr())} dias de fiscalização, com dados oficiais</span>
+    </section>
+    <h2>Quando cada ferramenta entrou no ar</h2>
+    <ol class="desde-l">${LINHA_DO_TEMPO.map(([d, t, u]) => `<li><time>${d}</time><a href="${u}">${t}</a></li>`).join("")}</ol>
+    <h2>Pode usar o conteúdo?</h2>
+    <p>Os dados são públicos e qualquer pessoa pode usar. Os textos, as análises, o visual, o mascote e o código são do Radar JFlândia. Pode compartilhar e citar à vontade, com o crédito "Fonte: Radar JFlândia, jflandia.com.br". Para copiar páginas ou ferramentas em outro site, peça antes: radarjflandia@gmail.com.</p>`;
+
 function pgSobre() {
   const t = RESUMO.totais;
   app.innerHTML = `
@@ -710,8 +745,9 @@ function pgSobre() {
     <p>Presença dos vereadores em todas as reuniões e como cada um votou em todos os projetos. Algumas votações de destaque aparecem na aba <a href="#/votacoes">Como votaram</a>, montadas à mão e com a fonte de cada informação. A Câmara de Juiz de Fora não publica esses registros de forma que possam ser baixados (as atas aparecem na lista, mas o texto não abre). Sem dado oficial, o site não mostra número nenhum, e falta de registro não é tratada como falta do vereador.</p>
     <h2>Privacidade</h2>
     <p>O site não usa cookies e não pede cadastro. Para saber quantas pessoas visitam cada página, usamos o <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, um contador aberto que não guarda dados pessoais nem identifica quem visita.</p>
+    ${blocoDesde()}
     <h2>Achou um erro?</h2>
-    <p><a href="mailto:radarjflandia@gmail.com?subject=Erro%20no%20Radar%20JFl%C3%A2ndia" >Avise aqui</a> pelo e-mail radarjflandia@gmail.com. Erros são corrigidos o mais rápido possível. O código do site é aberto e pode ser conferido por qualquer pessoa.</p>`;
+    <p><a href="mailto:radarjflandia@gmail.com?subject=Erro%20no%20Radar%20JFl%C3%A2ndia" >Avise aqui</a> pelo e-mail radarjflandia@gmail.com. Erros são corrigidos o mais rápido possível. O código do site pode ser conferido por qualquer pessoa.</p>`;
 }
 
 // ---------- Bueiros e chuvas: pedidos de limpeza de bueiro e drenagem ----------

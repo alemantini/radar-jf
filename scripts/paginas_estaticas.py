@@ -142,7 +142,7 @@ def pagina(caminho, titulo, descricao, imagem, corpo, msg_zap, trilha=None, ld=N
 {corpo.replace("<!--ZAP-->", f'<div class="botoes"><a class="btn zap" href="{zap}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>', 1)}
 <div class="botoes"><a class="btn zap" href="{zap}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
 </main>
-<footer>Radar JFlândia: Câmara e Prefeitura de Juiz de Fora com dados oficiais, atualizado todo dia. Sinal não é prova: confira sempre nos documentos oficiais.
+<footer>Radar JFlândia, no ar desde 13/11/2026: Câmara e Prefeitura de Juiz de Fora com dados oficiais, atualizado todo dia. Sinal não é prova: confira sempre nos documentos oficiais.
 Achou um erro? <a href="mailto:{EMAIL}">{EMAIL}</a>.
 <nav class="rodape-links"><a href="/">Página inicial</a> · <a href="/vereadores/">Vereadores</a> · <a href="/empresas/">Quem recebe da Prefeitura</a> · <a href="/temas/">Todos os temas</a></nav></footer>
 {GOAT}
