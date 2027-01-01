@@ -116,7 +116,9 @@ function pgLeis() {
   <p><b>O que a Prefeitura diz:</b> a prefeita vetou o projeto. Nas ${ato(146391, "razões do veto")}, ela afirma que a regra é inconstitucional, porque o orçamento é tarefa da Prefeitura, e que cumprir exigiria mudanças caras nos sistemas. A Câmara derrubou o veto e a lei passou a valer. Até 25/12/2026, a página da lei não mostrava ação na Justiça contra ela.</p>
   <div class="info">Mudar o orçamento por decreto é permitido e comum. O ponto aqui é só a explicação. Outros 7 decretos do período, de crédito extraordinário (usado em urgências), ficaram fora da conta, porque a lei não fala deles. Veja também <a href="#/prefeitura/creditos">o dinheiro que muda de lugar</a>.</div>
   <h3>Três prazos que venceram</h3>
-  <p>Das 89 leis, só três dão prazo obrigatório para a Prefeitura publicar as regras de como cumprir. Os três prazos já passaram. Não encontramos essas regras no Diário Oficial até 24/12/2026.</p>
+  <p>Das 89 leis, só três mandam a Prefeitura publicar as regras de como cumprir dentro de um prazo. Os três prazos já passaram. Não encontramos essas regras no Diário Oficial até 31/12/2026.</p>
+  <p><b>O outro lado:</b> o Supremo Tribunal Federal já decidiu, em leis de outros lugares, que os parlamentares não podem dar prazo para o governo regulamentar uma lei (<a href="https://juris.damasio.com.br/jurisprudencia/julgado/1037/lei-estadual-poder-executivo-e-prazo-para-regulamentacao" target="_blank" rel="noopener">ADI 4728, de 2021</a>). Não encontramos decisão sobre estas três leis.</p>
+  <p>Olhando também as leis de fora deste grupo de 89, achamos dez prazos vencidos: <a href="#/prazos">veja todos em Prazo vencido</a>.</p>
   ${prazos.map(([n, a, p, v, c]) => `<div class="le-prazo"><div><b>${a}</b><br><small>${lei(n)}, ${c}</small></div><div><small>prazo de ${p}</small><em>venceu em ${v}</em></div></div>`).join("")}
 
   <h2 class="le-cap"><span>5</span>O jeito certo</h2>

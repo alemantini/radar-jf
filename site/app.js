@@ -707,6 +707,7 @@ const LINHA_DO_TEMPO = [
   ["25/12/2026", "Lei que não manda em nada", "#/leis"],
   ["28/12/2026", "Ranking das escolas", "#/prefeitura/escolas"],
   ["29/12/2026", "Contador da Gentil Forn", "#/prefeitura/gentil-forn"],
+  ["31/12/2026", "Prazo vencido: os dias que a lei deu", "#/prazos"],
 ];
 const blocoDesde = () => `
     <section class="desde" aria-label="Desde quando o Radar está no ar">
@@ -911,12 +912,12 @@ async function pgBueiros(arg) {
 // ---------- rotas ----------
 const SELO_NOVO = `<span class="selo-novo" aria-label="novo em 2026"><b>novo</b><small>2026</small></span>`;
 // itens recém-lançados ganham o selo "novo 2026" no menu (tirar daqui depois de algumas semanas)
-const NOVOS = new Set(["#/prefeitura/gentil-forn", "#/prefeitura/escolas", "#/leis", "#/prefeitura/servidores-posse", "#/impeachment", "#/prefeitura/merenda", "#/prefeitura/sabin", "#/prefeitura/passagem6", "#/prefeitura/caos-saude", "#/prefeitura/loa2027", "#/prefeitura/subsidio", "#/prefeitura/beneficios", "#/prefeitura/saude", "#/prefeitura/tablets", "#/prefeitura/polemicos", "#/prefeitura/viagens", "#/prefeitura/pac", "#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
+const NOVOS = new Set(["#/prazos", "#/prefeitura/gentil-forn", "#/prefeitura/escolas", "#/leis", "#/prefeitura/servidores-posse", "#/impeachment", "#/prefeitura/merenda", "#/prefeitura/sabin", "#/prefeitura/passagem6", "#/prefeitura/caos-saude", "#/prefeitura/loa2027", "#/prefeitura/subsidio", "#/prefeitura/beneficios", "#/prefeitura/saude", "#/prefeitura/tablets", "#/prefeitura/polemicos", "#/prefeitura/viagens", "#/prefeitura/pac", "#/prefeitura/educacao", "#/prefeitura/captacao", "#/prefeitura/eventos", "#/teste", "#/bueiros", "#/prefeitura/combustivel", "#/custo", "#/prefeita", "#/prefeitura/previdencia", "#/prefeitura/obras", "#/votacoes", "#/diarias", "#/prefeitura/alugueis", "#/imoveis", "#/prefeitura/curiosas", "#/combustivel", "#/obra", "#/quente", "#/defende", "#/atas", "#/prefeitura/chuvas", "#/prefeitura/emprestimos", "#/prefeitura/hospitais", "#/prefeitura/creditos", "#/prefeitura/aditivos"]);
 // Menu: cada página aparece uma vez só. Aba > tema > páginas.
 const SUBNAV = {
   camara: [
     ["novo", [
-      ["Leis e votações", [["#/leis", "Lei que não manda em nada"], ["#/impeachment", "Impeachment da prefeita"], ["#/prefeita", "Com a prefeita ou contra?"], ["#/votacoes", "Como votaram"]]],
+      ["Leis e votações", [["#/prazos", "Prazo vencido"], ["#/leis", "Lei que não manda em nada"], ["#/impeachment", "Impeachment da prefeita"], ["#/prefeita", "Com a prefeita ou contra?"], ["#/votacoes", "Como votaram"]]],
       ["Para você responder", [["#/teste", "Qual vereador combina com você?"]]],
     ]],
     ["alerta", [
@@ -1027,6 +1028,7 @@ function pgEscolha() {
     <div id="instalar-app"></div>
     <p class="sec-t">Novidades no Radar</p>
     <div class="novos">
+      <a href="#/prazos"><span class="nv-ic">${ic("agenda")}</span><b>Prazo vencido: a lei saiu, e as regras?</b><small>Dez leis deram prazo para a Prefeitura publicar as regras. O Radar conta os dias.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/gentil-forn" class="pref"><span class="nv-ic">${ic("alerta")}</span><b>Gentil Forn: ${gfDias()} dias interditada</b><small>O empréstimo de R$ 86,4 milhões foi selecionado. Veja o que ainda falta para a obra começar.</small>${SELO_NOVO}</a>
       <a href="#/prefeitura/escolas" class="pref"><span class="nv-ic">${ic("livro")}</span><b>Ranking das escolas: como está a municipal do seu bairro?</b><small>Procure pelo nome ou bairro e veja a nota oficial. Particulares, estaduais e federais em listas separadas.</small>${SELO_NOVO}</a>
       <a href="#/retrospectiva" class="pref"><span class="nv-ic">${ic("agenda")}</span><b>Vídeo: retrospectiva 2026 em números</b><small>Prefeitura e Câmara em 1min51, com a fonte de cada número.</small>${SELO_NOVO}</a>
@@ -1461,7 +1463,7 @@ async function rota() {
   const h = location.hash.replace(/^#\/?/, "");
   const partes = h.split("/").map(decodeURIComponent);
   const pag = partes[0], arg = partes.slice(1).join("/");
-  const area = pag === "prefeitura" ? "prefeitura" : ["camara", "v", "busca", "repetidos", "grupo", "placar", "agenda", "atas", "defende", "votacoes", "quente", "obra", "combustivel", "imoveis", "diarias", "prefeita", "bueiros", "teste", "impeachment", "leis", "custo"].includes(pag) ? "camara" : pag === "sobre" ? "sobre" : "";
+  const area = pag === "prefeitura" ? "prefeitura" : ["camara", "v", "busca", "repetidos", "grupo", "placar", "agenda", "atas", "defende", "votacoes", "quente", "obra", "combustivel", "imoveis", "diarias", "prefeita", "bueiros", "teste", "impeachment", "leis", "prazos", "custo"].includes(pag) ? "camara" : pag === "sobre" ? "sobre" : "";
   document.querySelectorAll("nav.areas a").forEach(a => a.classList.toggle("ativo", a.dataset.area === area));
   const sub = document.getElementById("subnav");
   const atual = "#/" + h;
@@ -1493,6 +1495,7 @@ async function rota() {
     else if (pag === "prefeita") await pgExecutivo(arg);
     else if (pag === "impeachment") pgImpeachment();
     else if (pag === "leis") pgLeis();
+    else if (pag === "prazos") pgPrazos();
     else if (pag === "retrospectiva") pgRetrospectiva();
     else if (pag === "imoveis") pgImoveis();
     else if (pag === "resumo") await pgResumo();

@@ -401,6 +401,7 @@ TEMAS = [
         ("#/quente", "Assunto do mês", "O que mais vereadores levaram às reuniões da Câmara em cada mês, contado nas atas."),
         ("#/defende", "Quem defende o quê", "Os assuntos que cada vereador mais levou às reuniões da Câmara, contados nas atas."),
         ("#/busca", "Meu bairro", "Tudo o que os vereadores pediram para a sua rua ou bairro."),
+        ("#/prazos", "Prazo vencido", "Leis de Juiz de Fora que deram prazo para a Prefeitura publicar as regras, com a contagem dos dias. Levantamento do Radar JFlândia."),
         ("#/agenda", "Agenda da Câmara", "Pauta do plenário do dia e audiências públicas."),
         ("#/atas", "Atas das reuniões", "Atas oficiais das reuniões da Câmara."),
     ]),
